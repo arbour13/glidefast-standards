@@ -1,35 +1,22 @@
-# Standards
+# GlideFast scripting standards
 
-Writing and code standards for my work. Where a repo has its own standards, the repo wins.
+The GlideFast scripting standards, in one place. Strong ServiceNow functionality begins with high-quality code: make it manageable, efficient, and scalable from the start, and you get better performance, fewer defects, and easier debugging. The practices below apply wherever you write server- or client-side script - Business Rules, Script Includes, Client Scripts, UI Actions, scheduled jobs, access controls, and beyond.
 
-## Writing
+The code samples here are proven, real-world implementations, not illustrative pseudocode.
 
-- American spelling for GlideFast's own material and American clients. A client outside the US gets its own spelling, such as British for a UK client.
-- Oxford comma.
-- No em or en dashes.
+**Version 1.0 · Last reviewed 2026-07-15.** Sections marked **Extended guidance** cover practices beyond GlideFast's original three source guides; everything else follows GlideFast's own guidance directly.
 
-## Code style
+## Principles
 
-The repo decides JSDoc, how Glide objects are named, and when ternaries are fine, since repos differ on those.
+- [Write Readable Code](scripting/write-readable-code.md)
+- [Structure Code for Reuse](scripting/structure-code-for-reuse.md)
+- [Work with Data Efficiently](scripting/work-with-data-efficiently.md)
+- [Code Defensively](scripting/code-defensively.md)
+- [Control When Code Runs](scripting/control-when-code-runs.md)
+- [Avoid Common Pitfalls](scripting/avoid-common-pitfalls.md)
+- [Enforce Security](scripting/enforce-security.md)
 
-- Single quotes.
-- 2-space indent.
-- Braces on every block, with the body on its own line.
-- No abbreviations.
-- Variables are camelCase. Never all uppercase (`DEFAULT_VALUE`) or snake case (`default_value`), even for constants. Field names like `sys_id` are not variables.
-- Declare and assign on one line.
-- Each object property on its own line.
-- A blank line where the statement shape changes. A run of calls of the same kind is one shape. `return` and each block are their own shape.
-- Iterate arrays with `forEach`, `map`, and `filter`.
-- Write `function (` with a space for anonymous functions.
-- No trailing newline at the end of a code file.
+## Build It Well
 
-## ServiceNow scripts
-
-- No template literals. Join strings with `+`, so scripts run in ES5 mode.
-- No script references a scope name (`x_acme_app`), in property names, table names, or calls. `global.` before a platform API such as `global.GlideQuery` is fine.
-- Read fields with `getValue` or `getDisplayValue`. Set them with `setValue`. Never direct field access.
-- A true/false field read with `getValue` returns `'1'` or `'0'`, never `'true'`.
-- Record functions start with `get`, `create`, `update`, or `delete`.
-- Check the result of `insert()` and `update()`, and throw when it is empty.
-- Never name a Script Include `Helper`, `Utils`, or similar.
+- [Write UI Actions Well](scripting/write-ui-actions-well.md)
+- [Run Server Code Safely](scripting/run-server-code-safely.md)
