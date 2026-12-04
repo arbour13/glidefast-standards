@@ -4,21 +4,25 @@ Others will work with your code in the future. Always make it easy to read and u
 
 ## Comment Your Code
 
-Comments should be as well-written and clear as the code they annotate. A single-line comment starts with `//`; everything after it to the end of the line is the comment:
+Write few comments. Where code needs explaining, move it into a function whose name says what it does. A well-named function explains itself and stays accurate when the code changes, while a comment drifts out of date and then misleads.
 
 ```js
-// a comment can sit on its own line, above the code it explains
-var count = 0;
+// avoid: a comment explains what the next lines do
+// stop this record from ever reminding again
+recordGr.setValue('return_reminder', new GlideDateTime());
+recordGr.update();
 
-count += batchSize; // or trail a statement, after the code on the same line
+// prefer: the function name says it
+stopReturnReminders(recordGr);
 ```
 
-A block comment runs from `/*` to `*/`. Use [jsdoc](https://jsdoc.app/) syntax to describe a function's purpose, inputs, and outputs:
+Where a comment is still needed, such as for a platform quirk or a reason the code cannot show, keep it to one plain line. Never restate what the code already says.
+
+Give every function a short [JSDoc](https://jsdoc.app/) block with its purpose, its inputs, and its output:
 
 ```js
 /**
- * Save a user preference for the current user. If the preference already exists, check the
- * current value and update it only if necessary.
+ * Saves a user preference for the current user, and updates it only when the value changed.
  *
  * @param {string} preferenceName Name of the user preference.
  * @param {string} preferenceValue Value of the user preference.
@@ -26,22 +30,9 @@ A block comment runs from `/*` to `*/`. Use [jsdoc](https://jsdoc.app/) syntax t
  */
 ```
 
-Keep comments accurate and current - an out-of-date comment is worse than none, because it actively misleads. And write comments that add something. Restating the code teaches nothing:
-
-```js
-// unhelpful - the code already says this:
-// set i to 0
-var i = 0;
-
-// helpful - explains intent that the code alone does not convey:
-// stop this record from ever reminding again
-recordGr.setValue('return_reminder', new GlideDateTime());
-recordGr.update();
-```
-
 ## Use White Space
 
-Empty lines and spaces make code readable, and readable code is easier to fix. Blank lines group related statements so the logical structure is visible; spaces within a line make the individual tokens legible. The **Format Code** button in the ServiceNow syntax editor adjusts indentation without disturbing your other spacing.
+Empty lines and spaces make code readable, and readable code is easier to fix. Blank lines group related statements so the logical structure is visible; spaces within a line make the individual tokens legible. Indent with two spaces, even where ServiceNow's **Format Code** button uses four.
 
 Cramped code hides its own logic:
 
@@ -64,35 +55,53 @@ relationshipGr.insert();
 A few spaces, blank lines, and consistent braces make the same logic obvious - and always wrap an `if` body in curly braces, even a one-liner:
 
 ```js
+/**
+ * Relates two CIs with a relationship type.
+ *
+ * @param {string} typeId The sys_id of the relationship type.
+ * @param {GlideRecord} childGr The child CI.
+ * @param {GlideRecord} parentGr The parent CI.
+ * @returns {string} The new relationship's sys_id, or nothing when there is nothing to create.
+ */
 function createRelationship(typeId, childGr, parentGr) {
   var relationshipGr = new GlideRecord('cmdb_rel_ci');
   var relationshipTypeGr = new GlideRecord('cmdb_rel_type');
 
-  if (childGr == parentGr) {
+  if (childGr.getUniqueValue() === parentGr.getUniqueValue()) {
     return;
   }
 
   if (relationshipTypeGr.get(typeId)) {
     relationshipGr.initialize();
-
     relationshipGr.setValue('type', relationshipTypeGr.getUniqueValue());
     relationshipGr.setValue('child', childGr.getUniqueValue());
     relationshipGr.setValue('parent', parentGr.getUniqueValue());
 
-    return relationshipGr.insert();
+    var relationshipSysId = relationshipGr.insert();
+
+    if (!relationshipSysId) {
+      var message = 'createRelationship: could not create the relationship';
+
+      gs.error(message);
+      throw new Error(message);
+    }
+
+    return relationshipSysId;
   }
 }
 ```
 
 ## Write Simple Statements
 
-Less experienced developers may maintain your code later, so favor clarity over cleverness - it is the engine's job to make code fast, not yours. An experienced developer reads a ternary without effort:
+Less experienced developers may maintain your code later, so favor clarity over cleverness. It is the engine's job to make code fast, not yours.
+
+A ternary is fine for a small expression that chooses a value:
 
 ```js
-var result = x === y ? a : b;
+var label = isActive ? 'Active' : 'Inactive';
 ```
 
-but the plain form is unambiguous for everyone:
+Prefer `if` and `else` for anything more, and never use a ternary for control flow:
 
 ```js
 var result;
@@ -127,10 +136,19 @@ function del(r, d, s) {
 Rename everything for intent and it reads itself:
 
 ```js
+/**
+ * Deletes a record when its state is canceled.
+ *
+ * @param {GlideRecord} glideRecord The record to check.
+ * @param {number} state The record's state.
+ * @param {number} defaultAnswer The answer when the record is kept.
+ * @returns {number} 0 when the record was deleted, or defaultAnswer when it was kept.
+ */
 function deleteIfCanceled(glideRecord, state, defaultAnswer) {
+  var canceledState = 13;
   var answer = 0;
 
-  if (state === 13) { // 13 = cancelled
+  if (state === canceledState) {
     glideRecord.deleteRecord();
 
   } else {
@@ -141,12 +159,12 @@ function deleteIfCanceled(glideRecord, state, defaultAnswer) {
 }
 ```
 
-Short names are fine where convention makes them clear - `i` as a loop counter, for example:
+Iterate arrays with `forEach`, `map`, and `filter`, which name each item and need no counter. A `for` loop is fine where one of those does not fit, and there `i` is a clear name for the counter:
 
 ```js
-for (var i = 0; i < list.length; i++) {
-  // process each item
-}
+list.forEach(function (item) {
+  processItem(item);
+});
 ```
 
 ## Store Repeated Results in a Variable

@@ -37,10 +37,10 @@ The rule of thumb: GlideRecord for trusted server-to-server work, GlideRecordSec
 
 An advanced reference qualifier decides which records a reference field is allowed to offer. Written inline on the dictionary entry, that logic is hard to test, impossible to reuse, and easy to lose. Move it into a Script Include that returns an encoded query and point the qualifier at it - the same "extract shared logic, load it only when called" reasoning behind preferring Script Includes to global scripts.
 
-The `AssignmentGroup` Script Include shown in [Prefer Script Includes to Global Scripts](structure-code-for-reuse.md#prefer-script-includes-to-global-scripts) already returns exactly the right shape - a `sys_idIN…` string of the groups a user belongs to. A reference qualifier can call it directly:
+The `AssignmentGroupContext` Script Include shown in [Prefer Script Includes to Global Scripts](structure-code-for-reuse.md#prefer-script-includes-to-global-scripts) already returns exactly the right shape - a `sys_idIN…` string of the groups a user belongs to. A reference qualifier can call it directly:
 
 ```
-javascript: new AssignmentGroup().backfillAssignmentGroup()
+javascript: new AssignmentGroupContext().getAssignmentGroupQuery()
 ```
 
 Now the field offers only valid groups, the logic lives in one testable place, and it loads only when that field is actually shown.

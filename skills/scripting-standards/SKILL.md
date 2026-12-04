@@ -11,11 +11,11 @@ Write ServiceNow code to these standards. When a rule here doesn't cover a case,
 
 - Single quotes. Two-space indent, even where ServiceNow's Format Code uses four.
 - Braces on every block, even a one-line `if`, with the body on its own line. A blank line before `} else {`.
-- Ternaries only to choose a value. Use `if` blocks for control flow.
+- A ternary is fine for a small expression that chooses a value. Prefer `if` and `else` for anything more, and never use a ternary for control flow.
 - No terse tricks such as `!!`. Write the explicit check: `return !gs.nil(sysId);`.
 - Declare and assign on one line. Each object property on its own line.
 - Anonymous functions are written `function (`, with a space.
-- Iterate arrays with `forEach`, `map`, and `filter`. Iterate a GlideRecord with `while (incidentGr.next())`.
+- Prefer `forEach`, `map`, and `filter` for arrays. A `for` loop is fine where they don't fit. Iterate a GlideRecord with `while (incidentGr.next())`.
 - Match the JavaScript mode the script runs in. In ES5 mode, join strings with `+`, since template literals don't run there.
 - End the file on its last line of code, with no trailing newline. People paste scripts into ServiceNow, where a final newline shows as an empty line.
 
@@ -25,13 +25,11 @@ Statements of the same shape sit together, and one blank line separates groups o
 
 ```javascript
 /**
- * @memberof FavoriteContext
- * @function createFavoriteRecord
- * @description Adds a record to a user's favorites.
- * @param {string} userSysId - The user's sys_id.
- * @param {string} recordSysId - The sys_id of the record to add.
+ * Adds a record to a user's favorites.
+ *
+ * @param {string} userSysId The user's sys_id.
+ * @param {string} recordSysId The sys_id of the record to add.
  * @returns {string} The new favorite's sys_id.
- * @throws {Error} When an argument is missing or the insert fails.
  */
 function createFavoriteRecord(userSysId, recordSysId) {
   if (!userSysId || !recordSysId) {
@@ -140,9 +138,8 @@ var IncidentContext = function () {
 ## Defensive code
 
 - Validate input at the start of every function, and check a value exists before you use it.
-- Return a meaningful value from every function.
 - Log and throw through a private `_throwError(functionName, message)` method that prefixes `<ScriptName>.<functionName>:`.
-- Wrap only the call that can really fail, such as `JSON.parse` or an integration, in `try`/`catch`. Log it with context and fail safely. Never leave a `catch` empty.
+- Wrap only the call that can really fail, such as `JSON.parse` or an integration, in `try`/`catch`. Log it with context, then throw. Never leave a `catch` empty.
 - Log with `gs.info`, `gs.warn`, and `gs.error` at the right level, with values you could debug from. Gate verbose logging behind a system property that's off by default. Don't ship `gs.log` or `gs.print`.
 - Re-check critical input on the server. Client validation alone isn't enough.
 - No `eval()`. Never build a query or a script from user input.
@@ -177,8 +174,7 @@ var IncidentContext = function () {
 
 ## Documentation
 
-- The file starts with a `@description` block: what the script does, then short paragraphs on error handling and security where they apply. Then a `@class` block with each `initialize` parameter as a `@param`.
-- Every function has a JSDoc block: `@memberof` for public or `@private`, `@function`, `@description`, each `@param`, `@returns`, and `@throws` when it throws. Optional parameters are in brackets with their default: `[secure=false]`.
+- Every function has a short JSDoc block: a one-line description, each `@param`, and `@returns`. Optional parameters are in brackets with their default: `[secure=false]`.
 - Few comments otherwise. Where a comment would say what a block does, extract a function whose name says it. Keep a comment only for a reason the name can't carry, in one line.
 
 ## Before you hand it over

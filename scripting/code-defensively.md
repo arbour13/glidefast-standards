@@ -10,51 +10,65 @@ Check that a variable or field has a value before you use it, or you risk unpred
 var table = current.getTableName();
 
 if (table) {
-  gs.print('Table is: ' + table);
+  gs.info('Table is: ' + table);
 
 } else {
-  gs.print('Warning: table is undefined');
+  gs.warn('Warning: table is undefined');
 }
 ```
 
-## Return a Meaningful Value
+## Log and Throw When Something Fails
 
-Get in the habit of returning something from every function you write - the return value tells the caller how the call went. Common conventions are a count (0 to signal an error), a success flag (true for success), or an object (null for failure):
+When a function cannot do its job, log the problem with enough context to find it, then throw. A thrown error stops the work at the point it went wrong, where a returned `false` or `null` can be ignored by the caller and turn into a confusing failure somewhere else.
+
+Check the result of every `insert()` and `update()`, and throw when it is empty:
 
 ```js
-if (!saveRecord(current)) {
-  gs.addErrorMessage('Save Error');
-}
-
-function saveRecord(glideRecord) {
+/**
+ * Saves the record, and throws when the save fails.
+ *
+ * @param {GlideRecord} glideRecord The record to save.
+ * @returns {string} The sys_id of the saved record.
+ */
+function updateRecord(glideRecord) {
   var recordId = glideRecord.update();
 
-  if (!recordId.nil()) {
-    return true;
+  if (!recordId) {
+    var message = 'updateRecord: could not save ' + glideRecord.getTableName() + ' ' + glideRecord.getUniqueValue();
+
+    gs.error(message);
+    throw new Error(message);
   }
 
-  return false;
+  return recordId;
 }
 ```
+
+A function that looks something up can still return `null` when nothing matches, since finding nothing is not a failure.
 
 ## Handle Errors Gracefully
 
-Some operations can fail at runtime through no fault of your logic - parsing a string that turns out not to be valid JSON, calling an integration that times out, reading a record on a table a plugin never activated. An unhandled failure aborts the whole transaction, and the user gets a stack trace instead of a useful message. Wrap the operation that can realistically fail in a `try`/`catch`, log the error with enough context to find it, and fail safely:
+Some operations can fail at runtime through no fault of your logic - parsing a string that turns out not to be valid JSON, calling an integration that times out, reading a record on a table a plugin never activated. An unhandled failure aborts the whole transaction, and the user gets a stack trace instead of a useful message. Wrap the operation that can realistically fail in a `try`/`catch`, log the error with enough context to find it, and throw:
 
 ```js
+/**
+ * Parses a request payload, and throws when it is not valid JSON.
+ *
+ * @param {string} jsonString The payload as a JSON string.
+ * @returns {Object} The parsed payload.
+ */
 function getRequestPayload(jsonString) {
   try {
     return JSON.parse(jsonString);
 
-  } catch (e) {
-    // log with context so the failure is findable, then fail safely
-    gs.error('getRequestPayload: could not parse payload - ' + e.message);
-    return null;
+  } catch (error) {
+    gs.error('getRequestPayload: could not parse payload - ' + error.message);
+    throw error;
   }
 }
 ```
 
-Wrap the specific risky call, not the whole script - a blanket `try`/`catch` around everything hides the ordinary bugs you *want* to fail loudly while you are still developing. And always do something in the `catch`: an empty catch block swallows the problem and leaves you debugging a symptom far from its cause. This is the shape to follow - a `try`/`catch` that logs with `gs.error`.
+Wrap the specific risky call, not the whole script - a blanket `try`/`catch` around everything hides the ordinary bugs you *want* to fail loudly while you are still developing. And always do something in the `catch`: an empty catch block swallows the problem and leaves you debugging a symptom far from its cause. This is the shape to follow: a `try`/`catch` that logs with `gs.error`, then throws.
 
 ## Log at the Right Level
 
@@ -67,14 +81,14 @@ Log something you could actually debug from - carry the values that would let yo
 gs.info('here');
 
 // helpful - carries the context you would need to trace a problem:
-gs.info('AssignmentGroup: no group found for user ' + assignedToId);
+gs.info('AssignmentGroupContext.getAssignmentGroupQuery: no group found for user ' + assignedToId);
 ```
 
 Verbose tracing is invaluable during an incident and pure noise the rest of the time. Gate it behind a system property so you can switch it on without a code change, and leave it off by default:
 
 ```js
 if (gs.getProperty('acme.debug') === 'true') {
-  gs.info('AssignmentGroup: resolved group to ' + groupId);
+  gs.info('AssignmentGroupContext.getAssignmentGroupQuery: resolved group to ' + groupId);
 }
 ```
 
@@ -94,10 +108,13 @@ But client-side validation is not enough on its own, because data can change bet
 (function executeRule(current, previous) {
   isCiAvailable();
 
+  /**
+   * Clears the item, and shows an error, when it is already allocated for the requested dates.
+   */
   function isCiAvailable() {
-    var loanerUtils = new LoanerUtils();
+    var loanerContext = new LoanerContext();
 
-    if (!loanerUtils.isAvailable(current.cmdb_ci, current.start_date, current.end_date)) {
+    if (!loanerContext.isAvailable(current.getValue('cmdb_ci'), current.getValue('start_date'), current.getValue('end_date'))) {
       gs.addErrorMessage(gs.getMessage('Sorry, that item has already been allocated'));
 
       current.setValue('cmdb_ci', 'NULL');
@@ -110,12 +127,6 @@ But client-side validation is not enough on its own, because data can change bet
 
 Never call `current.update()` in a Business Rule. `update()` fires the insert/update Business Rules on the same table again, which can make a rule call itself indefinitely. Changes made in a before rule are saved automatically once all before rules finish, and after rules should update related records, not the current one - so `current.update()` is never needed under normal guidelines. ServiceNow will detect and stop a recursive rule and log the error, but it costs performance you do not need to spend.
 
-If a rare requirement genuinely needs an update outside those guidelines, pair it with `current.setWorkflow(false)` to stop Business Rules and related engines from running on that write and breaking the cycle.
-
 ## Avoid the eval() Function
 
-`eval()` executes whatever string you hand it, which opens the door to injection and makes debugging harder - errors carry no line numbers. Where you must evaluate a string, use the platform API instead:
-
-```js
-GlideEvaluator.evaluateString('gs.log(\'Hello World\');');
-```
+Never use `eval()`, or any API that runs a string as code, such as `GlideEvaluator.evaluateString`. It opens the door to injection and makes debugging harder, since errors carry no line numbers. Write the logic as code instead.

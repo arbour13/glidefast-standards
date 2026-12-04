@@ -12,9 +12,15 @@ Match the side to the work. Validation the browser can do needs no server round 
 
 ```js
 // Client UI Action - runs in the browser with g_form
+/**
+ * Saves the form when it has a short description.
+ *
+ * @returns {boolean} False when the short description is empty.
+ */
 function validateAndSubmit() {
   if (!g_form.getValue('short_description')) {
     g_form.addErrorMessage('Enter a short description first.');
+
     return false;
   }
 
@@ -26,11 +32,22 @@ Work that changes records belongs on the server, where it runs with `current`:
 
 ```js
 // Server UI Action - runs with current and action
-current.setValue('state', 3);
-current.update();
+(function () {
+  var closedState = '7';
 
-gs.addInfoMessage('Incident closed.');
-action.setRedirectURL(current); // send the user back to the saved record
+  current.setValue('state', closedState);
+
+  if (!current.update()) {
+    var message = 'Close incident: could not save ' + current.getDisplayValue();
+
+    gs.error(message);
+    throw new Error(message);
+  }
+
+  gs.addInfoMessage('Incident closed.');
+
+  action.setRedirectURL(current); // send the user back to the saved record
+})();
 ```
 
 ## Always Give a UI Action a Condition
@@ -40,7 +57,7 @@ action.setRedirectURL(current); // send the user back to the saved record
 The **Condition** field decides when the button or link appears. Leave it blank and the action shows for everyone, on every record, whether or not it could possibly apply - clutter at best, a confusing dead end at worst. Set the condition declaratively, the same way a Business Rule gets one, so the platform hides the action when it does not apply instead of the script running and bailing out:
 
 ```js
-gs.hasRole('incident_manager') && current.active
+gs.hasRole('incident_manager') && current.getDisplayValue('active') === 'true'
 ```
 
 ## Redirect and Respond Deliberately

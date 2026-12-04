@@ -15,20 +15,30 @@ A Scheduled Job runs a script on a timer, unattended. Its danger is scale: a job
 A Fix Script is a one-time data change, run once when its update set is committed to an instance. Two habits make it safe. Make it **idempotent** - safe to run twice - by checking state before it writes, so a re-run or a partial failure does not double-apply. And have it **log what it touched** so you can confirm afterward exactly what changed:
 
 ```js
-var updated = 0;
-var incidentGr = new GlideRecord('incident');
+(function () {
+  var updatedCount = 0;
 
-incidentGr.addQuery('category', 'inquiry');
-incidentGr.addQuery('subcategory', ''); // only the ones not already fixed - keeps a re-run safe
-incidentGr.query();
+  var incidentGr = new GlideRecord('incident');
 
-while (incidentGr.next()) {
-  incidentGr.setValue('subcategory', 'general');
-  incidentGr.update();
-  updated++;
-}
+  incidentGr.addQuery('category', 'inquiry');
+  incidentGr.addQuery('subcategory', ''); // only the ones not already fixed - keeps a re-run safe
+  incidentGr.query();
 
-gs.info('Fix: set default subcategory on ' + updated + ' inquiry incidents');
+  while (incidentGr.next()) {
+    incidentGr.setValue('subcategory', 'general');
+
+    if (!incidentGr.update()) {
+      var message = 'Fix: could not update ' + incidentGr.getDisplayValue() + ' after ' + updatedCount + ' updates';
+
+      gs.error(message);
+      throw new Error(message);
+    }
+
+    updatedCount++;
+  }
+
+  gs.info('Fix: set default subcategory on ' + updatedCount + ' inquiry incidents');
+})();
 ```
 
 Run it against a sub-production copy first and confirm the count matches what you expected before you promote it.

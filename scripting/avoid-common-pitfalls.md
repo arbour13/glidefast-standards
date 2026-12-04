@@ -58,17 +58,17 @@ Set fields the same deliberate way you read them - with `setValue()`, the write-
 
 ```js
 // fragile - relies on the auto-setter:
-current.state = 3;
+current.state = closedState;
 
 // explicit and type-safe:
-current.setValue('state', 3);
+current.setValue('state', closedState);
 ```
 
 When what you have is the *display* value rather than the stored value - a choice label, or a reference by its name - use `setDisplayValue()` and let the platform resolve it to the underlying value:
 
 ```js
 // set a reference field from the record's display name, not its sys_id:
-current.setDisplayValue('assigned_to', 'Fred Luddy');
+current.setDisplayValue('assigned_to', assigneeName);
 ```
 
 The same idea applies on the client through `g_form.setValue()` - and when the field is a reference, pass the display value alongside the sys_id to avoid a round trip (see [Minimize Server Lookups](work-with-data-efficiently.md#minimize-server-lookups)).

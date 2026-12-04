@@ -7,29 +7,42 @@ Break work into small, focused pieces. Small functions are easy to write, easy t
 When you see the same logic repeated, extract a function. It raises quality, saves you hunting through near-identical blocks when something breaks, and keeps the code maintainable. A Script Include is the natural home for that shared server-side logic - a library other server scripts call:
 
 ```js
-var IncidentService = Class.create();
-IncidentService.prototype = {
-    initialize: function() {
-    },
+var IncidentContext = Class.create();
+IncidentContext.prototype = {
+  initialize: function () {
+  },
 
-    getIncident: function(sysId) {
-        var incidentGr = new GlideRecord('incident');
+  /**
+   * Gets an incident by its sys_id.
+   *
+   * @param {string} sysId The incident's sys_id.
+   * @returns {GlideRecord} The incident, or null when none matches.
+   */
+  getIncidentRecord: function (sysId) {
+    var incidentGr = new GlideRecord('incident');
 
-        if (incidentGr.get(sysId)) {
-            return incidentGr;
-        }
+    if (incidentGr.get(sysId)) {
+      return incidentGr;
+    }
 
-        return null;
-    },
+    return null;
+  },
 
-    type: 'IncidentService'
+  type: 'IncidentContext'
 };
 ```
 
 Suppose a process adds a user to one watch list, a different user to another, and a CI to a user-defined glide_list. Only the field and the element differ; the logic is identical. Write it once as `addGlideListElement(fieldValue, id)` and call it wherever you need it:
 
 ```js
-addGlideListElement: function(fieldValue, id) {
+/**
+ * Adds a sys_id to a glide_list value, unless it is already there.
+ *
+ * @param {string} fieldValue The glide_list's current value, a comma-separated list of sys_ids.
+ * @param {string} id The sys_id to add.
+ * @returns {string} The new glide_list value.
+ */
+addGlideListElement: function (fieldValue, id) {
   var ids = [];
 
   if (fieldValue) {
@@ -81,10 +94,13 @@ Because `incidentGr` lives inside the function, no other script can see or clobb
 A Client Script is wrapped by default for the same reason. Declare your variables inside the handler, never outside it:
 
 ```js
+/**
+ * Tells the user when the incident is resolved.
+ */
 function onSubmit() {
-  var state = '6';
+  var resolvedState = '6';
 
-  if (g_form.getValue('incident_state') === state) {
+  if (g_form.getValue('incident_state') === resolvedState) {
     alert('This incident is Resolved');
   }
 }
@@ -94,6 +110,11 @@ For a script that only ever runs in one place - a transform map script, for inst
 
 ```js
 (function () {
+  /**
+   * Works out a value for this script.
+   *
+   * @returns {string} The value.
+   */
   function helperFunction() {
     // return some value
   }
@@ -111,9 +132,13 @@ A global script - a Business Rule or Client Script whose table is **Global** - l
 If you have a global Business Rule, move its function into a Script Include of the same name; existing calls keep working unchanged. This global rule:
 
 ```js
-function backfillAssignmentGroup() {
+/**
+ * Gets an encoded query for the groups the assigned user belongs to.
+ *
+ * @returns {string} A sys_idIN query of the user's groups, or nothing when no user is assigned.
+ */
+function getAssignmentGroupQuery() {
   var assignmentGroupIds = [];
-
   var assignedToId = current.getValue('assigned_to');
 
   // return everything if the assigned_to value is empty
@@ -138,13 +163,18 @@ function backfillAssignmentGroup() {
 belongs in a Script Include:
 
 ```js
-var AssignmentGroup = Class.create();
-AssignmentGroup.prototype = {
-  initialize: function() {},
+var AssignmentGroupContext = Class.create();
+AssignmentGroupContext.prototype = {
+  initialize: function () {
+  },
 
-  backfillAssignmentGroup: function() {
+  /**
+   * Gets an encoded query for the groups the assigned user belongs to.
+   *
+   * @returns {string} A sys_idIN query of the user's groups, or nothing when no user is assigned.
+   */
+  getAssignmentGroupQuery: function () {
     var assignmentGroupIds = [];
-
     var assignedToId = current.getValue('assigned_to');
 
     if (!assignedToId) {
@@ -163,7 +193,7 @@ AssignmentGroup.prototype = {
     return 'sys_idIN' + assignmentGroupIds.join(',');
   },
 
-  type: 'AssignmentGroup'
+  type: 'AssignmentGroupContext'
 };
 ```
 
