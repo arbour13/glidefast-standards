@@ -55,9 +55,9 @@ function createFavoriteRecord(userSysId, recordSysId) {
 ## Names
 
 - Names say what something is for. Well-known abbreviations are fine, and the `Gr` suffix is encouraged: `incidentGr`, not `incidentRecord`. Never a bare `gr` or `rec`, or an abbreviation a reader has to guess. Variables are camelCase, never snake case. A constant declared with `const`, in ES6 or later, can be all uppercase. A constant declared with `var` stays camelCase.
-- A GlideRecord variable is `<table>Gr` (`incidentGr`), or `glideRecord` when the table isn't fixed. GlideAggregate follows suit: `<table>Ga`.
+- A GlideRecord variable is `<table>Gr` (`incidentGr`), or `glideRecord` when the table isn't fixed. GlideAggregate follows suit: `<table>Ga`, or `glideAggregate` when the table isn't fixed.
 - Store a result you use more than once in a well-named variable instead of calling the function again.
-- A Script Include name is singular and says what it's about: `<Table>Context` (`UserContext`) by default. In the global scope on a client instance, start it with the client's agreed prefix (`AcmeUser`). Never `Utils`, `Helper`, or similar.
+- A Script Include name is singular and says what it's about: the bare table noun (`User`) by default, since the scope already says whose it is. In the global scope on a client instance, start it with the client's agreed prefix (`AcmeUser`). Never `Utils`, `Helper`, or similar.
 - Record functions are `get...Record`, `create...Record`, `update...Record`, and `delete...Record`. A list is `get...Records`, and a count is `get...RecordCount`.
 
 ## Structure
