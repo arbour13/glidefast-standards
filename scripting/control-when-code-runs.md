@@ -44,15 +44,6 @@ function onChange(control, oldValue, newValue, isLoading) {
 layer in the standard guards, cheapest first, so the expensive server call happens as rarely as possible:
 
 ```js
-/**
- * Fills in the assignment group from the CI's support group when the CI changes.
- *
- * @param {Object} control The field's HTML element.
- * @param {string} oldValue The field's value when the form loaded.
- * @param {string} newValue The field's new value.
- * @param {boolean} isLoading True while the form is loading.
- * @param {boolean} isTemplate True when a template set the value.
- */
 function onChange(control, oldValue, newValue, isLoading, isTemplate) {
   // isLoading: nothing to do on form load - the logic already ran when the field last changed
   if (isLoading) {

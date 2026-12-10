@@ -13,12 +13,6 @@ Instead, build the filter in a list, copy its encoded query string, and use that
 To count rows you have two options: `getRowCount()` on a GlideRecord, or GlideAggregate. GlideRecord retrieves every matching record and then counts them, which does not scale as the table grows. GlideAggregate asks the database to count, which is fast and scales cleanly. Prefer it:
 
 ```js
-/**
- * Counts the incidents that match a query.
- *
- * @param {string} encodedQuery The encoded query to match.
- * @returns {number} The number of matching incidents.
- */
 function getIncidentRecordCount(encodedQuery) {
   var incidentGa = new GlideAggregate('incident');
 
@@ -84,12 +78,6 @@ g_scratchpad.managerName = current.getDisplayValue('caller_id.manager');
 When the need arises dynamically, call a client-callable Script Include asynchronously. Always use the asynchronous `getXMLAnswer()`, never a synchronous call. This is the client half of that call:
 
 ```js
-/**
- * Gets an incident from the server, and passes it to a callback.
- *
- * @param {string} sysId The incident's sys_id.
- * @param {Function} callback Called with the incident, or null when none matches.
- */
 function getIncidentRecord(sysId, callback) {
   var glideAjax = new GlideAjax('IncidentContext');
 
@@ -107,11 +95,6 @@ backed by an `AbstractAjaxProcessor` Script Include on the server:
 ```js
 var ConfigurationItemContext = Class.create();
 ConfigurationItemContext.prototype = Object.extendsObject(AbstractAjaxProcessor, {
-  /**
-   * Checks whether a CI's support group matches an assignment group.
-   *
-   * @returns {string} A message that says whether the groups match.
-   */
   getSupportGroup: function () {
     var configurationItemId = this.getParameter('sysparm_configuration_item_id');
     var assignmentGroupId = this.getParameter('sysparm_assignment_group_id');

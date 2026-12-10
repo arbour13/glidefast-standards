@@ -24,12 +24,6 @@ When a function cannot do its job, log the problem with enough context to find i
 Check the result of every `insert()` and `update()`, and throw when it is empty:
 
 ```js
-/**
- * Saves the record, and throws when the save fails.
- *
- * @param {GlideRecord} glideRecord The record to save.
- * @returns {string} The sys_id of the saved record.
- */
 function updateRecord(glideRecord) {
   var recordId = glideRecord.update();
 
@@ -51,12 +45,6 @@ A function that looks something up can still return `null` when nothing matches,
 Some operations can fail at runtime through no fault of your logic - parsing a string that turns out not to be valid JSON, calling an integration that times out, reading a record on a table a plugin never activated. An unhandled failure aborts the whole transaction, and the user gets a stack trace instead of a useful message. Wrap the operation that can realistically fail in a `try`/`catch`, log the error with enough context to find it, and throw:
 
 ```js
-/**
- * Parses a request payload, and throws when it is not valid JSON.
- *
- * @param {string} jsonString The payload as a JSON string.
- * @returns {Object} The parsed payload.
- */
 function getRequestPayload(jsonString) {
   try {
     return JSON.parse(jsonString);
@@ -108,9 +96,6 @@ But client-side validation is not enough on its own, because data can change bet
 (function executeRule(current, previous) {
   isCiAvailable();
 
-  /**
-   * Clears the item, and shows an error, when it is already allocated for the requested dates.
-   */
   function isCiAvailable() {
     var loanerContext = new LoanerContext();
 

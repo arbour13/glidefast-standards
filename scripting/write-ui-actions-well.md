@@ -12,11 +12,6 @@ Match the side to the work. Validation the browser can do needs no server round 
 
 ```js
 // Client UI Action - runs in the browser with g_form
-/**
- * Saves the form when it has a short description.
- *
- * @returns {boolean} False when the short description is empty.
- */
 function validateAndSubmit() {
   if (!g_form.getValue('short_description')) {
     g_form.addErrorMessage('Enter a short description first.');

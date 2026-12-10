@@ -24,13 +24,6 @@ Write ServiceNow code to these standards. When a rule here doesn't cover a case,
 Statements of the same shape sit together, and one blank line separates groups of different shapes. Plain `var` assignments are one shape. Creating a GlideRecord is its own shape. A run of method calls on the same object is one shape. `return` and each `if`, `for`, or `while` block are their own shape.
 
 ```javascript
-/**
- * Adds a record to a user's favorites.
- *
- * @param {string} userSysId The user's sys_id.
- * @param {string} recordSysId The sys_id of the record to add.
- * @returns {string} The new favorite's sys_id.
- */
 function createFavoriteRecord(userSysId, recordSysId) {
   if (!userSysId || !recordSysId) {
     _throwError('createFavoriteRecord', 'userSysId and recordSysId are required.');
@@ -174,8 +167,7 @@ var IncidentContext = function () {
 
 ## Documentation
 
-- Every function has a short JSDoc block: a one-line description, each `@param`, and `@returns`. Optional parameters are in brackets with their default: `[secure=false]`.
-- Few comments otherwise. Where a comment would say what a block does, extract a function whose name says it. Keep a comment only for a reason the name can't carry, in one line.
+- Few comments. Where a comment would say what a block does, extract a function whose name says it. Keep a comment only for a reason the name can't carry, in one line.
 
 ## Before you hand it over
 

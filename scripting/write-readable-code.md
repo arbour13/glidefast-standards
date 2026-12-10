@@ -18,18 +18,6 @@ stopReturnReminders(recordGr);
 
 Where a comment is still needed, such as for a platform quirk or a reason the code cannot show, keep it to one plain line. Never restate what the code already says.
 
-Give every function a short [JSDoc](https://jsdoc.app/) block with its purpose, its inputs, and its output:
-
-```js
-/**
- * Saves a user preference for the current user, and updates it only when the value changed.
- *
- * @param {string} preferenceName Name of the user preference.
- * @param {string} preferenceValue Value of the user preference.
- * @returns {boolean} True if the preference was updated, false if it was left unchanged.
- */
-```
-
 ## Use White Space
 
 Empty lines and spaces make code readable, and readable code is easier to fix. Blank lines group related statements so the logical structure is visible; spaces within a line make the individual tokens legible. Indent with two spaces, even where ServiceNow's **Format Code** button uses four.
@@ -55,14 +43,6 @@ relationshipGr.insert();
 A few spaces, blank lines, and consistent braces make the same logic obvious - and always wrap an `if` body in curly braces, even a one-liner:
 
 ```js
-/**
- * Relates two CIs with a relationship type.
- *
- * @param {string} typeId The sys_id of the relationship type.
- * @param {GlideRecord} childGr The child CI.
- * @param {GlideRecord} parentGr The parent CI.
- * @returns {string} The new relationship's sys_id, or nothing when there is nothing to create.
- */
 function createRelationship(typeId, childGr, parentGr) {
   var relationshipGr = new GlideRecord('cmdb_rel_ci');
   var relationshipTypeGr = new GlideRecord('cmdb_rel_type');
@@ -136,14 +116,6 @@ function del(r, d, s) {
 Rename everything for intent and it reads itself:
 
 ```js
-/**
- * Deletes a record when its state is canceled.
- *
- * @param {GlideRecord} glideRecord The record to check.
- * @param {number} state The record's state.
- * @param {number} defaultAnswer The answer when the record is kept.
- * @returns {number} 0 when the record was deleted, or defaultAnswer when it was kept.
- */
 function deleteIfCanceled(glideRecord, state, defaultAnswer) {
   var canceledState = 13;
   var answer = 0;
