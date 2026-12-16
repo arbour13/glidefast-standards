@@ -27,4 +27,4 @@ Build every deck on `general-ppt-template.pptx`, in this skill's folder. Never s
 ## Before you hand it over
 
 - Look at every slide as an image. Check for text that runs past its box, and for anything left from the template's samples.
-- Save a client's deck with the client's files, never in a code repo.
+- Save a client's deck in that client's repo, with its other documents. Never save one anywhere else without asking.
