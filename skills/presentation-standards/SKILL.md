@@ -9,7 +9,7 @@ Build every deck on `general-ppt-template.pptx`, in this skill's folder. Never s
 
 ## Building a deck
 
-1. Copy the template, then delete its sample, instruction, and icon slides. Keep only the slides you fill.
+1. Copy the template, then delete every slide you don't fill: the samples, instructions, and icons. Then delete every section left with no slides, and make sure each section you keep lists only its own slides. Deleting slides by script leaves the old section lists behind, so check them.
 2. Use the template's layouts:
    - **Title slide - Dark** for the first slide: the deck's title, and a short subtitle.
    - **Title only** for content slides. Put a one-line subtitle under the title in 18 pt, dark gray (`595959`).
