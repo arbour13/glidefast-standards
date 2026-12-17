@@ -21,8 +21,9 @@ A skill is a short set of instructions an AI tool loads so its work follows the 
 | [Technical Documentation Standards](skills/technical-documentation-standards/SKILL.md) | Architects and TCs | The sections of a technical design and how to fill them |
 | [Process Documentation Standards](skills/process-documentation-standards/SKILL.md) | BAs and BPCs | The sections of a process document and diagram conventions |
 | [Presentation Standards](skills/presentation-standards/SKILL.md) | Everyone | Building a deck on the company template, with its layouts and chart colors |
+| [Time Sheet](skills/time-sheet/SKILL.md) | Everyone | Building your daily and weekly time sheet, hours and notes, from your commits, AI chats, calendar, email, and Slack |
 
-Writing, presentations, and the two documentation skills have no longer standard behind them. The skill is the standard.
+Writing, presentations, the time sheet, and the two documentation skills have no longer standard behind them. The skill is the standard.
 
 ## Using the skills
 
