@@ -7,11 +7,13 @@ description: Builds the user's time sheet from their own work records. Use when 
 
 Build the user's time sheet from what they actually did: hours per time sheet task for each day, and a short note per task to paste into the time sheet's comment.
 
-The user's own setup lives in a private time log repo, `~/Projects/time-log`. Its `CLAUDE.md` holds their tasks, where unclear work goes, and their format. Read it first. Where it differs from this skill, it wins.
+The user's own setup lives in a private time log repo. Its `CLAUDE.md` holds their tasks, where unclear work goes, and their format. Read it first. Where it differs from this skill, it wins.
+
+To find it, use the path the user's own instructions give. Otherwise look for a `time-log` folder anywhere under `~/Projects`, such as `~/Projects/time-log` or `~/Projects/<group>/time-log`.
 
 ## First run
 
-If `~/Projects/time-log` doesn't exist, set it up before building anything.
+If no time log repo turns up, ask the user whether they have one before setting one up. Then set it up before building anything.
 
 1. Create the repo with a `weeks/` folder and a `CLAUDE.md`. Make it private if it goes to a Git host.
 2. Ask in one numbered list:
