@@ -20,8 +20,8 @@ Ask for anything you don't have: the requirement or story, the client's ServiceN
 3. Out of scope: what this design doesn't cover.
 4. Design decisions: each choice with the options considered and why this one. Prefer configuration over code, and out-of-the-box over custom.
 5. Data model: new and changed tables and fields, with type, reference, and purpose.
-6. Logic: each Business Rule, Script Include, Flow, and Client Script, with when it runs and what it does. All scripts follow the scripting-standards skill.
-7. User interface: forms, lists, portal pages, and widgets. Styling follows the css-standards skill.
+6. Logic: each Business Rule, Script Include, Flow, and Client Script, with when it runs and what it does. All scripts follow the coding-standards skill.
+7. User interface: forms, lists, portal pages, and widgets. Styling follows the coding-standards skill.
 8. Security: roles, ACLs, and which data each role can see and change.
 9. Integrations: the other system, the direction, the method, the authentication, and error handling.
 10. Notifications.

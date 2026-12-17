@@ -1,11 +1,6 @@
----
-name: css-standards
-description: Standards for Service Portal and Employee Center styling. Use when writing or reviewing widget CSS, theme CSS includes, theme variables, widget HTML templates, or portal JS includes.
----
+# Portal Styling and Widgets
 
-# CSS Standards
-
-Write portal styling to these standards. Before naming anything, look at one of the client's existing widgets and match its naming conventions, such as how it names classes.
+These rules add to the core rules in [SKILL.md](SKILL.md) for portal styling: widget CSS, theme CSS Includes, theme variables, widget HTML templates, and portal JS Includes. Before naming anything, look at one of the client's existing widgets and match its naming conventions, such as how it names classes.
 
 ## Where styling goes
 
@@ -61,10 +56,9 @@ ServiceNow doesn't compile Sass the way standard tools do. These break on the in
 - A closed panel or drawer is `inert`, and a hidden element gives its space back.
 - Collapsible sections start closed.
 
-## Comments and file endings
+## Comments
 
-- Minimal comments. Most rules need none. Where one is needed, one plain line naming what the rule does or the platform quirk it works around. No dates, names, or change history, since comments ship to the client's instance.
-- A CSS or SCSS file ends on one empty line.
+- Most rules need no comment. Where one is needed, one plain line naming what the rule does or the platform quirk it works around. Comments ship to the client's instance.
 
 ## In AngularJS widget code
 

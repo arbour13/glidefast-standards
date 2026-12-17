@@ -131,13 +131,35 @@ function deleteIfCanceled(glideRecord, state, defaultAnswer) {
 }
 ```
 
-Iterate arrays with `forEach`, `map`, and `filter`, which name each item and need no counter. A `for` loop is fine where one of those does not fit, and there `i` is a clear name for the counter:
+Well-known abbreviations are fine. Write one as a word, with a capital first letter and the rest lowercase, even at two letters: `sysId`, `userId`, `getHtml`, `XmlParser`. At the start of a name it is all lowercase: `htmlContent`. ServiceNow's own names keep their spelling, such as `gs.getUserID()` and `sys_id`.
+
+Variables and functions are camelCase. A constant declared with `const`, in ES6 and later, is all caps with underscores: `MAX_RETRIES`. ES5 has no `const`, so a constant there is a camelCase `var`.
+
+Prefer `forEach`, `map`, and `filter` for arrays, which name each item and need no counter. When you touch a `for` loop that one of them can replace, convert it. A `for` loop stays where the code must stop early, and there `i` is a clear name for the counter:
 
 ```js
 list.forEach(function (item) {
   processItem(item);
 });
 ```
+
+## Match the JavaScript Mode
+
+Write for the JavaScript mode the script runs in. ES6 and later have `const`, `let`, arrow functions, and template literals, so use them there. ES5 mode has none of them, so join strings with `+`:
+
+```js
+// ES5
+var message = 'Incident ' + number + ' was assigned to ' + assignee;
+```
+
+```js
+// ES6 and later
+const message = `Incident ${number} was assigned to ${assignee}`;
+```
+
+## End Every File with One Newline
+
+Every script file ends with exactly one newline after its last line. Editors and formatters add it by default, and a repo's `.editorconfig` sets `insert_final_newline = true` so they agree. A script pasted into ServiceNow shows it as one empty line at the end, which does no harm.
 
 ## Store Repeated Results in a Variable
 

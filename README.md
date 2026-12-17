@@ -11,19 +11,18 @@ The full standards, written for people to read.
 
 ## Skills
 
-A skill is a short set of instructions an AI tool loads so its work follows the standards from the start. Each is one file, `skills/<name>/SKILL.md`.
+A skill is a short set of instructions an AI tool loads so its work follows the standards from the start. Each is a folder, `skills/<name>/`, with its instructions in `SKILL.md`. Coding Standards also has one file per language, which the AI reads only when it works in that language.
 
 | Skill | For | What it covers |
 | --- | --- | --- |
-| [Scripting Standards](skills/scripting-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews a ServiceNow script |
-| [CSS Standards](skills/css-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews portal styling |
+| [Coding Standards](skills/coding-standards/SKILL.md) | Architects, TCs, and anyone building with AI | The rules an AI follows when it writes or reviews code: ServiceNow scripts, portal styling, TypeScript, Svelte, Node, and Python |
 | [Writing Standards](skills/writing-standards/SKILL.md) | Everyone in Delivery | Spelling, punctuation, and plain wording |
 | [Technical Documentation Standards](skills/technical-documentation-standards/SKILL.md) | Architects and TCs | The sections of a technical design and how to fill them |
 | [Process Documentation Standards](skills/process-documentation-standards/SKILL.md) | BAs and BPCs | The sections of a process document and diagram conventions |
 | [Presentation Standards](skills/presentation-standards/SKILL.md) | Everyone | Building a deck on the company template, with its layouts and chart colors |
 | [Time Sheet](skills/time-sheet/SKILL.md) | Everyone | Building your daily and weekly time sheet, hours and notes, from your commits, AI chats, calendar, email, and Slack |
 
-Writing, presentations, the time sheet, and the two documentation skills have no longer standard behind them. The skill is the standard.
+Writing, presentations, the time sheet, the two documentation skills, and the TypeScript, Svelte, and Python files in Coding Standards have no longer standard behind them. The skill is the standard.
 
 ## Using the skills
 

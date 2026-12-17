@@ -1,27 +1,17 @@
----
-name: scripting-standards
-description: Standards for ServiceNow scripting. Use when writing, reviewing, or fixing a Script Include, Business Rule, Client Script, UI Action, ACL, Scripted REST API, Scheduled Job, Fix Script, or background script.
----
+# ServiceNow Scripts
 
-# Scripting Standards
-
-Write ServiceNow code to these standards. When a rule here doesn't cover a case, follow the existing code in the project, and ask before guessing.
+These rules add to the core rules in [SKILL.md](SKILL.md) for every server and client script.
 
 ## Formatting
 
-- Single quotes. Two-space indent, even where ServiceNow's Format Code uses four.
-- Braces on every block, even a one-line `if`, with the body on its own line. A blank line before `} else {`.
-- A ternary is fine for a small expression that chooses a value. Prefer `if` and `else` for anything more, and never use a ternary for control flow.
-- No terse tricks such as `!!`. Write the explicit check: `return !gs.nil(sysId);`.
-- Declare and assign on one line. Each object property on its own line.
-- Anonymous functions are written `function (`, with a space.
-- Prefer `forEach`, `map`, and `filter` for arrays. A `for` loop is fine where they don't fit. Iterate a GlideRecord with `while (incidentGr.next())`.
-- Match the JavaScript mode the script runs in. In ES5 mode, join strings with `+`, since template literals don't run there.
-- End the file on its last line of code, with no trailing newline. People paste scripts into ServiceNow, where a final newline shows as an empty line.
+- Two-space indent, even where ServiceNow's Format Code uses four.
+- A blank line before `} else {`.
+- Semicolons end every statement.
+- Match the JavaScript mode the script runs in. ES5 mode has no `const`, `let`, arrow functions, or template literals. In ES6 and later, use them.
 
 ## Blank lines follow statement shape
 
-Statements of the same shape sit together, and one blank line separates groups of different shapes. Plain `var` assignments are one shape. Creating a GlideRecord is its own shape. A run of method calls on the same object is one shape. `return` and each `if`, `for`, or `while` block are their own shape.
+Creating a GlideRecord is its own shape, and a run of method calls on the same record is one shape.
 
 ```javascript
 function createFavoriteRecord(userSysId, recordSysId) {
@@ -47,16 +37,15 @@ function createFavoriteRecord(userSysId, recordSysId) {
 
 ## Names
 
-- Names say what something is for. Well-known abbreviations are fine, and the `Gr` suffix is encouraged: `incidentGr`, not `incidentRecord`. Never a bare `gr` or `rec`, or an abbreviation a reader has to guess. Variables are camelCase, never snake case. A constant declared with `const`, in ES6 or later, can be all uppercase. A constant declared with `var` stays camelCase.
-- A GlideRecord variable is `<table>Gr` (`incidentGr`), or `glideRecord` when the table isn't fixed. GlideAggregate follows suit: `<table>Ga`, or `glideAggregate` when the table isn't fixed.
-- Store a result you use more than once in a well-named variable instead of calling the function again.
+- A GlideRecord variable is `<table>Gr` (`incidentGr`), or `glideRecord` when the table isn't fixed. GlideAggregate follows suit: `<table>Ga`, or `glideAggregate`. Never a bare `gr`.
 - A Script Include name is singular and says what it's about: the bare table noun (`User`) by default, since the scope already says whose it is. In the global scope on a client instance, start it with the client's agreed prefix (`AcmeUser`). Never `Utils`, `Helper`, or similar.
 - Record functions are `get...Record`, `create...Record`, `update...Record`, and `delete...Record`. A list is `get...Records`, and a count is `get...RecordCount`.
+- No script names a scope, such as `x_acme_app`, in property names, table names, or calls. Read the value from a system property instead. `global.` before a platform API, such as `global.GlideQuery`, is fine.
 
 ## Structure
 
 - Wrap every script in a function so its variables can't leak into the shared scope. Keep the wrapper a Business Rule gives you.
-- Put logic that more than one script needs in a Script Include, and call it from each one, so it lives in one place.
+- Put logic that more than one script needs in a Script Include, and call it from each one.
 - A Script Include uses `Class.create()`, the pattern ServiceNow generates. Public methods come first, with the main entry points at the top and configuration-style methods, such as one that returns a fixed list, last among them. Then all private methods as one block, each with a `_` prefix, in the order of the public methods that call them. `type` is the last property.
 
 ```javascript
@@ -128,14 +117,12 @@ var IncidentContext = function () {
 - Use a UI Policy instead of a Client Script to make a field mandatory, read-only, or visible.
 - No DOM manipulation. Use `g_form`.
 
-## Defensive code
+## Errors and logging
 
-- Validate input at the start of every function, and check a value exists before you use it.
 - Log and throw through a private `_throwError(functionName, message)` method that prefixes `<ScriptName>.<functionName>:`.
-- Wrap only the call that can really fail, such as `JSON.parse` or an integration, in `try`/`catch`. Log it with context, then throw. Never leave a `catch` empty.
 - Log with `gs.info`, `gs.warn`, and `gs.error` at the right level, with values you could debug from. Gate verbose logging behind a system property that's off by default. Don't ship `gs.log` or `gs.print`.
 - Re-check critical input on the server. Client validation alone isn't enough.
-- No `eval()`. Never build a query or a script from user input.
+- No `eval()`.
 - No hard-coded sys_ids, names, or people. Look values up, or read them from a system property.
 
 ## Business Rules
@@ -150,7 +137,7 @@ var IncidentContext = function () {
 
 - Use `GlideRecordSecure`, or check `canRead()` and `canWrite()`, whenever a user's request drives the query: client-callable Script Includes, Scripted REST APIs, and widgets.
 - Keep ACL scripts to in-memory checks, such as roles and values on the current record. No queries inside an ACL.
-- Keep passwords, tokens, and keys out of code. Use credential records.
+- Keep passwords, tokens, and keys in credential records.
 
 ## UI Actions
 
@@ -165,12 +152,7 @@ var IncidentContext = function () {
 - Fix Scripts are safe to run twice, check state before they write, and log what they changed. Run them on sub-production first.
 - Background scripts use `setLimit()` while you develop. Anything that must reach another instance goes in a Fix Script.
 
-## Documentation
-
-- Few comments. Where a comment would say what a block does, extract a function whose name says it. Keep a comment only for a reason the name can't carry, in one line.
-
 ## Before you hand it over
 
-- Every rule above holds.
 - Write a little, test it, and continue. Test on a personal developer instance or sub-production, including no records, no access, and large volumes.
 - Every API you don't use daily matches the ServiceNow API reference for the client's release.

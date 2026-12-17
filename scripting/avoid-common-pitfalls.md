@@ -20,6 +20,8 @@ var groupName = gs.getProperty('acme.group.name');
 
 Hard-coded names cause the same trouble the moment the organization changes. If a workflow needs approval from the IT director and you hard-code that person, you rewrite the workflow every time the role changes hands. Instead, create an **IT Director** group, use a Group Approval activity, and change group membership when the role changes - the workflow never moves.
 
+A scope name, such as `x_acme_app`, is a hard-coded value too. No script names a scope in property names, table names, or calls, so the code still works when it moves to another scope. Read the value from a system property instead. `global.` before a platform API, such as `global.GlideQuery`, is fine.
+
 ## Avoid Dot-Walking to a Reference's sys_id
 
 A reference field's value already *is* a sys_id, so dot-walking to `.sys_id` forces an extra database query to load the referenced record and read it back:

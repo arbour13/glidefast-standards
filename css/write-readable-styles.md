@@ -93,6 +93,6 @@ Never write dates, names, ticket numbers, or an account of what a rule replaced.
 }
 ```
 
-## End the File on One Empty Line
+## End the File with One Newline
 
-A CSS or SCSS file, and the text of an include on the instance, ends on one empty line.
+A CSS or SCSS file, and the text of an include on the instance, ends with exactly one newline after its last line. Editors and formatters add it by default, and a repo's `.editorconfig` sets `insert_final_newline = true` so they agree.
