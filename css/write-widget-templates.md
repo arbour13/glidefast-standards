@@ -36,6 +36,22 @@ api.controller = function ($scope) {
 };
 ```
 
+## Use the Right Element
+
+Use the element made for the job: `<button>` for an action, `<a>` for a link, and headings in order. A `<button>` that doesn't submit a form has `type="button"`. Every form field has a label, and every image that carries meaning has `alt` text. A template has no inline `style` attributes. Styling goes in CSS.
+
+## Bind Server Text Safely
+
+Text from the server goes into a template through `{{ }}` binding, which escapes it. Use `ng-bind-html` only for markup the server has already cleaned, since anything else lets a script in.
+
+## Show Only What Applies
+
+Use `ng-if` to leave out what doesn't apply, and `ng-show` only for something that toggles often. Give `ng-repeat` a `track by` when its items have an id, so AngularJS doesn't rebuild every row when the list changes:
+
+```html
+<li ng-repeat="item in c.items track by item.sysId"><span>{{item.label}}</span></li>
+```
+
 ## Never Build a New List Inside a Template Expression
 
 A template expression must not call a function that returns a new array or object each time, such as `ng-repeat="item in c.getItems()"`. AngularJS sees a different value on every check, never settles, and throws an `infdig` error.

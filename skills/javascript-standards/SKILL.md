@@ -1,22 +1,24 @@
-# JavaScript
+---
+name: javascript-standards
+description: Standards for ServiceNow JavaScript. Use when writing, reviewing, or fixing a Script Include, Business Rule, Client Script, UI Action, ACL, Scripted REST API, Scheduled Job, Fix Script, background script, widget client or server script, UI Script, or AngularJS provider.
+---
 
-These rules add to the core rules in [SKILL.md](SKILL.md) for JavaScript. Scripts on a ServiceNow instance follow the ServiceNow section. Node scripts and browser code follow the section on JavaScript outside ServiceNow, and so does TypeScript.
+# JavaScript Standards
 
-## ServiceNow
+Write ServiceNow JavaScript to these standards. When a rule here doesn't cover a case, follow the existing code in the project, and ask before guessing. A project's own written rules win over these.
 
-These hold for every server and client script on an instance, including widget scripts.
+## Formatting
 
-
-### Formatting
-
-- Two-space indent, even where ServiceNow's Format Code uses four.
-- A blank line before `} else {`.
+- Single quotes. Two-space indent, even where ServiceNow's Format Code uses four.
+- Braces on every block, even a one-line `if`, with the body on its own line. A blank line before `} else {`.
 - Semicolons end every statement.
-- Match the JavaScript mode the script runs in. ES5 mode has no `const`, `let`, arrow functions, or template literals. In ES6 and later, use them.
+- Declare and assign on one line. Each object property on its own line.
+- Every file ends with exactly one newline after its last line. A project's `.editorconfig` sets `insert_final_newline = true` so editors and formatters agree. Pasted into ServiceNow, it shows as one empty line, which does no harm.
+- Match the JavaScript mode the script runs in. ES6 and later have `const`, `let`, arrow functions, and template literals, so use them there. ES5 mode has none of them, so join strings with `+`.
 
-### Blank lines follow statement shape
+## Blank lines follow statement shape
 
-Creating a GlideRecord is its own shape, and a run of method calls on the same record is one shape.
+Statements of the same shape sit together, and one blank line separates groups of different shapes. Plain assignments are one shape. Creating a GlideRecord is its own shape. A run of method calls on the same object is one shape. `return` and each `if`, `for`, `while`, or `try` block are their own shape.
 
 ```javascript
 function createFavoriteRecord(userSysId, recordSysId) {
@@ -40,14 +42,26 @@ function createFavoriteRecord(userSysId, recordSysId) {
 }
 ```
 
-### Names
+## Names
 
+- Names say what something is for. Never a bare `gr`, `rec`, or `tmp`, or an abbreviation a reader has to guess.
+- Well-known abbreviations are fine. Write one as a word: capital first letter, the rest lowercase, even at two letters: `sysId`, `userId`, `getHtml`, `XmlParser`. At the start of a name it is all lowercase: `htmlContent`. ServiceNow's own names keep their spelling: `gs.getUserID()`, `sys_id`.
+- Variables and functions are camelCase. A constant declared with `const` at the top of a script, in ES6 and later, is all caps with underscores: `MAX_RETRIES`. ES5 has no `const`, so a constant there is a camelCase `var`.
 - A GlideRecord variable is `<table>Gr` (`incidentGr`), or `glideRecord` when the table isn't fixed. GlideAggregate follows suit: `<table>Ga`, or `glideAggregate`. Never a bare `gr`.
 - A Script Include name is singular and says what it's about: the bare table noun (`User`) by default, since the scope already says whose it is. In the global scope on a client instance, start it with the client's agreed prefix (`AcmeUser`). Never `Utils`, `Helper`, or similar.
 - Record functions are `get...Record`, `create...Record`, `update...Record`, and `delete...Record`. A list is `get...Records`, and a count is `get...RecordCount`.
 - No script names a scope, such as `x_acme_app`, in property names, table names, or calls. Read the value from a system property instead. `global.` before a platform API, such as `global.GlideQuery`, is fine.
+- Store a result you use more than once in a well-named variable instead of calling the function again.
 
-### Structure
+## Statements
+
+- Prefer `forEach`, `map`, and `filter` for arrays. When you touch a `for` loop that one of them can replace, convert it. Keep a `for` loop where the code must stop early. Iterate a GlideRecord with `while (incidentGr.next())`.
+- A ternary is fine for a small expression that chooses a value. Prefer `if` and `else` for anything more, and never use a ternary for control flow.
+- No terse tricks, such as `!!value`. Write the explicit check: `return !gs.nil(sysId);`.
+- Use `===` and `!==`, never `==` or `!=`.
+- An anonymous function is written `function (`, with a space.
+
+## Structure
 
 - Wrap every script in a function so its variables can't leak into the shared scope. Keep the wrapper a Business Rule gives you.
 - Put logic that more than one script needs in a Script Include, and call it from each one.
@@ -101,7 +115,7 @@ var IncidentContext = function () {
 - A client-callable Script Include can call a server-side Script Include for its logic instead of holding its own copy.
 - Back an advanced reference qualifier with a Script Include that returns an encoded query.
 
-### Data
+## Data
 
 - Count with GlideAggregate, never `getRowCount()`.
 - Use `setLimit(1)` when you only need to know whether a record exists.
@@ -113,7 +127,7 @@ var IncidentContext = function () {
 - Check the result of `insert()` and `update()`, and throw when it's empty.
 - Avoid heavy queries on large tables. Precompute the answer when the same lookup runs often.
 
-### On the client
+## On the client
 
 - Use data already on the form first. Push what's known at load through `g_scratchpad` from a display Business Rule.
 - Call the server with GlideAjax and the asynchronous `getXMLAnswer()`. Never client-side GlideRecord or `g_form.getReference()`.
@@ -122,15 +136,7 @@ var IncidentContext = function () {
 - Use a UI Policy instead of a Client Script to make a field mandatory, read-only, or visible.
 - No DOM manipulation. Use `g_form`.
 
-### Errors and logging
-
-- Log and throw through a private `_throwError(functionName, message)` method that prefixes `<ScriptName>.<functionName>:`.
-- Log with `gs.info`, `gs.warn`, and `gs.error` at the right level, with values you could debug from. Gate verbose logging behind a system property that's off by default. Don't ship `gs.log` or `gs.print`.
-- Re-check critical input on the server. Client validation alone isn't enough.
-- No `eval()`.
-- No hard-coded sys_ids, names, or people. Look values up, or read them from a system property.
-
-### Business Rules
+## Business Rules
 
 - Give every Business Rule a condition in the Condition or Filter Conditions field, not in the script.
 - Choose the timing for the job: display to pass data to the client, before to change the current record, after to update related records right away, and async for work that can wait.
@@ -138,65 +144,49 @@ var IncidentContext = function () {
 - Space the Order values 100, 200, 300. A rule that sets a value runs before a rule that reads it. Keep tightly coupled steps in one rule or one Script Include.
 - Hand slow follow-on work to the event queue with `gs.eventQueue()` and a Script Action.
 
-### Security
+## Security
 
 - Use `GlideRecordSecure`, or check `canRead()` and `canWrite()`, whenever a user's request drives the query: client-callable Script Includes, Scripted REST APIs, and widgets.
 - Keep ACL scripts to in-memory checks, such as roles and values on the current record. No queries inside an ACL.
 - Keep passwords, tokens, and keys in credential records.
 
-### UI Actions
+## UI Actions
 
 - Run validation on the client and record changes on the server.
 - Always set a condition so the action shows only where it applies.
 - After a server action, redirect with `action.setRedirectURL()` and confirm with `gs.addInfoMessage()`.
 - Check first whether a UI Policy or Flow does the job with no script.
 
-### Unattended scripts
+## Unattended scripts
 
 - Scheduled Jobs process a capped batch per run, or only the records that still need work.
 - Fix Scripts are safe to run twice, check state before they write, and log what they changed. Run them on sub-production first.
 - Background scripts use `setLimit()` while you develop. Anything that must reach another instance goes in a Fix Script.
 
-### Before you hand it over
-
-- Write a little, test it, and continue. Test on a personal developer instance or sub-production, including no records, no access, and large volumes.
-- Every API you don't use daily matches the ServiceNow API reference for the client's release.
-
-### Widgets
+## Widgets
 
 - Don't customize or clone an out-of-the-box widget to change how it behaves. A customized widget stops taking upgrades. Make the change in the theme's JS Includes instead.
 - A widget's client script is `api.controller = function (...) { };`, and its server script is wrapped in `(function () { })();`.
-- A template expression never calls a function that returns a new array or object (`ng-repeat="item in c.getItems()"`). It never settles and throws `infdig`. Compute the list into a property and update it when the data changes.
 - A scroll or animation loop never relies on `requestAnimationFrame` alone to finish. Race it against a `setTimeout`.
 
-## Outside ServiceNow
+## Errors and logging
 
-### Formatting
+- Validate input at the start of every function, and check a value exists before you use it.
+- Wrap only the call that can really fail, such as `JSON.parse` or an integration, in `try` and `catch`. Log it with context, then throw. Never leave a `catch` empty.
+- Log and throw through a private `_throwError(functionName, message)` method that prefixes `<ScriptName>.<functionName>:`.
+- Log with `gs.info`, `gs.warn`, and `gs.error` at the right level, with values you could debug from. Gate verbose logging behind a system property that's off by default. Don't ship `gs.log` or `gs.print`.
+- Re-check critical input on the server. Client validation alone isn't enough.
+- No `eval()`.
+- No hard-coded sys_ids, names, or people. Look values up, or read them from a system property.
+- Never build a query or a script from user input.
 
-- Semicolons end every statement.
-- A trailing comma after the last item of an object, array, or parameter list that spans several lines.
-- Use the project's module type. ES modules (`import` and `export`) by default. A `.cjs` file uses `require`.
+## Comments
 
-### Variables
+- Few comments. Where a comment would say what a block does, extract a function whose name says it. Keep a comment only for a reason the name can't carry, in one plain line.
+- No dates, names, ticket numbers, or change history in comments.
 
-- `const` by default, and `let` only when the value changes. Never `var`.
-- Use `??` for a default when `0`, `false`, or `''` are valid values, and `?.` to read through something that can be missing.
+## Before you hand it over
 
-### Functions
-
-- A top-level function is a named `function` declaration. Callbacks are arrow functions.
-- Use `async` and `await` instead of chains of `.then()`. Never leave a promise unhandled.
-- A module exports what other files use and nothing else.
-
-### Node scripts
-
-- Open with a comment that says what the script does and how to run it, with its arguments.
-- Import Node's built-in modules with the `node:` prefix: `import { readFileSync } from 'node:fs';`.
-- Find files relative to the script with `import.meta.url`, not the folder it was run from.
-- Run another program with `execFileSync` or `spawn` and its arguments as an array. Never build a shell command string from input.
-- Exit with a non-zero code when the script fails, with a message that says what went wrong.
-
-### Tests
-
-- New logic gets a test in the project's test runner, such as Vitest or `node --test`.
-- Run `npm test`, and `npm run check` where the project has one, before you finish.
+- Every rule above holds.
+- Write a little, test it, and continue. Test on a personal developer instance or sub-production, including no records, no access, and large volumes.
+- Every API you don't use daily matches the ServiceNow API reference for the client's release.

@@ -11,18 +11,21 @@ The full standards, written for people to read.
 
 ## Skills
 
-A skill is a short set of instructions an AI tool loads so its work follows the standards from the start. Each is a folder, `skills/<name>/`, with its instructions in `SKILL.md`. Coding Standards also has one file per language, which the AI reads only when it works in that language.
+A skill is a short set of instructions an AI tool loads so its work follows the standards from the start. Each is one file, `skills/<name>/SKILL.md`. Each coding skill covers one language.
 
 | Skill | For | What it covers |
 | --- | --- | --- |
-| [Coding Standards](skills/coding-standards/SKILL.md) | Architects, TCs, and anyone building with AI | The rules an AI follows when it writes or reviews code: ServiceNow scripts, portal styling, TypeScript, Svelte, Node, and Python |
+| [JavaScript Standards](skills/javascript-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews a ServiceNow script, server or client |
+| [CSS Standards](skills/css-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews portal styling |
+| [HTML Standards](skills/html-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews a widget template |
+| [Fluent Standards](skills/fluent-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews ServiceNow SDK Fluent code |
 | [Writing Standards](skills/writing-standards/SKILL.md) | Everyone in Delivery | Spelling, punctuation, and plain wording |
 | [Technical Documentation Standards](skills/technical-documentation-standards/SKILL.md) | Architects and TCs | The sections of a technical design and how to fill them |
 | [Process Documentation Standards](skills/process-documentation-standards/SKILL.md) | BAs and BPCs | The sections of a process document and diagram conventions |
 | [Presentation Standards](skills/presentation-standards/SKILL.md) | Everyone | Building a deck on the company template, with its layouts and chart colors |
 | [Time Sheet](skills/time-sheet/SKILL.md) | Everyone | Building your daily and weekly time sheet, hours and notes, from your commits, AI chats, calendar, email, and Slack |
 
-Writing, presentations, the time sheet, the two documentation skills, and the parts of Coding Standards for JavaScript outside ServiceNow, TypeScript, Svelte, and Python have no longer standard behind them. The skill is the standard.
+Writing, presentations, the time sheet, the two documentation skills, and Fluent Standards have no longer standard behind them. The skill is the standard.
 
 ## Using the skills
 

@@ -1,6 +1,15 @@
-# CSS and SCSS
+---
+name: css-standards
+description: Standards for ServiceNow portal styling in CSS and SCSS. Use when writing or reviewing widget CSS, theme CSS Includes, theme variables, or any Service Portal or Employee Center styling.
+---
 
-These rules add to the core rules in [SKILL.md](SKILL.md) for CSS and SCSS. Most are for ServiceNow portals: widget CSS, theme CSS Includes, and theme variables. On a client's portal, look at one of the client's existing widgets before naming anything, and match its conventions, such as how it names classes.
+# CSS Standards
+
+Write portal styling to these standards. Before naming anything on a client's portal, look at one of the client's existing widgets and match its conventions, such as how it names classes. When a rule here doesn't cover a case, follow the existing code in the project, and ask before guessing.
+
+## Formatting
+
+- Two-space indent. Single quotes in strings.
 
 ## Where styling goes
 
@@ -53,6 +62,7 @@ ServiceNow doesn't compile Sass the way standard tools do. These break on the in
 - Every focusable element shows a full focus ring. Check that no ancestor with `overflow: hidden` clips it.
 - A hidden element gives its space back.
 
-## Comments
+## Comments and file endings
 
-- Most rules need no comment. Where one is needed, one plain line naming what the rule does or the platform quirk it works around. Comments ship to the client's instance.
+- Most rules need no comment. Where one is needed, one plain line naming what the rule does or the platform quirk it works around. No dates, names, or change history, since comments ship to the client's instance.
+- Every file ends with exactly one newline after its last line.
