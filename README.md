@@ -22,7 +22,7 @@ A skill is a short set of instructions an AI tool loads so its work follows the 
 | [Presentation Standards](skills/presentation-standards/SKILL.md) | Everyone | Building a deck on the company template, with its layouts and chart colors |
 | [Time Sheet](skills/time-sheet/SKILL.md) | Everyone | Building your daily and weekly time sheet, hours and notes, from your commits, AI chats, calendar, email, and Slack |
 
-Writing, presentations, the time sheet, the two documentation skills, and the TypeScript, Svelte, and Python files in Coding Standards have no longer standard behind them. The skill is the standard.
+Writing, presentations, the time sheet, the two documentation skills, and the parts of Coding Standards for JavaScript outside ServiceNow, TypeScript, Svelte, and Python have no longer standard behind them. The skill is the standard.
 
 ## Using the skills
 

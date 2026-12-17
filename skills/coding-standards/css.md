@@ -1,6 +1,6 @@
-# Portal Styling and Widgets
+# CSS and SCSS
 
-These rules add to the core rules in [SKILL.md](SKILL.md) for portal styling: widget CSS, theme CSS Includes, theme variables, widget HTML templates, and portal JS Includes. Before naming anything, look at one of the client's existing widgets and match its naming conventions, such as how it names classes.
+These rules add to the core rules in [SKILL.md](SKILL.md) for CSS and SCSS. Most are for ServiceNow portals: widget CSS, theme CSS Includes, and theme variables. On a client's portal, look at one of the client's existing widgets before naming anything, and match its conventions, such as how it names classes.
 
 ## Where styling goes
 
@@ -29,11 +29,9 @@ These rules add to the core rules in [SKILL.md](SKILL.md) for portal styling: wi
 - Create a variable only when a value is reused. Don't pre-seed a list.
 - Name a theme's variables clearly, then give ServiceNow the names it reads as aliases: `$brand-primary: $navy-500;`.
 
-## Class names and templates
+## Class names
 
-- Follow the client's own class naming. Use BEM only where the client's widgets do, and then write each class in full.
-- A widget's client script is `api.controller = function (...) { };`, and its server script is wrapped in `(function () { })();`.
-- In a widget template, each `<a>` and `<li>` is on one line with its contents inline. Containers open and close on their own lines. No blank lines in a template. Space between an icon and its text comes from CSS, not line breaks.
+- Follow the project's own class naming. On a client's portal, use BEM only where the client's widgets do, and then write each class in full.
 
 ## ServiceNow's Sass compiler
 
@@ -53,14 +51,8 @@ ServiceNow doesn't compile Sass the way standard tools do. These break on the in
 ## Accessibility
 
 - Every focusable element shows a full focus ring. Check that no ancestor with `overflow: hidden` clips it.
-- A closed panel or drawer is `inert`, and a hidden element gives its space back.
-- Collapsible sections start closed.
+- A hidden element gives its space back.
 
 ## Comments
 
 - Most rules need no comment. Where one is needed, one plain line naming what the rule does or the platform quirk it works around. Comments ship to the client's instance.
-
-## In AngularJS widget code
-
-- A template expression never calls a function that returns a new array or object (`ng-repeat="item in c.getItems()"`). It never settles and throws `infdig`. Compute the list into a property and update it when the data changes.
-- A scroll or animation loop never relies on `requestAnimationFrame` alone to finish. Race it against a `setTimeout`.

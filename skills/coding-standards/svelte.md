@@ -1,6 +1,6 @@
 # Svelte
 
-These rules add to the core rules in [SKILL.md](SKILL.md) and the rules in [typescript.md](typescript.md) for Svelte 5 components.
+These rules add to the core rules in [SKILL.md](SKILL.md) for Svelte 5 components. A component's script also follows [typescript.md](typescript.md), its markup [html.md](html.md), and its styles [css.md](css.md).
 
 ## Files
 
@@ -20,8 +20,6 @@ These rules add to the core rules in [SKILL.md](SKILL.md) and the rules in [type
 - Event handlers are attributes: `onclick={save}`.
 - Pass content with snippets (`{#snippet}` and `{@render}`), not slots.
 - Give an `{#each}` block a key when its items can change: `{#each rows as row (row.id)}`.
-- An element with short content sits on one line with its content inline. A container opens and closes on its own lines.
-- A `<button>` that doesn't submit a form has `type="button"`.
 - Fix every warning `svelte-check` reports, including accessibility warnings.
 
 ## Style

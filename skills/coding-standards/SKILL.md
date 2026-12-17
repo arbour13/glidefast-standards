@@ -9,10 +9,11 @@ Write code to these standards. The rules below hold in every language. Then read
 
 | Working in | Read |
 | --- | --- |
-| ServiceNow scripts, server or client | [servicenow.md](servicenow.md) |
-| Portal CSS, SCSS, widget templates, and widget AngularJS | [portal.md](portal.md) |
-| TypeScript, and JavaScript outside ServiceNow, such as Node scripts | [typescript.md](typescript.md) |
-| Svelte components | [svelte.md](svelte.md), then [typescript.md](typescript.md) |
+| JavaScript, on a ServiceNow instance or outside it, such as Node scripts | [javascript.md](javascript.md) |
+| TypeScript | [javascript.md](javascript.md), then [typescript.md](typescript.md) |
+| CSS and SCSS, including portal themes | [css.md](css.md) |
+| HTML, including widget templates | [html.md](html.md) |
+| Svelte components | [svelte.md](svelte.md), with the TypeScript, HTML, and CSS files |
 | Python | [python.md](python.md) |
 
 When a rule doesn't cover a case, follow the existing code in the project, and ask before guessing. A project's own written rules win over these.
