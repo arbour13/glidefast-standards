@@ -27,7 +27,7 @@ Writing, presentations, the time sheet, and the two documentation skills have no
 
 ## Using the skills
 
-**In Claude Code.** This repo is a plugin. You need read access to it, and Git signed in to GitHub. Run these once:
+**In Claude Code.** This repo is a public plugin, so anyone can install it. Run these once:
 
     claude plugin marketplace add arbour13/standards
     claude plugin install standards@standards
