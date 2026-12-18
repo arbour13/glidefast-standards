@@ -21,6 +21,16 @@ Write to these standards. Check them before you finish, not after someone points
 - Sentences that open on a fragment. Every sentence names its subject.
 - Vague nouns on their own. Name the thing.
 - Mannered phrasing: "not X, but Y", colon-then-reveal sentences, scare quotes, "worth noting", "it's important to note".
+- Closing lines that only repeat the paragraph, such as "That is the real win."
+- Run-ups before the point, such as "Here's the thing" or "Let's dive in". Start with the point.
+- Lists padded to reach three items. Keep only the items that say something different.
+- Small changes described as milestones. Say what changed and by how much.
+- "-ing" phrases that claim meaning, such as "highlighting our commitment to quality". Keep one only when it states a real result.
+- A first sentence that repeats its heading.
+
+## Editing someone's draft
+
+- Keep every fact, name, number, date, quotation, and deadline, and the writer's level of certainty. Add no new facts. Ask when a detail is missing.
 
 ## Documents
 
