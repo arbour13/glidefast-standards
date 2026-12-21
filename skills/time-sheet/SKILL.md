@@ -9,7 +9,7 @@ Build the user's time sheet from what they actually did: hours per time sheet ta
 
 The user's own setup lives in a private time log repo. Its `CLAUDE.md` holds their tasks, where unclear work goes, and their format. Read it first. Where it differs from this skill, it wins.
 
-To find it, use the path the user's own instructions give. Otherwise look for a `time-log` folder anywhere under `~/Projects`, such as `~/Projects/time-log` or `~/Projects/<group>/time-log`.
+To find it, use the path the user's own instructions give. Otherwise look for a `time-sheets` or `time-log` folder anywhere under `~/Projects`, such as `~/Projects/time-sheets` or `~/Projects/<group>/time-sheets`.
 
 ## First run
 
