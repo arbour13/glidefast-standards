@@ -1,9 +1,12 @@
-/* Records what a portal page does, frame by frame, after each click and key press. Run this whole file in the page. It
-   presses nothing and changes no record.
+/* Records what a portal page does, frame by frame, as it loads and after each click and key press, until it settles.
+   Run this whole file in the page. It presses nothing and changes no record.
 
    reviewKit.report(most)               what was recorded since the last report, with the most lines per step (16)
    reviewKit.focusLog()                 where focus went since the last call, and the ring each control showed
    reviewKit.record(name, time)         record now, for a change no click or key starts
+   reviewKit.load(address, widths)      open a page in frames and record it from its first frame, as a fresh load
+   reviewKit.trace(selector, gap)       the last step's strength and place of what matches, every gap ms (50)
+   reviewKit.freeze(time)               hold the page still that long after the next click, for a screenshot; thaw() ends it
    reviewKit.slow(times)                run motion that many times slower, so a screenshot can catch it; slow(1) ends it
    reviewKit.frames(address, widths)    show a page at narrow widths, side by side over this one
    reviewKit.watchFrames()              record in those frames, once they have loaded
@@ -11,7 +14,18 @@
 (function install(view, label) {
   'use strict';
 
-  const RECORD_TIME = 1500;
+  // Long enough for a slow server to answer.
+  const RECORD_TIME = 3000;
+  // A press this soon after another is part of the same step. A later one ends that step and starts its own.
+  const SAME_PRESS = 800;
+  // Frames further apart than this hide what happened between them.
+  const THIN_TIME = 100;
+  // A step goes on until nothing has changed for this long, and no longer than the most.
+  const QUIET_TIME = 700;
+  const RECORD_MOST = 8000;
+  // Fainter than this is not on show.
+  const FAINT = 0.05;
+  const LOAD_TIME = 12000;
   const SLOW_TIME = 500;
   const WATCHED = [
     'boxShadow',
@@ -25,13 +39,14 @@
   // Tab has the focus log, and a held key is not yet a step.
   const MOVES_FOCUS = ['Tab', 'Shift', 'Control', 'Alt', 'Meta'];
   // The order findings are listed in, the surest faults first.
-  const ORDER = ['TWICE', 'CLIPPED', 'TEXT', 'SNAP', 'SLOW', 'DIP', 'BLINK', 'JUMP', 'VANISH', 'POPIN', 'OVERSHOOT', 'PHANTOM'];
+  const ORDER = ['RESTART', 'OVERLAP', 'TWICE', 'UNEVEN', 'CLIPPED', 'TEXT', 'SNAP', 'SLOW', 'DIP', 'BLINK', 'JUMP', 'VANISH', 'POPIN', 'OVERSHOOT', 'PHANTOM'];
   const ICON = /(^|[\s-])(fa|glyphicon|icon|chevron|caret|arrow)([\s-]|$)/;
   const SIDES = ['top', 'left', 'width', 'height'];
   const page = view.document;
   const steps = [];
   const focused = [];
-  let recording = false;
+  let lastFrames = [];
+  let recording = null;
 
   if (view.reviewKit) {
     view.reviewKit.stop();
@@ -61,6 +76,13 @@
       + ' "' + text.replace(/\s+/g, ' ').trim().slice(0, 30) + '"';
   }
 
+  // How strongly everything around an element lets it show. Parents come first, so theirs is known already.
+  function strengthOver(element, shown) {
+    const parent = parentOf(element);
+
+    return shown.has(parent) ? shown.get(parent).seen : parent ? opacityOf(parent) : 1;
+  }
+
   function snapshot() {
     const shown = new Map();
 
@@ -83,6 +105,7 @@
         text: element.childElementCount === 0 ? element.textContent.trim() : '',
         font: style.fontWeight + ' ' + style.fontSize,
         overflow: style.overflowY,
+        seen: Number(style.opacity) * strengthOver(element, shown),
         turn: style.transform + ' ' + style.rotate + (glyph ? ' ' + glyph.content + ' ' + glyph.transform : ''),
         top: box.top,
         left: box.left,
@@ -291,6 +314,145 @@
     });
   }
 
+  // What arrived after the step began, followed from when it first showed: whether it moved or eased in, and whether it
+  // lost ground on the way.
+  function entranceOf(element, frames) {
+    const boxes = frames.map(function (frame) {
+      const box = frame.shown.get(element);
+
+      return box && box.seen > FAINT ? {
+        time: frame.time,
+        seen: box.seen,
+        top: box.top,
+        left: box.left
+      } : null;
+    }).filter(Boolean);
+    const end = boxes[boxes.length - 1];
+    let restart = '';
+
+    boxes.slice(1).forEach(function (box, index) {
+      const before = boxes[index];
+      const away = Math.abs(box.top - end.top) - Math.abs(before.top - end.top);
+
+      if (restart === '' && before.seen - box.seen > 0.1 && end.seen > box.seen) {
+        restart = 'dimmed from ' + before.seen.toFixed(2) + ' to ' + box.seen.toFixed(2) + ' at ' + Math.round(box.time) + 'ms';
+      }
+      if (restart === '' && away > 4 && before.top !== boxes[0].top) {
+        restart = 'moved back ' + Math.round(away) + 'px at ' + Math.round(box.time) + 'ms';
+      }
+    });
+
+    return {
+      seen: boxes.length > 0,
+      restart: restart,
+      eased: boxes.length > 0 && (boxes[0].seen < 0.9 * end.seen || Math.abs(boxes[0].top - end.top) > 4)
+    };
+  }
+
+  // What stands in the page now, and what stood there and has gone or is only passing through.
+  function overlapsIn(first, last, frames) {
+    const seen = new Map();
+
+    frames.forEach(function (frame) {
+      const words = Array.from(frame.shown.entries()).filter(function (entry) {
+        return entry[1].text.length > 2 && entry[1].seen > 0.15;
+      });
+      const old = words.filter(function (entry) { return !last.has(entry[0]); });
+      const fresh = words.filter(function (entry) { return last.has(entry[0]) && !first.has(entry[0]); });
+
+      fresh.forEach(function (one) {
+        old.forEach(function (other) {
+          const a = one[1];
+          const b = other[1];
+          const wide = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left);
+          const high = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+
+          if (wide > 0 && high > 0 && wide * high > 0.3 * Math.min(a.width * a.height, b.width * b.height)) {
+            seen.set(one[0], (seen.get(one[0]) || []).concat({
+              time: frame.time,
+              words: '"' + a.text.slice(0, 24) + '" over "' + b.text.slice(0, 24) + '"'
+            }));
+          }
+        });
+      });
+    });
+
+    return Array.from(seen.values()).filter(function (times) {
+      return times[times.length - 1].time - times[0].time > 30;
+    }).map(function (times) {
+      return 'OVERLAP old and new on show together, ' + Math.round(times[0].time) + ' to '
+        + Math.round(times[times.length - 1].time) + 'ms :: ' + times[0].words;
+    });
+  }
+
+  function wordsIn(element) {
+    return element.tagName + ' ' + element.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
+  }
+
+  // Something drawn again as a new element that takes on its fill or strength a second time, such as the chosen filter.
+  function redrawsIn(last, frames, arrivals) {
+    const gone = new Map();
+
+    frames.forEach(function (frame) {
+      frame.shown.forEach(function (box, element) {
+        if (!last.has(element)) {
+          gone.set(element, box);
+        }
+      });
+    });
+
+    const before = new Map(Array.from(gone.entries()).map(function (entry) {
+      return [wordsIn(entry[0]), entry[1]];
+    }));
+
+    return Array.from(arrivals.keys()).filter(function (element) {
+      return last.has(element);
+    }).flatMap(function (element) {
+      const was = before.get(wordsIn(element));
+      const start = arrivals.get(element).box;
+      const end = last.get(element);
+
+      if (!was || Math.abs(was.top - end.top) > 4 || Math.abs(was.left - end.left) > 4) {
+        return [];
+      }
+
+      return ['opacity', 'backgroundColor'].filter(function (property) {
+        const index = WATCHED.indexOf(property);
+
+        return was.look[index] === end.look[index] && start.look[index] !== end.look[index];
+      }).map(function (property) {
+        return 'RESTART ' + property + ' drawn again from ' + start.look[WATCHED.indexOf(property)] + ' :: ' + nameOf(element);
+      });
+    });
+  }
+
+  // Items of one list where some came in with motion and others were just there.
+  function unevenIn(last, entrances) {
+    const lists = new Map();
+
+    entrances.forEach(function (entrance, element) {
+      const parent = parentOf(element);
+
+      if (entrance.seen && last.has(element) && last.get(element).height > 24 && parent) {
+        const kinds = lists.get(parent) || new Map();
+        const kind = element.tagName + ' ' + (element.classList[0] || '');
+
+        lists.set(parent, kinds.set(kind, (kinds.get(kind) || []).concat(entrance)));
+      }
+    });
+
+    return Array.from(lists.entries()).flatMap(function (entry) {
+      return Array.from(entry[1].values()).filter(function (items) {
+        const eased = items.filter(function (item) { return item.eased; }).length;
+
+        return items.length > 1 && eased > 0 && eased < items.length;
+      }).map(function (items) {
+        return 'UNEVEN ' + items.filter(function (item) { return item.eased; }).length + ' of ' + items.length
+          + ' items came in with motion :: ' + nameOf(entry[0]);
+      });
+    });
+  }
+
   function findingsFor(element, first, last, frames, arrival) {
     const missing = frames.filter(function (frame) {
       return !frame.shown.has(element);
@@ -311,35 +473,103 @@
       return ['PHANTOM from ' + Math.round(arrival.time) + 'ms'];
     }
 
-    return arrival.opacity > 0.9 && !arrival.moving && last.width > 20
-      ? ['POPIN at ' + Math.round(arrival.time) + 'ms']
+    // Followed only while it can be seen: what moves while it is clear is only taking its place.
+    const visible = frames.filter(function (frame) {
+      return frame.shown.has(element) && frame.shown.get(element).seen > FAINT;
+    });
+    const jumps = visible.length > 1
+      ? movesOf(element, visible[0].shown.get(element), last, visible).filter(function (move) { return move.startsWith('JUMP'); })
       : [];
+    const restarts = arrival.entrance.restart === '' ? [] : ['RESTART ' + arrival.entrance.restart];
+
+    return restarts.concat(jumps, arrival.opacity > 0.9 && !arrival.moving && last.width > 20
+      ? ['POPIN at ' + Math.round(arrival.time) + 'ms']
+      : []);
+  }
+
+  function isSame(one, other) {
+    if (one.size !== other.size) {
+      return false;
+    }
+
+    return Array.from(one.entries()).every(function (entry) {
+      const box = entry[1];
+      const then = other.get(entry[0]);
+
+      return then !== undefined && box.seen === then.seen && box.turn === then.turn && box.text === then.text
+        && SIDES.every(function (side) { return Math.abs(box[side] - then[side]) < 0.5; })
+        && box.look.every(function (value, index) { return value === then.look[index]; });
+    });
   }
 
   async function record(name, time) {
     if (recording) {
-      // A quick second press is part of the step already being recorded.
+      if (view.performance.now() - recording.started > SAME_PRESS) {
+        recording.next = recording.next || {
+          name: name,
+          first: snapshot(),
+          started: view.performance.now()
+        };
+      }
+
       return;
     }
-    recording = true;
 
-    const first = snapshot();
-    const started = view.performance.now();
+    let step = {
+      name: name,
+      first: snapshot(),
+      started: view.performance.now(),
+      time: time
+    };
+
+    while (step) {
+      recording = step;
+      await recordStep(step);
+      step = step.next;
+    }
+
+    recording = null;
+  }
+
+  async function recordStep(step) {
+    const name = step.name;
+    const time = step.time;
+    const first = step.first;
+    const started = step.started;
     const frames = [];
     const arrivals = new Map();
     const clipped = new Map();
+    let before = first;
+    let changedAt = 0;
 
-    while (frames.length === 0 || view.performance.now() - started < (time || RECORD_TIME)) {
+    function goesOn() {
+      const spent = view.performance.now() - started;
+
+      if (step.next) {
+        return false;
+      }
+
+      return time ? spent < time : spent < RECORD_TIME || (spent - changedAt < QUIET_TIME && spent < RECORD_MOST);
+    }
+
+    while (frames.length === 0 || goesOn()) {
       await nextFrame();
 
-      const shown = snapshot();
+      const drawn = snapshot();
       const now = view.performance.now() - started;
+      const same = isSame(drawn, before);
+      // A frame like the last one shares its record, so a long step stays small.
+      const shown = same ? before : drawn;
+
+      before = shown;
+      changedAt = same ? changedAt : now;
 
       shown.forEach(function (box, element) {
         if (!first.has(element) && !arrivals.has(element)) {
           arrivals.set(element, {
             time: now,
-            opacity: opacityOf(element),
+            box: box,
+            opacity: box.seen,
             moving: isMoving(element)
           });
         }
@@ -357,7 +587,16 @@
 
     const last = frames[frames.length - 1].shown;
     const found = new Map();
-    const lines = doublesIn(first, last, frames).concat(textChangesIn(first, last));
+    const entrances = new Map();
+
+    arrivals.forEach(function (arrival, element) {
+      arrival.entrance = entranceOf(element, frames);
+      entrances.set(element, arrival.entrance);
+    });
+    lastFrames = frames;
+
+    const lines = doublesIn(first, last, frames).concat(textChangesIn(first, last), overlapsIn(first, last, frames),
+      redrawsIn(last, frames, arrivals), unevenIn(last, entrances));
 
     clipped.forEach(function (time, element) {
       const after = last.get(element);
@@ -392,11 +631,89 @@
       }))),
       lines: lines
     });
-    recording = false;
   }
 
   const ownTimeout = view.setTimeout;
   let slowing = 0;
+  let freezeTime = 0;
+  let frozen = false;
+  let kept = [];
+  let paused = [];
+
+  // The page's motion and timers stand still, so a screenshot shows one moment of a change.
+  function freeze(time) {
+    thaw();
+    freezeTime = time;
+    view.setTimeout = function (work, delay) {
+      const rest = Array.prototype.slice.call(arguments, 2);
+
+      return ownTimeout.call(view, function () {
+        if (frozen) {
+          kept.push(function () { work.apply(view, rest); });
+
+          return;
+        }
+
+        work.apply(view, rest);
+      }, delay);
+    };
+  }
+
+  function holdStill() {
+    function hold() {
+      if (frozen) {
+        page.getAnimations().forEach(function (animation) {
+          // One that has ended would start over when it is played again.
+          if (animation.playState === 'running') {
+            animation.pause();
+            paused.push(animation);
+          }
+        });
+        view.requestAnimationFrame(hold);
+      }
+    }
+
+    frozen = true;
+    hold();
+  }
+
+  function thaw() {
+    if (frozen) {
+      frozen = false;
+      paused.splice(0).forEach(function (animation) { animation.play(); });
+    }
+
+    freezeTime = 0;
+    view.setTimeout = ownTimeout;
+    kept.splice(0).forEach(function (work) { work(); });
+  }
+
+  function trace(selector, gap) {
+    const names = [];
+    let shownAt = -Infinity;
+    let was = '';
+
+    return lastFrames.map(function (frame) {
+      const line = Array.from(frame.shown.entries()).filter(function (entry) {
+        return entry[0].matches(selector);
+      }).map(function (entry) {
+        if (!names.includes(entry[0])) {
+          names.push(entry[0]);
+        }
+
+        return '#' + (names.indexOf(entry[0]) + 1) + ' ' + entry[1].seen.toFixed(2) + ' at ' + Math.round(entry[1].top);
+      }).join(', ');
+
+      if (line === was || frame.time - shownAt < (gap || 50)) {
+        return '';
+      }
+
+      was = line;
+      shownAt = frame.time;
+
+      return Math.round(frame.time) + 'ms  ' + line;
+    }).filter(Boolean).join('\n');
+  }
 
   // Motion and the timers that clean up after it both stretch, so they stay in step.
   function slow(times) {
@@ -434,6 +751,11 @@
   function onPress(event) {
     const target = event.composedPath()[0];
 
+    if (freezeTime > 0) {
+      ownTimeout.call(view, holdStill, freezeTime);
+      freezeTime = 0;
+    }
+
     record('click ' + nameOf(target.closest('a, button, [role], select, input, li') || target));
   }
 
@@ -466,11 +788,13 @@
     return Array.from(page.querySelectorAll('iframe[data-review-frame]'));
   }
 
-  function inFrames(method, most) {
+  function inFrames(method) {
+    const given = Array.prototype.slice.call(arguments, 1);
+
     return frameViews().map(function (frame) {
       const kit = frame.contentWindow.reviewKit;
 
-      return kit ? kit[method](most) : '';
+      return kit ? kit[method].apply(null, given) : '';
     });
   }
 
@@ -482,7 +806,7 @@
         const left = step.lines.length - shown.length;
 
         return '# ' + label + step.name + ' (' + step.frames + ' frames, slowest ' + step.slowest + 'ms, '
-          + step.lines.length + ' found)\n' + shown.join('\n') + (left > 0 ? '\nand ' + left + ' more' : '');
+          + step.lines.length + ' found' + (step.slowest > THIN_TIME ? ', TOO FEW FRAMES to trust, bring the tab to the front and repeat' : '') + ')\n' + shown.join('\n') + (left > 0 ? '\nand ' + left + ' more' : '');
       });
 
       return own.concat(inFrames('report', most)).filter(Boolean).join('\n');
@@ -491,6 +815,25 @@
       return focused.splice(0).map(function (line) { return label + line; }).concat(inFrames('focusLog')).filter(Boolean).join('\n');
     },
     slow: slow,
+    freeze: freeze,
+    thaw: thaw,
+    trace: function (selector, gap) {
+      return [trace(selector, gap)].concat(inFrames('trace', selector, gap)).filter(Boolean).join('\n');
+    },
+    load: function (address, widths) {
+      view.reviewKit.frames(address, widths || [view.innerWidth]);
+
+      return Promise.all(frameViews().map(async function (frame) {
+        // The frame holds an empty page until the address answers.
+        while (!frame.contentDocument || !frame.contentDocument.body || frame.contentWindow.location.href === 'about:blank') {
+          await nextFrame();
+        }
+
+        install(frame.contentWindow, frame.getAttribute('data-review-frame') + 'px: ');
+
+        return frame.contentWindow.reviewKit.record('load ' + address, LOAD_TIME);
+      }));
+    },
     frames: function (address, widths) {
       view.reviewKit.closeFrames();
 
@@ -519,6 +862,7 @@
       });
     },
     stop: function () {
+      thaw();
       slow(1);
       view.removeEventListener('pointerdown', onPress, true);
       view.removeEventListener('keydown', onKey, true);

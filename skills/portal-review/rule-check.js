@@ -5,6 +5,7 @@
    ruleCheck.hovers(selector)                  compare every control at rest and hovered, and list what looks wrong
    ruleCheck.page(rules)                       check the page as it stands, with any open menu or dialog
    ruleCheck.pages(rules, addresses, widths)   load each page in a frame at each width and check it
+   ruleCheck.uncovered(rules)                  list what is on the page that no rule of its own covers
    ruleCheck.table(results)                    the results as text, failures first
 
    A rule is an object:
@@ -13,9 +14,12 @@
      except      a selector for what it leaves out (optional)
      like        a selector for one element known to be right. Its look is remembered for later pages at the same
                  width, so check a page that shows it first. Or
-     expect      the values themselves, such as { "border-radius": "4px" }
+     expect      the values themselves, such as { "border-radius": "4px" }. Or
+     oneOf       the values a theme allows, such as { "font-size": ["14px", "16px"] }. Only what draws is checked: text
+                 colors and sizes where there are words, and border colors where there is a border
      properties  with like, the properties compared (a sensible set if left out)
-     states      any of "rest", "hover", and "focus" (all three if left out) */
+     when        a selector that must match something for the rule to count, such as html[data-theme="dark"] (optional)
+     states      any of "rest", "hover", and "focus" (all three if left out, or rest alone with oneOf) */
 (function () {
   'use strict';
 
@@ -79,9 +83,9 @@
       + ' "' + text.replace(/\s+/g, ' ').trim().slice(0, 40) + '"';
   }
 
-  /* A script can't put the pointer over an element, so each rule for hover or focus gets a twin beside it that answers
-     to an attribute instead. The twin weighs the same and sits next to its rule, so the same rule wins as would for a
-     person. Returns a function that takes the twins away. */
+  /* A script can't put the pointer over an element, so each rule for hover or focus also answers to an attribute while
+     the page is checked. Its selector is added to in place, not copied, since a browser can drop a value that holds a
+     variable when a rule is copied. The same rule wins as would for a person. Returns a function that puts them back. */
   function addTwins(page) {
     const added = new Map();
 
@@ -96,31 +100,31 @@
         return;
       }
 
-      for (let index = rules.length - 1; index >= 0; index -= 1) {
-        const rule = rules[index];
-
+      Array.from(rules).forEach(function (rule) {
         if (rule.styleSheet) {
           walk(rule.styleSheet);
         }
         if (rule.cssRules && rule.cssRules.length > 0) {
           walk(rule);
         }
-        if (rule.selectorText) {
+        // One sheet can be used in several places.
+        if (rule.selectorText && !added.has(rule)) {
+          const own = rule.selectorText;
           const twin = Object.keys(STATES).reduce(function (selector, state) {
             return selector.replace(STATES[state], '[' + MARK + '~=' + state + ']');
-          }, rule.selectorText);
+          }, own);
 
-          if (twin !== rule.selectorText) {
-            try {
-              owner.insertRule(twin + ' { ' + rule.style.cssText + ' }', index + 1);
-              added.set(owner, (added.get(owner) || new Set()).add(owner.cssRules[index + 1]));
-            } catch (error) {
+          if (twin !== own) {
+            rule.selectorText = own + ', ' + twin;
+            if (rule.selectorText === own) {
               // Parts such as a scrollbar's thumb take no attribute, and no rule is checked on them.
-              skipped.add(rule.selectorText);
+              skipped.add(own);
+            } else {
+              added.set(rule, own);
             }
           }
         }
-      }
+      });
     }
 
     const stills = rootsIn(page).map(function (root) {
@@ -140,18 +144,25 @@
       stills.forEach(function (still) {
         still.remove();
       });
-      added.forEach(function (twins, owner) {
-        for (let index = owner.cssRules.length - 1; index >= 0; index -= 1) {
-          if (twins.has(owner.cssRules[index])) {
-            owner.deleteRule(index);
-          }
-        }
+      added.forEach(function (own, rule) {
+        rule.selectorText = own;
       });
     };
   }
 
   const unread = new Set();
   const skipped = new Set();
+
+  // One color can be written two ways, as rgb() or as color(srgb), so both are put in the same form.
+  function sameForm(value) {
+    return value.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/g, function (whole, red, green, blue, alpha) {
+      const parts = [red, green, blue].map(function (part) { return Math.round(Number(part) * 255); });
+
+      return alpha === undefined || Number(alpha) === 1
+        ? 'rgb(' + parts.join(', ') + ')'
+        : 'rgba(' + parts.concat(Number(alpha)).join(', ') + ')';
+    });
+  }
 
   function lookOf(element, state, properties, layer) {
     const view = element.ownerDocument.defaultView;
@@ -169,7 +180,7 @@
     const look = {};
 
     properties.forEach(function (property) {
-      look[property] = style.getPropertyValue(property);
+      look[property] = sameForm(style.getPropertyValue(property));
     });
 
     (layer || []).forEach(function (property) {
@@ -213,6 +224,33 @@
     return true;
   }
 
+  function hasWords(element) {
+    return /^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName) || Array.from(element.childNodes).some(function (node) {
+      return node.nodeType === 3 && node.data.trim() !== '';
+    });
+  }
+
+  // Whether a property shows on an element at all, so a value nobody sees is not called wrong.
+  function isSeen(element, property, look) {
+    const side = /^border-(top|right|bottom|left)-color$/.exec(property);
+
+    if (/^(color|font-.*|line-height)$/.test(property)) {
+      return hasWords(element);
+    }
+    if (side) {
+      const style = element.ownerDocument.defaultView.getComputedStyle(element);
+
+      return style.getPropertyValue('border-' + side[1] + '-width') !== '0px'
+        && style.getPropertyValue('border-' + side[1] + '-style') !== 'none'
+        && !/, 0\)$/.test(look[property]);
+    }
+    if (property === 'background-color') {
+      return !/, 0\)$/.test(look[property]);
+    }
+
+    return true;
+  }
+
   // The look of each rule's right element, by rule, state, and width, for pages that don't show that element.
   const remembered = new Map();
 
@@ -220,7 +258,7 @@
     const key = rule.rule + '|' + state + '|' + widthNow;
 
     if (model) {
-      remembered.set(key, lookOf(model, state, properties));
+      remembered.set(key, drawnLook(model, state, properties));
     }
 
     return remembered.get(key) || null;
@@ -240,6 +278,10 @@
       note: ''
     };
 
+    if (rule.oneOf) {
+      return checkAllowed(page, rule, covered, result);
+    }
+
     const expected = rule.expect ? asComputed(page, rule.expect) : null;
     const properties = expected ? Object.keys(expected) : rule.properties || PROPERTIES;
 
@@ -253,7 +295,7 @@
       }
 
       covered.forEach(function (element) {
-        const look = lookOf(element, state, properties);
+        const look = drawnLook(element, state, properties);
         const wrong = properties.filter(function (property) {
           return look[property] !== right[property] && (isDrawn(property, look) || isDrawn(property, right));
         });
@@ -273,12 +315,81 @@
     return result;
   }
 
+  function checkAllowed(page, rule, covered, result) {
+    const properties = Object.keys(rule.oneOf);
+    const allowed = {};
+
+    properties.forEach(function (property) {
+      allowed[property] = new Set(rule.oneOf[property].map(function (value) {
+        const one = {};
+
+        one[property] = value;
+
+        return asComputed(page, one)[property];
+      }));
+    });
+
+    (rule.states || ['rest']).forEach(function (state) {
+      covered.forEach(function (element) {
+        const look = drawnLook(element, state, properties);
+        const wrong = properties.filter(function (property) {
+          return !allowed[property].has(look[property]) && isSeen(element, property, look);
+        });
+
+        if (wrong.length > 0) {
+          result.failures.push({
+            name: nameOf(element),
+            state: state,
+            wrong: wrong.map(function (property) {
+              return property + ' is ' + look[property] + ', which the theme does not have';
+            })
+          });
+        }
+      });
+    });
+
+    return result;
+  }
+
+  /* What is on the page that no rule of its own covers, grouped by its tag and classes. A rule that finds everything, such
+     as one for the allowed colors, doesn't count. Each group needs a rule, or a reason it has none. */
+  function uncovered(rules) {
+    const own = rules.filter(function (rule) { return !/(^|[\s,>])\*\s*(,|$)/.test(rule.find); });
+    const groups = new Map();
+
+    findAll(document, 'body *').filter(function (element) {
+      const style = getComputedStyle(element);
+      const draws = hasWords(element) || /^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(element.tagName)
+        || !/, 0\)$/.test(style.backgroundColor) || style.backgroundImage !== 'none' || style.boxShadow !== 'none'
+        || ['top', 'right', 'bottom', 'left'].some(function (side) {
+          return style.getPropertyValue('border-' + side + '-width') !== '0px';
+        });
+
+      return draws && isShown(element) && !(element.parentElement && element.parentElement.closest('svg'))
+        && !own.some(function (rule) { return element.matches(rule.find) && !(rule.except && element.matches(rule.except)); });
+    }).forEach(function (element) {
+      const key = nameOf(element).replace(/ ".*/, '');
+      const group = groups.get(key) || { count: 0, example: nameOf(element) };
+
+      group.count += 1;
+      groups.set(key, group);
+    });
+
+    return Array.from(groups.values()).sort(function (one, other) {
+      return other.count - one.count;
+    }).map(function (group) {
+      return group.count + ' x ' + group.example;
+    }).join('\n');
+  }
+
   function checkPage(page, rules) {
     const removeTwins = addTwins(page);
 
     widthNow = page.defaultView.innerWidth;
     try {
-      return rules.map(function (rule) {
+      return rules.filter(function (rule) {
+        return !rule.when || page.querySelector(rule.when);
+      }).map(function (rule) {
         return checkRule(page, rule);
       });
     } finally {
@@ -403,19 +514,40 @@
     return (bright[0] + 0.05) / (bright[1] + 0.05);
   }
 
+  const LAYER = ['content', 'display', 'background-color', 'mask-image', 'opacity'];
+
   // A control's fill with its layers laid over it, since many hover fills are drawn on one.
   function fillOf(look) {
     return ['::before', '::after'].reduce(function (under, part) {
       const over = colorOf(look[part + 'background-color']);
-      const share = look[part + 'content'] === 'none' || look[part + 'display'] === 'none' ? 0 : over.alpha * Number(look[part + 'opacity']);
+      // A masked layer is an icon, such as an arrow, and not a fill.
+      const isFill = look[part + 'content'] !== 'none' && look[part + 'display'] !== 'none' && /^(none|)$/.test(look[part + 'mask-image']);
+      const share = !isFill ? 0 : over.alpha * Number(look[part + 'opacity']);
+      const alpha = share + under.alpha * (1 - share);
 
       return share === 0 ? under : {
         rgb: over.rgb.map(function (value, index) {
-          return value * share + under.rgb[index] * (1 - share);
+          return (value * share + under.rgb[index] * under.alpha * (1 - share)) / alpha;
         }),
-        alpha: share + under.alpha * (1 - share)
+        alpha: alpha
       };
     }, colorOf(look['background-color']));
+  }
+
+  // An element's look with its fill as a person sees it, layers included.
+  function drawnLook(element, state, properties) {
+    const look = lookOf(element, state, properties, LAYER);
+
+    if (properties.includes('background-color')) {
+      const fill = fillOf(look);
+      const parts = fill.rgb.map(Math.round);
+
+      look['background-color'] = fill.alpha === 1
+        ? 'rgb(' + parts.join(', ') + ')'
+        : 'rgba(' + parts.concat(Number(fill.alpha.toFixed(3))).join(', ') + ')';
+    }
+
+    return look;
   }
 
   /* What each control does under the pointer, in one pass. It sees a control's own fill and its layers, not a photo or a
@@ -423,7 +555,7 @@
   function hovers(selector) {
     const controls = findAll(document, selector || 'a, button, [role="tab"], [role="option"], [role="menuitem"], li[tabindex], li[id]');
     const properties = ['background-color', 'background-image', 'color', 'opacity', 'box-shadow', 'border-top-color', 'text-decoration-line', 'transform'];
-    const layer = ['content', 'display', 'background-color', 'opacity', 'transform'];
+    const layer = LAYER.concat('transform');
     const removeTwins = addTwins(document);
     const lines = new Map();
 
@@ -472,6 +604,7 @@
         if (!byRule.has(result.rule)) {
           byRule.set(result.rule, {
             checked: 0,
+            count: 0,
             notes: new Set(),
             failures: []
           });
@@ -483,21 +616,34 @@
         if (result.note && result.checked > 0) {
           entry.notes.add((page.title || page.page) + ' at ' + page.width + 'px: ' + result.note);
         }
+
+        // Things wrong in the same way are one line with a count.
+        const alike = new Map();
+
         result.failures.forEach(function (failure) {
-          entry.failures.push((page.title || page.page) + ' at ' + page.width + 'px, ' + failure.state + ': '
-            + failure.name + '\n    ' + failure.wrong.join('\n    '));
+          const key = failure.state + '|' + failure.wrong.join('\n    ');
+
+          alike.set(key, (alike.get(key) || []).concat(failure));
+        });
+        alike.forEach(function (failures) {
+          const names = Array.from(new Set(failures.map(function (failure) { return failure.name; })));
+
+          entry.count += failures.length;
+          entry.failures.push((page.title || page.page) + ' at ' + page.width + 'px, ' + failures[0].state + ': '
+            + (failures.length > 1 ? failures.length + ' x ' : '') + names.slice(0, 3).join('; ') + '\n    '
+            + failures[0].wrong.join('\n    '));
         });
       });
     });
 
     Array.from(byRule.entries()).sort(function (one, other) {
-      return other[1].failures.length - one[1].failures.length;
+      return other[1].count - one[1].count;
     }).forEach(function (entry) {
       const about = entry[1];
 
       lines.push('# ' + entry[0] + ': ' + (about.checked === 0
         ? 'NOT TESTED, nothing matched'
-        : about.checked + ' checked, ' + about.failures.length + ' wrong'));
+        : about.checked + ' checked, ' + about.count + ' wrong'));
       about.notes.forEach(function (note) { lines.push('  ' + note); });
       about.failures.forEach(function (failure) { lines.push('  ' + failure); });
     });
@@ -521,6 +667,7 @@
       }];
     },
     pages: checkPages,
+    uncovered: uncovered,
     table: table
   };
 })();
