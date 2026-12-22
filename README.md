@@ -8,7 +8,7 @@ The full standards, written for people to read.
 
 - [Scripting standards](scripting/README.md): every server and client script.
 - [CSS standards](css/README.md): Service Portal and Employee Center styling. A first draft, not yet reviewed.
-- [Design standards](design/README.md): the look and behavior of our own web apps, not portals. See every control on the [component page](https://arbour13.github.io/standards/skills/design-standards/example.html). A first draft, not yet reviewed.
+- [Design standards](design/README.md): the look and behavior of our own web apps, not portals. See every control and icon on the [component page](https://arbour13.github.io/standards/skills/design-standards/example.html). A first draft, not yet reviewed.
 
 ## Skills
 

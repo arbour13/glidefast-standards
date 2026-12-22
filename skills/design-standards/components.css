@@ -222,6 +222,26 @@
   pointer-events: none;
 }
 
+/* ---------- Icons ---------- */
+
+/* A Lucide icon, in the color of the words beside it. */
+.ds-icon {
+  flex: none;
+  width: var(--size-glyph-sm);
+  height: var(--size-glyph-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* For an icon that stands alone or sits beside a heading. */
+.ds-icon--lg {
+  width: var(--size-glyph);
+  height: var(--size-glyph);
+}
+
 /* ---------- Fields ---------- */
 
 /* A label, its field, and the words under it. */
@@ -312,7 +332,7 @@ textarea.ds-field {
   height: var(--size-glyph-sm);
   background: var(--ui-chevron);
   content: '';
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: background-color var(--dur-fast) var(--ease), rotate var(--dur-fast) var(--ease);
 }
 

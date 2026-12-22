@@ -5,11 +5,12 @@ description: Makes a web app look like one of ours, with shared design tokens, c
 
 # Design Standards
 
-Give an app our look by changing its styling, never what it does. Four files beside this one do most of the work:
+Give an app our look by changing its styling, never what it does. Five files beside this one do most of the work:
 
 - `tokens.css`: every color, size, space, corner, shadow, and duration, in light and dark.
 - `components.css`: buttons, fields, switches, tabs, panels, menus, dialogs, and more, drawn from the tokens. Each class starts with `ds-`.
-- `example.html`: every component with its markup, in both modes. Open it to see the look, and copy markup from it.
+- `example.html`: every component with its markup, in both modes, and the icon for each common action. Open it to see the look, and copy markup from it.
+- `icons-license.txt`: the license for the icons. Copy it into any app that takes icons from `example.html`.
 - `check-design.js`: lists every value an app still types itself. Run it with `node check-design.js <app folder>`.
 
 ## Rules that always hold
@@ -30,9 +31,10 @@ Give an app our look by changing its styling, never what it does. Four files bes
 5. **Point the app's values at the tokens.** Most apps name their colors, sizes, and corners in one place: a stylesheet, a theme file, or a library's settings. Change each to read a role, by what it is used for and not by how close its color is. The table below pairs them. This one step changes most of the app. Where a theme only takes plain values, copy the value from `tokens.css` for each mode, with the role's name in a `design-ok:` comment.
 6. **Remove the app's second set of dark colors.** The roles have a value in each mode. Set `data-theme="dark"` on `<html>` where the app switches modes now, and add no switch the app didn't have. A part with a mode of its own, such as a code pane, takes its own `data-theme`.
 7. **Swap the controls,** one kind at a time through the whole app: buttons, fields, selects, switches, tabs, cards, menus, dialogs, then messages. Use the class from `components.css`, and delete the old rule once nothing uses it. Look for markup in scripts and data files as well as in the page. Where markup is generated and you can't give it a class, style the class it has from the same tokens. Where a control comes from a library, restyle it from the tokens to match `example.html`.
-8. **Fix the layout's values.** Every padding, margin, and gap takes the nearest step of the space scale. Check inline `style` attributes too, and remove any rule that puts a transition on everything.
-9. **Run the check again,** and fix or excuse every line it lists.
-10. **Look at every screen again** against the first pictures and `example.html`, as the last section says.
+8. **Swap the icons** for Lucide's, as Icons below says. The same action gets the same icon on every screen.
+9. **Fix the layout's values.** Every padding, margin, and gap takes the nearest step of the space scale. Check inline `style` attributes too, and remove any rule that puts a transition on everything.
+10. **Run the check again,** and fix or excuse every line it lists.
+11. **Look at every screen again** against the first pictures and `example.html`, as the last section says.
 
 ### Which role to use
 
@@ -76,7 +78,17 @@ Start from `example.html`. Put the page on `ds-page`, group things in `ds-panel`
 - **Shadows are only for what floats:** a panel, a menu, a dialog, a toast.
 - **Sentence case** for buttons, labels, and headings. No labels in all capitals.
 - **Type is small and even.** 12px for controls, 13px for a field's name, 15px for a panel's heading, 22px for a page's title. Words people read at length are 14px (`ds-prose`). Nothing people read is under 11px.
-- **No gradients, glows, blurs, or emoji as icons.** Use one set of line icons, at 14px or 16px.
+- **No gradients, glows, blurs, or emoji as icons.**
+
+## Icons
+
+- **Every icon is from Lucide** (https://lucide.dev). Don't mix in another set.
+- **Never draw an icon's paths from memory.** Copy them from `example.html`, from a Lucide package the app already has, or from Lucide's site. If you can't get the real one, use words and tell the person.
+- **Use the icon `example.html` names for an action.** `data-icon` holds its Lucide name. For an action not there, pick one from Lucide and use it for that action everywhere.
+- **Put `ds-icon` on the `<svg>`,** with `viewBox="0 0 24 24"`. It sets the size, the line, and the color. It is 14px in a control, and 16px (`ds-icon--lg`) when it stands alone or sits beside a heading.
+- **An icon beside words has `aria-hidden="true"`.** A button with only an icon also has an `aria-label`.
+- **Replace every icon, not only the exact matches.** Take the closest one Lucide has by meaning, then by shape, and show the person each pair that isn't exact. If nothing is close, keep the old one and list it.
+- **Leave the app's logo, other companies' logos, and drawings that aren't icons.**
 
 ## Which control
 
