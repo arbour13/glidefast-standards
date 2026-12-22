@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system example</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* This page's own layout. The components are all in components.css. */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--sp-2xl) var(--sp-xl);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-lg);
+  }
+
+  .part {
+    margin: var(--sp-2xl) 0 var(--sp-lg) 0;
+    padding-top: var(--sp-xl);
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .control {
+    margin-bottom: var(--sp-2xl);
+  }
+
+  .note {
+    margin: var(--sp-xs) 0 var(--sp-md) 0;
+    color: var(--ui-text-soft);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-md);
+  }
+
+  .stage {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-md);
+    min-width: 0;
+    padding: var(--sp-lg);
+    border-radius: var(--ui-radius-xl);
+    background: var(--ui-bg);
+    box-shadow: 0 0 0 1px var(--ui-border);
+    color: var(--ui-text);
+  }
+
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-sm);
+  }
+
+  .line--fill {
+    flex-wrap: nowrap;
+  }
+
+  .line--fill > .ds-select {
+    flex: 1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    align-items: start;
+    gap: var(--sp-md);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--sp-md);
+  }
+
+  .tokens {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--sp-sm);
+  }
+
+  .token {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    min-width: 0;
+    font-size: var(--fs-meta);
+  }
+
+  .chip {
+    flex: none;
+    width: var(--size-target);
+    height: var(--size-target);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--ui-etch-line);
+  }
+
+  .bar {
+    flex: none;
+    height: var(--size-mark);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-accent);
+  }
+
+  .sample {
+    margin: 0;
+    overflow: hidden;
+    line-height: var(--lh-snug);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [role='tabpanel'] {
+    padding: 0 var(--sp-xs);
+  }
+
+  @media (max-width: 760px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body class="ds-page">
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1 class="ds-title">Design system</h1>
+        <p class="ds-lead">Every token and component, in light and in dark. Point at a control, press it, and tab to it to see its states.</p>
+      </div>
+      <button type="button" class="ds-btn" id="mode">Switch this page to dark</button>
+    </header>
+
+    <h2 class="ds-title part">Components</h2>
+    <section class="control">
+      <h3 class="ds-heading">Button</h3>
+      <p class="note">An outlined pill. One primary button for each page or dialog. Delete turns red under the pointer.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary">Primary</button>
+            <button type="button" class="ds-btn">Default</button>
+            <button type="button" class="ds-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
+            <button type="button" class="ds-btn" aria-pressed="true">Chosen</button>
+            <button type="button" class="ds-btn ds-btn--destroy">Delete</button>
+            <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+          </div>
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary" disabled>Primary</button>
+            <button type="button" class="ds-btn" disabled>Default</button>
+            <button type="button" class="ds-btn ds-btn--ghost" disabled>Ghost</button>
+          </div>
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Large</button>
+            <button type="button" class="ds-btn ds-btn--lg">Large</button>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary">Primary</button>
+            <button type="button" class="ds-btn">Default</button>
+            <button type="button" class="ds-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
+            <button type="button" class="ds-btn" aria-pressed="true">Chosen</button>
+            <button type="button" class="ds-btn ds-btn--destroy">Delete</button>
+            <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+          </div>
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary" disabled>Primary</button>
+            <button type="button" class="ds-btn" disabled>Default</button>
+            <button type="button" class="ds-btn ds-btn--ghost" disabled>Ghost</button>
+          </div>
+          <div class="line">
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Large</button>
+            <button type="button" class="ds-btn ds-btn--lg">Large</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Icon button</h3>
+      <p class="note">Round, with a tint under the pointer. Each one has a name for screen readers.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line">
+            <button type="button" class="ds-icon-btn" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            <button type="button" class="ds-icon-btn" aria-label="Close" disabled><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line">
+            <button type="button" class="ds-icon-btn" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            <button type="button" class="ds-icon-btn" aria-label="Close" disabled><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Text field</h3>
+      <p class="note">White with a thin outline. The label is over it, and a hint or an error is under it.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="grid">
+            <div class="ds-group">
+              <label class="ds-label" for="light-name">Name</label>
+              <input class="ds-field" id="light-name" type="text" value="Quarterly report">
+              <p class="ds-hint">Shown at the top of the page.</p>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="light-email">Email</label>
+              <input class="ds-field" id="light-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="light-email-error">
+              <p class="ds-error" id="light-email-error">Enter an email address.</p>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="light-off">Disabled</label>
+              <input class="ds-field" id="light-off" type="text" value="Not now" disabled>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="light-notes">Notes</label>
+              <textarea class="ds-field" id="light-notes" placeholder="Anything else"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="grid">
+            <div class="ds-group">
+              <label class="ds-label" for="dark-name">Name</label>
+              <input class="ds-field" id="dark-name" type="text" value="Quarterly report">
+              <p class="ds-hint">Shown at the top of the page.</p>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="dark-email">Email</label>
+              <input class="ds-field" id="dark-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="dark-email-error">
+              <p class="ds-error" id="dark-email-error">Enter an email address.</p>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="dark-off">Disabled</label>
+              <input class="ds-field" id="dark-off" type="text" value="Not now" disabled>
+            </div>
+            <div class="ds-group">
+              <label class="ds-label" for="dark-notes">Notes</label>
+              <textarea class="ds-field" id="dark-notes" placeholder="Anything else"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Select and a button beside it</h3>
+      <p class="note">A button that shares a row with a field has its height and corners.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line line--fill">
+            <label class="ds-sr-only" for="light-fruit">Fruit</label>
+            <span class="ds-select">
+              <select class="ds-field" id="light-fruit">
+                <option>Apple</option>
+                <option>Orange</option>
+                <option>Pear</option>
+              </select>
+            </span>
+            <button type="button" class="ds-btn ds-btn--field">Apply</button>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line line--fill">
+            <label class="ds-sr-only" for="dark-fruit">Fruit</label>
+            <span class="ds-select">
+              <select class="ds-field" id="dark-fruit">
+                <option>Apple</option>
+                <option>Orange</option>
+                <option>Pear</option>
+              </select>
+            </span>
+            <button type="button" class="ds-btn ds-btn--field">Apply</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Switch and checkbox</h3>
+      <p class="note">A switch turns one setting on or off. Checkboxes pick any number from a list.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-well">
+            <label class="ds-row"><span>Send a daily summary</span><input type="checkbox" role="switch" class="ds-switch" checked></label>
+            <label class="ds-row"><span>Show closed items</span><input type="checkbox" role="switch" class="ds-switch"></label>
+            <label class="ds-row"><span>Not available yet</span><input type="checkbox" role="switch" class="ds-switch" disabled></label>
+          </div>
+          <div class="line">
+            <label class="ds-check"><input type="checkbox" checked>Email</label>
+            <label class="ds-check"><input type="checkbox">Chat</label>
+            <label class="ds-check"><input type="checkbox" disabled>Phone</label>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-well">
+            <label class="ds-row"><span>Send a daily summary</span><input type="checkbox" role="switch" class="ds-switch" checked></label>
+            <label class="ds-row"><span>Show closed items</span><input type="checkbox" role="switch" class="ds-switch"></label>
+            <label class="ds-row"><span>Not available yet</span><input type="checkbox" role="switch" class="ds-switch" disabled></label>
+          </div>
+          <div class="line">
+            <label class="ds-check"><input type="checkbox" checked>Email</label>
+            <label class="ds-check"><input type="checkbox">Chat</label>
+            <label class="ds-check"><input type="checkbox" disabled>Phone</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Tabs</h3>
+      <p class="note">A dark pill slides to the tab on show. Arrow keys move between tabs.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-tabs" role="tablist" aria-label="Views">
+            <button type="button" class="ds-tab" role="tab" id="light-tab-1" aria-controls="light-panel-1" aria-selected="true">Overview</button>
+            <button type="button" class="ds-tab" role="tab" id="light-tab-2" aria-controls="light-panel-2" aria-selected="false" tabindex="-1">Activity</button>
+            <button type="button" class="ds-tab" role="tab" id="light-tab-3" aria-controls="light-panel-3" aria-selected="false" tabindex="-1">Settings</button>
+          </div>
+          <div role="tabpanel" id="light-panel-1" aria-labelledby="light-tab-1">What matters most, first.</div>
+          <div role="tabpanel" id="light-panel-2" aria-labelledby="light-tab-2" hidden>What changed, and when.</div>
+          <div role="tabpanel" id="light-panel-3" aria-labelledby="light-tab-3" hidden>What you can change.</div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-tabs" role="tablist" aria-label="Views">
+            <button type="button" class="ds-tab" role="tab" id="dark-tab-1" aria-controls="dark-panel-1" aria-selected="true">Overview</button>
+            <button type="button" class="ds-tab" role="tab" id="dark-tab-2" aria-controls="dark-panel-2" aria-selected="false" tabindex="-1">Activity</button>
+            <button type="button" class="ds-tab" role="tab" id="dark-tab-3" aria-controls="dark-panel-3" aria-selected="false" tabindex="-1">Settings</button>
+          </div>
+          <div role="tabpanel" id="dark-panel-1" aria-labelledby="dark-tab-1">What matters most, first.</div>
+          <div role="tabpanel" id="dark-panel-2" aria-labelledby="dark-tab-2" hidden>What changed, and when.</div>
+          <div role="tabpanel" id="dark-panel-3" aria-labelledby="dark-tab-3" hidden>What you can change.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Word switch</h3>
+      <p class="note">Radio buttons in a pill track, for one of two to six short words.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <fieldset class="ds-seg">
+            <label><input type="radio" name="light-range" checked>Day</label>
+            <label><input type="radio" name="light-range">Week</label>
+            <label><input type="radio" name="light-range">Month</label>
+          </fieldset>
+        </div>
+        <div class="stage" data-theme="dark">
+          <fieldset class="ds-seg">
+            <label><input type="radio" name="dark-range" checked>Day</label>
+            <label><input type="radio" name="dark-range">Week</label>
+            <label><input type="radio" name="dark-range">Month</label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Choice cards</h3>
+      <p class="note">One of a few, when each needs a line to explain it.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="grid" role="radiogroup" aria-label="How to start">
+            <label class="ds-choice"><input type="radio" name="light-start" checked><span class="ds-choice__title">Start fresh</span><span class="ds-choice__words">An empty project.</span></label>
+            <label class="ds-choice"><input type="radio" name="light-start"><span class="ds-choice__title">Copy one</span><span class="ds-choice__words">Begin from a project you have.</span></label>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="grid" role="radiogroup" aria-label="How to start">
+            <label class="ds-choice"><input type="radio" name="dark-start" checked><span class="ds-choice__title">Start fresh</span><span class="ds-choice__words">An empty project.</span></label>
+            <label class="ds-choice"><input type="radio" name="dark-start"><span class="ds-choice__title">Copy one</span><span class="ds-choice__words">Begin from a project you have.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Panel, well, and folding section</h3>
+      <p class="note">A panel floats on the page. A well groups rows inside it. A section starts closed.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <section class="ds-panel stack">
+            <h4 class="ds-heading">Project</h4>
+            <div class="ds-well">
+              <div class="ds-row"><span>Owner</span><span class="ds-tag">You</span></div>
+              <div class="ds-row"><span>State</span><span class="ds-tag ds-tag--ok">On track</span></div>
+            </div>
+            <div class="ds-well">
+              <details class="ds-fold">
+                <summary>More details</summary>
+                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="#">Read the plan</a></div>
+              </details>
+            </div>
+          </section>
+        </div>
+        <div class="stage" data-theme="dark">
+          <section class="ds-panel stack">
+            <h4 class="ds-heading">Project</h4>
+            <div class="ds-well">
+              <div class="ds-row"><span>Owner</span><span class="ds-tag">You</span></div>
+              <div class="ds-row"><span>State</span><span class="ds-tag ds-tag--ok">On track</span></div>
+            </div>
+            <div class="ds-well">
+              <details class="ds-fold">
+                <summary>More details</summary>
+                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="#">Read the plan</a></div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Status</h3>
+      <p class="note">Where something stands now.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-status ds-status--ok" role="status"><div class="ds-status__text"><span class="ds-status__title">Connected</span><span>Everything is up to date.</span></div></div>
+          <div class="ds-status ds-status--busy" role="status"><div class="ds-status__text"><span class="ds-status__title">Checking</span><span>This takes a few seconds.</span></div></div>
+          <div class="ds-status ds-status--warning" role="status"><div class="ds-status__text"><span class="ds-status__title">Almost full</span><span>You have used 90% of your space.</span></div></div>
+          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn">Try again</button></div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-status ds-status--ok" role="status"><div class="ds-status__text"><span class="ds-status__title">Connected</span><span>Everything is up to date.</span></div></div>
+          <div class="ds-status ds-status--busy" role="status"><div class="ds-status__text"><span class="ds-status__title">Checking</span><span>This takes a few seconds.</span></div></div>
+          <div class="ds-status ds-status--warning" role="status"><div class="ds-status__text"><span class="ds-status__title">Almost full</span><span>You have used 90% of your space.</span></div></div>
+          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn">Try again</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Tag and spinner</h3>
+      <p class="note">A tag is a word or two. A spinner shows that work is going on.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line">
+            <span class="ds-tag">Draft</span>
+            <span class="ds-tag ds-tag--accent">New</span>
+            <span class="ds-tag ds-tag--ok">Done</span>
+            <span class="ds-tag ds-tag--warning">Late</span>
+            <span class="ds-tag ds-tag--bad">Failed</span>
+            <span class="ds-spinner" role="status" aria-label="Loading"></span>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line">
+            <span class="ds-tag">Draft</span>
+            <span class="ds-tag ds-tag--accent">New</span>
+            <span class="ds-tag ds-tag--ok">Done</span>
+            <span class="ds-tag ds-tag--warning">Late</span>
+            <span class="ds-tag ds-tag--bad">Failed</span>
+            <span class="ds-spinner" role="status" aria-label="Loading"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Menu and dialog</h3>
+      <p class="note">Both fade in and out, and both close with Escape.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line">
+            <button type="button" class="ds-btn" popovertarget="light-menu" id="light-menu-button">Open a menu</button>
+            <div class="ds-menu" popover id="light-menu">
+              <button type="button" class="ds-menu__item">Rename</button>
+              <button type="button" class="ds-menu__item">Duplicate</button>
+              <button type="button" class="ds-menu__item" disabled>Move</button>
+              <hr class="ds-menu__line">
+              <button type="button" class="ds-menu__item ds-menu__item--destroy">Delete</button>
+            </div>
+            <button type="button" class="ds-btn" data-open="light-dialog">Open a dialog</button>
+            <dialog class="ds-dialog" id="light-dialog" aria-labelledby="light-dialog-title">
+              <form method="dialog">
+                <div class="ds-dialog__head">
+                  <h4 class="ds-heading" id="light-dialog-title">Rename the project</h4>
+                  <button type="submit" class="ds-icon-btn" aria-label="Close" formnovalidate><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+                </div>
+                <div class="ds-group">
+                  <label class="ds-label" for="light-new-name">New name</label>
+                  <input class="ds-field" id="light-new-name" type="text" value="Quarterly report" autofocus>
+                </div>
+                <div class="ds-dialog__foot">
+                  <button type="submit" class="ds-btn">Cancel</button>
+                  <button type="submit" class="ds-btn ds-btn--primary">Rename</button>
+                </div>
+              </form>
+            </dialog>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line">
+            <button type="button" class="ds-btn" popovertarget="dark-menu" id="dark-menu-button">Open a menu</button>
+            <div class="ds-menu" popover id="dark-menu">
+              <button type="button" class="ds-menu__item">Rename</button>
+              <button type="button" class="ds-menu__item">Duplicate</button>
+              <button type="button" class="ds-menu__item" disabled>Move</button>
+              <hr class="ds-menu__line">
+              <button type="button" class="ds-menu__item ds-menu__item--destroy">Delete</button>
+            </div>
+            <button type="button" class="ds-btn" data-open="dark-dialog">Open a dialog</button>
+            <dialog class="ds-dialog" id="dark-dialog" aria-labelledby="dark-dialog-title">
+              <form method="dialog">
+                <div class="ds-dialog__head">
+                  <h4 class="ds-heading" id="dark-dialog-title">Rename the project</h4>
+                  <button type="submit" class="ds-icon-btn" aria-label="Close" formnovalidate><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+                </div>
+                <div class="ds-group">
+                  <label class="ds-label" for="dark-new-name">New name</label>
+                  <input class="ds-field" id="dark-new-name" type="text" value="Quarterly report" autofocus>
+                </div>
+                <div class="ds-dialog__foot">
+                  <button type="submit" class="ds-btn">Cancel</button>
+                  <button type="submit" class="ds-btn ds-btn--primary">Rename</button>
+                </div>
+              </form>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Toast</h3>
+      <p class="note">Says something happened. Dark in both modes.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Project renamed</span><button type="button" class="ds-btn">Undo</button><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+          <div class="ds-toast ds-toast--bad" role="alert"><span>The project was not renamed.</span><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Project renamed</span><button type="button" class="ds-btn">Undo</button><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+          <div class="ds-toast ds-toast--bad" role="alert"><span>The project was not renamed.</span><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="ds-title part">Tokens</h2>
+
+    <section class="control">
+      <h3 class="ds-heading">Colors</h3>
+      <p class="note">The roles a rule reads. Each has a value in both modes.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light"><div class="tokens" data-list="colors"></div></div>
+        <div class="stage" data-theme="dark"><div class="tokens" data-list="colors"></div></div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Type</h3>
+      <p class="note">Micro is for marks only. Anything people read is meta or larger, and long reading is lead.</p>
+      <div class="stack" data-list="type"></div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Space</h3>
+      <p class="note">The only steps a padding, margin, or gap takes.</p>
+      <div class="stack" data-list="space"></div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Corners</h3>
+      <p class="note">10px for fields, menus, and wells. 14px for panels and dialogs. A pill for buttons.</p>
+      <div class="tokens" data-list="corners"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const names = [];
+
+      [...document.styleSheets[0].cssRules].forEach((rule) => {
+        if (rule.style) {
+          [...rule.style].forEach((name) => {
+            if (name.startsWith('--') && !names.includes(name)) {
+              names.push(name);
+            }
+          });
+        }
+      });
+
+      const lists = {
+        colors: names.filter((name) => name.startsWith('--ui-') && !/shadow|radius|font/.test(name)),
+        type: names.filter((name) => name.startsWith('--fs-') && name !== '--fs-field'),
+        space: names.filter((name) => name.startsWith('--sp-')),
+        corners: names.filter((name) => name.startsWith('--ui-radius')),
+      };
+
+      const samples = {
+        colors: (sample, name) => {
+          sample.className = 'chip';
+          sample.style.background = `var(${name})`;
+        },
+        space: (sample, name) => {
+          sample.className = 'bar';
+          sample.style.width = `var(${name})`;
+        },
+        corners: (sample, name) => {
+          sample.className = 'chip';
+          sample.style.width = 'var(--size-row)';
+          sample.style.height = 'var(--size-row)';
+          sample.style.background = 'var(--ui-accent)';
+          sample.style.borderRadius = `var(${name})`;
+        },
+      };
+
+      document.querySelectorAll('[data-list]').forEach((list) => {
+        const kind = list.dataset.list;
+
+        lists[kind].forEach((name) => {
+          const item = document.createElement('div');
+          const words = document.createElement('span');
+
+          if (kind === 'type') {
+            item.className = 'sample';
+            item.style.fontSize = `var(${name})`;
+            item.textContent = `The quick brown fox ${name}`;
+            list.append(item);
+
+            return;
+          }
+
+          const sample = document.createElement('span');
+
+          samples[kind](sample, name);
+          words.textContent = name;
+          item.className = 'token';
+          item.append(sample, words);
+          list.append(item);
+        });
+      });
+
+      document.getElementById('mode').addEventListener('click', (event) => {
+        const root = document.documentElement;
+        const isDark = root.dataset.theme === 'dark';
+
+        root.dataset.theme = isDark ? 'light' : 'dark';
+        event.currentTarget.textContent = `Switch this page to ${isDark ? 'dark' : 'light'}`;
+      });
+
+      document.querySelectorAll('[data-open]').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.getElementById(button.dataset.open).showModal();
+        });
+      });
+
+      // A menu opens under its button.
+      document.querySelectorAll('.ds-menu[popover]').forEach((menu) => {
+        menu.addEventListener('beforetoggle', (event) => {
+          if (event.newState === 'open') {
+            const box = document.querySelector(`[popovertarget="${menu.id}"]`).getBoundingClientRect();
+
+            menu.style.margin = '0';
+            menu.style.inset = `${box.bottom + 4}px auto auto ${box.left}px`;
+          }
+        });
+        menu.addEventListener('click', () => menu.hidePopover());
+      });
+
+      document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+        const tabs = [...tablist.children];
+
+        function show(chosen) {
+          tabs.forEach((tab) => {
+            const isChosen = tab === chosen;
+
+            tab.setAttribute('aria-selected', String(isChosen));
+            tab.tabIndex = isChosen ? 0 : -1;
+            document.getElementById(tab.getAttribute('aria-controls')).hidden = !isChosen;
+          });
+        }
+
+        tablist.addEventListener('click', (event) => {
+          const tab = event.target.closest('[role="tab"]');
+
+          if (tab) {
+            show(tab);
+          }
+        });
+
+        tablist.addEventListener('keydown', (event) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+
+          if (step) {
+            const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+
+            show(next);
+            next.focus();
+          }
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
