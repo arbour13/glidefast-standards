@@ -55,6 +55,15 @@
     color: var(--ui-text);
   }
 
+  .stage[data-theme='light'] {
+    background: var(--ui-surface);
+  }
+
+  /* A panel is white, so it is shown on the page's gray. */
+  .stage[data-theme='light']:has(> .ds-panel) {
+    background: var(--ui-bg);
+  }
+
   .line {
     display: flex;
     flex-wrap: wrap;
@@ -147,12 +156,12 @@
       <div class="pair">
         <div class="stage" data-theme="light">
           <div class="line">
-            <button type="button" class="ds-btn ds-btn--primary">Primary</button>
-            <button type="button" class="ds-btn">Default</button>
-            <button type="button" class="ds-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
-            <button type="button" class="ds-btn" aria-pressed="true">Chosen</button>
-            <button type="button" class="ds-btn ds-btn--destroy">Delete</button>
-            <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+            <button type="button" class="ds-btn ds-btn--primary" data-say="Primary pressed">Primary</button>
+            <button type="button" class="ds-btn" data-say="Default pressed">Default</button>
+            <button type="button" class="ds-btn" data-say="With an icon pressed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
+            <button type="button" class="ds-btn" aria-pressed="true" data-toggle>Chosen</button>
+            <button type="button" class="ds-btn ds-btn--destroy" data-say="Item deleted" data-undo>Delete</button>
+            <button type="button" class="ds-btn ds-btn--ghost" data-say="Ghost pressed">Ghost</button>
           </div>
           <div class="line">
             <button type="button" class="ds-btn ds-btn--primary" disabled>Primary</button>
@@ -160,18 +169,18 @@
             <button type="button" class="ds-btn ds-btn--ghost" disabled>Ghost</button>
           </div>
           <div class="line">
-            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Large</button>
-            <button type="button" class="ds-btn ds-btn--lg">Large</button>
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg" data-say="Large primary pressed">Large</button>
+            <button type="button" class="ds-btn ds-btn--lg" data-say="Large pressed">Large</button>
           </div>
         </div>
         <div class="stage" data-theme="dark">
           <div class="line">
-            <button type="button" class="ds-btn ds-btn--primary">Primary</button>
-            <button type="button" class="ds-btn">Default</button>
-            <button type="button" class="ds-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
-            <button type="button" class="ds-btn" aria-pressed="true">Chosen</button>
-            <button type="button" class="ds-btn ds-btn--destroy">Delete</button>
-            <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+            <button type="button" class="ds-btn ds-btn--primary" data-say="Primary pressed">Primary</button>
+            <button type="button" class="ds-btn" data-say="Default pressed">Default</button>
+            <button type="button" class="ds-btn" data-say="With an icon pressed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>With an icon</button>
+            <button type="button" class="ds-btn" aria-pressed="true" data-toggle>Chosen</button>
+            <button type="button" class="ds-btn ds-btn--destroy" data-say="Item deleted" data-undo>Delete</button>
+            <button type="button" class="ds-btn ds-btn--ghost" data-say="Ghost pressed">Ghost</button>
           </div>
           <div class="line">
             <button type="button" class="ds-btn ds-btn--primary" disabled>Primary</button>
@@ -179,8 +188,8 @@
             <button type="button" class="ds-btn ds-btn--ghost" disabled>Ghost</button>
           </div>
           <div class="line">
-            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Large</button>
-            <button type="button" class="ds-btn ds-btn--lg">Large</button>
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg" data-say="Large primary pressed">Large</button>
+            <button type="button" class="ds-btn ds-btn--lg" data-say="Large pressed">Large</button>
           </div>
         </div>
       </div>
@@ -192,15 +201,15 @@
       <div class="pair">
         <div class="stage" data-theme="light">
           <div class="line">
-            <button type="button" class="ds-icon-btn" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            <button type="button" class="ds-icon-btn" aria-label="Add" data-say="Item added" data-undo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete" data-say="Item deleted" data-undo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
             <button type="button" class="ds-icon-btn" aria-label="Close" disabled><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
           </div>
         </div>
         <div class="stage" data-theme="dark">
           <div class="line">
-            <button type="button" class="ds-icon-btn" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            <button type="button" class="ds-icon-btn" aria-label="Add" data-say="Item added" data-undo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-icon-btn--destroy" aria-label="Delete" data-say="Item deleted" data-undo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
             <button type="button" class="ds-icon-btn" aria-label="Close" disabled><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
           </div>
         </div>
@@ -220,7 +229,7 @@
             </div>
             <div class="ds-group">
               <label class="ds-label" for="light-email">Email</label>
-              <input class="ds-field" id="light-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="light-email-error">
+              <input class="ds-field" id="light-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="light-email-error" data-check>
               <p class="ds-error" id="light-email-error">Enter an email address.</p>
             </div>
             <div class="ds-group">
@@ -242,7 +251,7 @@
             </div>
             <div class="ds-group">
               <label class="ds-label" for="dark-email">Email</label>
-              <input class="ds-field" id="dark-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="dark-email-error">
+              <input class="ds-field" id="dark-email" type="email" placeholder="name@example.com" aria-invalid="true" aria-describedby="dark-email-error" data-check>
               <p class="ds-error" id="dark-email-error">Enter an email address.</p>
             </div>
             <div class="ds-group">
@@ -272,7 +281,7 @@
                 <option>Pear</option>
               </select>
             </span>
-            <button type="button" class="ds-btn ds-btn--field">Apply</button>
+            <button type="button" class="ds-btn ds-btn--field" data-apply>Apply</button>
           </div>
         </div>
         <div class="stage" data-theme="dark">
@@ -285,7 +294,7 @@
                 <option>Pear</option>
               </select>
             </span>
-            <button type="button" class="ds-btn ds-btn--field">Apply</button>
+            <button type="button" class="ds-btn ds-btn--field" data-apply>Apply</button>
           </div>
         </div>
       </div>
@@ -332,9 +341,11 @@
             <button type="button" class="ds-tab" role="tab" id="light-tab-2" aria-controls="light-panel-2" aria-selected="false" tabindex="-1">Activity</button>
             <button type="button" class="ds-tab" role="tab" id="light-tab-3" aria-controls="light-panel-3" aria-selected="false" tabindex="-1">Settings</button>
           </div>
-          <div role="tabpanel" id="light-panel-1" aria-labelledby="light-tab-1">What matters most, first.</div>
-          <div role="tabpanel" id="light-panel-2" aria-labelledby="light-tab-2" hidden>What changed, and when.</div>
-          <div role="tabpanel" id="light-panel-3" aria-labelledby="light-tab-3" hidden>What you can change.</div>
+          <div class="ds-tab-panels">
+            <div role="tabpanel" id="light-panel-1" aria-labelledby="light-tab-1">What matters most, first.</div>
+            <div role="tabpanel" id="light-panel-2" aria-labelledby="light-tab-2" hidden>What changed, and when.</div>
+            <div role="tabpanel" id="light-panel-3" aria-labelledby="light-tab-3" hidden>What you can change.</div>
+          </div>
         </div>
         <div class="stage" data-theme="dark">
           <div class="ds-tabs" role="tablist" aria-label="Views">
@@ -342,9 +353,11 @@
             <button type="button" class="ds-tab" role="tab" id="dark-tab-2" aria-controls="dark-panel-2" aria-selected="false" tabindex="-1">Activity</button>
             <button type="button" class="ds-tab" role="tab" id="dark-tab-3" aria-controls="dark-panel-3" aria-selected="false" tabindex="-1">Settings</button>
           </div>
-          <div role="tabpanel" id="dark-panel-1" aria-labelledby="dark-tab-1">What matters most, first.</div>
-          <div role="tabpanel" id="dark-panel-2" aria-labelledby="dark-tab-2" hidden>What changed, and when.</div>
-          <div role="tabpanel" id="dark-panel-3" aria-labelledby="dark-tab-3" hidden>What you can change.</div>
+          <div class="ds-tab-panels">
+            <div role="tabpanel" id="dark-panel-1" aria-labelledby="dark-tab-1">What matters most, first.</div>
+            <div role="tabpanel" id="dark-panel-2" aria-labelledby="dark-tab-2" hidden>What changed, and when.</div>
+            <div role="tabpanel" id="dark-panel-3" aria-labelledby="dark-tab-3" hidden>What you can change.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -354,14 +367,14 @@
       <p class="note">Radio buttons in a pill track, for one of two to six short words.</p>
       <div class="pair">
         <div class="stage" data-theme="light">
-          <fieldset class="ds-seg">
+          <fieldset class="ds-seg" aria-label="Range">
             <label><input type="radio" name="light-range" checked>Day</label>
             <label><input type="radio" name="light-range">Week</label>
             <label><input type="radio" name="light-range">Month</label>
           </fieldset>
         </div>
         <div class="stage" data-theme="dark">
-          <fieldset class="ds-seg">
+          <fieldset class="ds-seg" aria-label="Range">
             <label><input type="radio" name="dark-range" checked>Day</label>
             <label><input type="radio" name="dark-range">Week</label>
             <label><input type="radio" name="dark-range">Month</label>
@@ -403,7 +416,7 @@
             <div class="ds-well">
               <details class="ds-fold">
                 <summary>More details</summary>
-                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="#">Read the plan</a></div>
+                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="https://github.com/arbour13/standards/blob/main/design/README.md">Read the design standards</a></div>
               </details>
             </div>
           </section>
@@ -418,7 +431,7 @@
             <div class="ds-well">
               <details class="ds-fold">
                 <summary>More details</summary>
-                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="#">Read the plan</a></div>
+                <div class="ds-fold__body">Started in March, with two people. <a class="ds-link" href="https://github.com/arbour13/standards/blob/main/design/README.md">Read the design standards</a></div>
               </details>
             </div>
           </section>
@@ -434,13 +447,13 @@
           <div class="ds-status ds-status--ok" role="status"><div class="ds-status__text"><span class="ds-status__title">Connected</span><span>Everything is up to date.</span></div></div>
           <div class="ds-status ds-status--busy" role="status"><div class="ds-status__text"><span class="ds-status__title">Checking</span><span>This takes a few seconds.</span></div></div>
           <div class="ds-status ds-status--warning" role="status"><div class="ds-status__text"><span class="ds-status__title">Almost full</span><span>You have used 90% of your space.</span></div></div>
-          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn">Try again</button></div>
+          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn" data-retry>Try again</button></div>
         </div>
         <div class="stage" data-theme="dark">
           <div class="ds-status ds-status--ok" role="status"><div class="ds-status__text"><span class="ds-status__title">Connected</span><span>Everything is up to date.</span></div></div>
           <div class="ds-status ds-status--busy" role="status"><div class="ds-status__text"><span class="ds-status__title">Checking</span><span>This takes a few seconds.</span></div></div>
           <div class="ds-status ds-status--warning" role="status"><div class="ds-status__text"><span class="ds-status__title">Almost full</span><span>You have used 90% of your space.</span></div></div>
-          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn">Try again</button></div>
+          <div class="ds-status ds-status--bad" role="alert"><div class="ds-status__text"><span class="ds-status__title">Not saved</span><span>The connection dropped. Your changes are still here.</span></div><button type="button" class="ds-btn" data-retry>Try again</button></div>
         </div>
       </div>
     </section>
@@ -480,25 +493,25 @@
           <div class="line">
             <button type="button" class="ds-btn" popovertarget="light-menu" id="light-menu-button">Open a menu</button>
             <div class="ds-menu" popover id="light-menu">
-              <button type="button" class="ds-menu__item">Rename</button>
-              <button type="button" class="ds-menu__item">Duplicate</button>
+              <button type="button" class="ds-menu__item" data-rename>Rename</button>
+              <button type="button" class="ds-menu__item" data-say="Project duplicated" data-undo>Duplicate</button>
               <button type="button" class="ds-menu__item" disabled>Move</button>
               <hr class="ds-menu__line">
-              <button type="button" class="ds-menu__item ds-menu__item--destroy">Delete</button>
+              <button type="button" class="ds-menu__item ds-menu__item--destroy" data-say="Project deleted" data-undo>Delete</button>
             </div>
             <button type="button" class="ds-btn" data-open="light-dialog">Open a dialog</button>
-            <dialog class="ds-dialog" id="light-dialog" aria-labelledby="light-dialog-title">
+            <dialog class="ds-dialog" id="light-dialog" closedby="any" aria-labelledby="light-dialog-title">
               <form method="dialog">
                 <div class="ds-dialog__head">
                   <h4 class="ds-heading" id="light-dialog-title">Rename the project</h4>
-                  <button type="submit" class="ds-icon-btn" aria-label="Close" formnovalidate><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+                  <button type="button" class="ds-icon-btn" aria-label="Close" data-close><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
                 </div>
                 <div class="ds-group">
                   <label class="ds-label" for="light-new-name">New name</label>
-                  <input class="ds-field" id="light-new-name" type="text" value="Quarterly report" autofocus>
+                  <input class="ds-field" id="light-new-name" type="text" value="Quarterly report" required autofocus>
                 </div>
                 <div class="ds-dialog__foot">
-                  <button type="submit" class="ds-btn">Cancel</button>
+                  <button type="button" class="ds-btn" data-close>Cancel</button>
                   <button type="submit" class="ds-btn ds-btn--primary">Rename</button>
                 </div>
               </form>
@@ -509,25 +522,25 @@
           <div class="line">
             <button type="button" class="ds-btn" popovertarget="dark-menu" id="dark-menu-button">Open a menu</button>
             <div class="ds-menu" popover id="dark-menu">
-              <button type="button" class="ds-menu__item">Rename</button>
-              <button type="button" class="ds-menu__item">Duplicate</button>
+              <button type="button" class="ds-menu__item" data-rename>Rename</button>
+              <button type="button" class="ds-menu__item" data-say="Project duplicated" data-undo>Duplicate</button>
               <button type="button" class="ds-menu__item" disabled>Move</button>
               <hr class="ds-menu__line">
-              <button type="button" class="ds-menu__item ds-menu__item--destroy">Delete</button>
+              <button type="button" class="ds-menu__item ds-menu__item--destroy" data-say="Project deleted" data-undo>Delete</button>
             </div>
             <button type="button" class="ds-btn" data-open="dark-dialog">Open a dialog</button>
-            <dialog class="ds-dialog" id="dark-dialog" aria-labelledby="dark-dialog-title">
+            <dialog class="ds-dialog" id="dark-dialog" closedby="any" aria-labelledby="dark-dialog-title">
               <form method="dialog">
                 <div class="ds-dialog__head">
                   <h4 class="ds-heading" id="dark-dialog-title">Rename the project</h4>
-                  <button type="submit" class="ds-icon-btn" aria-label="Close" formnovalidate><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+                  <button type="button" class="ds-icon-btn" aria-label="Close" data-close><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
                 </div>
                 <div class="ds-group">
                   <label class="ds-label" for="dark-new-name">New name</label>
-                  <input class="ds-field" id="dark-new-name" type="text" value="Quarterly report" autofocus>
+                  <input class="ds-field" id="dark-new-name" type="text" value="Quarterly report" required autofocus>
                 </div>
                 <div class="ds-dialog__foot">
-                  <button type="submit" class="ds-btn">Cancel</button>
+                  <button type="button" class="ds-btn" data-close>Cancel</button>
                   <button type="submit" class="ds-btn ds-btn--primary">Rename</button>
                 </div>
               </form>
@@ -539,15 +552,19 @@
 
     <section class="control">
       <h3 class="ds-heading">Toast</h3>
-      <p class="note">Says something happened. Dark in both modes.</p>
+      <p class="note">Says something happened, at the bottom of the page. Dark in both modes. It goes by itself, unless it is an error, the pointer is on it, or the focus is in it.</p>
       <div class="pair">
         <div class="stage" data-theme="light">
-          <div class="ds-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Project renamed</span><button type="button" class="ds-btn">Undo</button><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
-          <div class="ds-toast ds-toast--bad" role="alert"><span>The project was not renamed.</span><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+          <div class="line">
+            <button type="button" class="ds-btn" data-say="Project renamed" data-undo>Show a toast</button>
+            <button type="button" class="ds-btn" data-say="The project was not renamed." data-bad>Show an error</button>
+          </div>
         </div>
         <div class="stage" data-theme="dark">
-          <div class="ds-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Project renamed</span><button type="button" class="ds-btn">Undo</button><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
-          <div class="ds-toast ds-toast--bad" role="alert"><span>The project was not renamed.</span><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+          <div class="line">
+            <button type="button" class="ds-btn" data-say="Project renamed" data-undo>Show a toast</button>
+            <button type="button" class="ds-btn" data-say="The project was not renamed." data-bad>Show an error</button>
+          </div>
         </div>
       </div>
     </section>
@@ -580,6 +597,8 @@
       <p class="note">10px for fields, menus, and wells. 14px for panels and dialogs. A pill for buttons.</p>
       <div class="tokens" data-list="corners"></div>
     </section>
+    <div class="ds-toast" role="status" popover="manual" id="toast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span></span><button type="button" class="ds-btn">Undo</button><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+    <div class="ds-toast ds-toast--bad" role="alert" popover="manual" id="toast-bad"><span></span><button type="button" class="ds-icon-btn" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
   </main>
 
   <script>
@@ -657,23 +676,187 @@
         event.currentTarget.textContent = `Switch this page to ${isDark ? 'dark' : 'light'}`;
       });
 
+      const TOAST_MS = 5000;
+      const toasts = { good: document.getElementById('toast'), bad: document.getElementById('toast-bad') };
+      let toastTimer = null;
+
+      function hideToasts() {
+        clearTimeout(toastTimer);
+        Object.values(toasts).forEach((toast) => toast.hidePopover());
+      }
+
+      // A toast stays while someone is on it, and an error stays until it is closed.
+      function hideToastLater(toast) {
+        clearTimeout(toastTimer);
+
+        if (toast !== toasts.bad) {
+          toastTimer = setTimeout(() => {
+            if (toast.matches(':hover, :focus-within')) {
+              hideToastLater(toast);
+            } else {
+              hideToasts();
+            }
+          }, TOAST_MS);
+        }
+      }
+
+      function say(words, { isBad = false, canUndo = false } = {}) {
+        const toast = isBad ? toasts.bad : toasts.good;
+        const undo = toast.querySelector('.ds-btn');
+
+        hideToasts();
+        toast.showPopover();
+        toast.querySelector('span').textContent = words;
+
+        if (undo) {
+          undo.hidden = !canUndo;
+        }
+
+        hideToastLater(toast);
+      }
+
+      Object.values(toasts).forEach((toast) => {
+        toast.addEventListener('click', (event) => {
+          const button = event.target.closest('button');
+
+          if (button && button.classList.contains('ds-btn')) {
+            say('Undone');
+          } else if (button) {
+            hideToasts();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-say]').forEach((button) => {
+        button.addEventListener('click', () => {
+          say(button.dataset.say, { isBad: 'bad' in button.dataset, canUndo: 'undo' in button.dataset });
+        });
+      });
+
+      document.querySelectorAll('[data-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        });
+      });
+
+      document.querySelectorAll('[data-apply]').forEach((button) => {
+        button.addEventListener('click', () => {
+          say(`${button.closest('.line').querySelector('select').value} applied`);
+        });
+      });
+
+      // The error shows when the person leaves the field, and goes as soon as the words are right.
+      document.querySelectorAll('[data-check]').forEach((field) => {
+        const error = document.getElementById(field.getAttribute('aria-describedby'));
+
+        function check() {
+          const isWrong = !field.value || !field.validity.valid;
+
+          field.setAttribute('aria-invalid', String(isWrong));
+          error.hidden = !isWrong;
+        }
+
+        field.addEventListener('blur', check);
+        field.addEventListener('input', () => {
+          if (!error.hidden) {
+            check();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-retry]').forEach((button) => {
+        const status = button.closest('.ds-status');
+        const title = status.querySelector('.ds-status__title');
+        const words = title.nextElementSibling;
+
+        button.addEventListener('click', () => {
+          button.hidden = true;
+          status.classList.replace('ds-status--bad', 'ds-status--busy');
+          title.textContent = 'Saving';
+          words.textContent = 'This takes a few seconds.';
+
+          setTimeout(() => {
+            status.classList.replace('ds-status--busy', 'ds-status--ok');
+            title.textContent = 'Saved';
+            words.textContent = 'Your changes are safe.';
+          }, 1500);
+        });
+      });
+
       document.querySelectorAll('[data-open]').forEach((button) => {
         button.addEventListener('click', () => {
           document.getElementById(button.dataset.open).showModal();
         });
       });
 
-      // A menu opens under its button.
+      document.querySelectorAll('.ds-dialog').forEach((dialog) => {
+        dialog.querySelectorAll('[data-close]').forEach((button) => {
+          button.addEventListener('click', () => dialog.close());
+        });
+        dialog.querySelector('form').addEventListener('submit', () => {
+          say(`Renamed to ${dialog.querySelector('input').value}`, { canUndo: true });
+        });
+      });
+
+      // A menu opens under its button, takes the focus, and closes when the page scrolls.
       document.querySelectorAll('.ds-menu[popover]').forEach((menu) => {
+        const opener = document.querySelector(`[popovertarget="${menu.id}"]`);
+        const items = [...menu.querySelectorAll('.ds-menu__item:not(:disabled)')];
+        const close = () => menu.hidePopover();
+        let openedAt = 0;
+
+        // The end of an earlier scroll can arrive after the menu opens, so it closes only once its button has moved.
+        function closeWhenMoved() {
+          if (Math.abs(opener.getBoundingClientRect().top - openedAt) > 8) {
+            close();
+          }
+        }
+
         menu.addEventListener('beforetoggle', (event) => {
           if (event.newState === 'open') {
-            const box = document.querySelector(`[popovertarget="${menu.id}"]`).getBoundingClientRect();
+            const box = opener.getBoundingClientRect();
 
+            openedAt = box.top;
             menu.style.margin = '0';
             menu.style.inset = `${box.bottom + 4}px auto auto ${box.left}px`;
           }
         });
-        menu.addEventListener('click', () => menu.hidePopover());
+
+        menu.addEventListener('toggle', (event) => {
+          if (event.newState === 'open') {
+            items[0].focus({ preventScroll: true });
+            window.addEventListener('scroll', closeWhenMoved);
+          } else {
+            window.removeEventListener('scroll', closeWhenMoved);
+          }
+        });
+
+        menu.addEventListener('keydown', (event) => {
+          const at = items.indexOf(document.activeElement);
+          const next = {
+            ArrowDown: (at + 1) % items.length,
+            ArrowUp: (at - 1 + items.length) % items.length,
+            Home: 0,
+            End: items.length - 1,
+          }[event.key];
+
+          if (next !== undefined) {
+            event.preventDefault();
+            items[next].focus();
+          }
+        });
+
+        menu.addEventListener('click', (event) => {
+          if (!event.target.closest('.ds-menu__item')) {
+            return;
+          }
+
+          close();
+
+          if (event.target.closest('[data-rename]')) {
+            document.getElementById(menu.id.replace('menu', 'dialog')).showModal();
+          }
+        });
       });
 
       document.querySelectorAll('[role="tablist"]').forEach((tablist) => {

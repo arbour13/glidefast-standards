@@ -305,6 +305,7 @@
   --dur-pulse: 1600ms;
   --ease: ease;
   --ease-out: ease-out;
+  --ease-in-out: ease-in-out;
   --ease-linear: linear;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-settle: cubic-bezier(0.215, 0.61, 0.355, 1);

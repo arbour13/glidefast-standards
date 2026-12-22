@@ -78,6 +78,11 @@
   white-space: nowrap;
 }
 
+/* A part with the hidden attribute stays hidden, whatever display its class sets. */
+[class*='ds-'][hidden] {
+  display: none;
+}
+
 /* ---------- Buttons ---------- */
 
 .ds-btn {
@@ -457,7 +462,7 @@ textarea.ds-field {
 
 .ds-tabs::before {
   background: var(--ui-seg-on);
-  transition-duration: var(--dur-slower);
+  transition: transform var(--dur-slower) var(--ease-in-out);
 }
 
 .ds-tab,
@@ -478,7 +483,8 @@ textarea.ds-field {
   font-weight: var(--fw-medium);
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--dur-base) var(--ease);
+  /* The words change color partway through the pill's slide, so they stay readable on both. */
+  transition: color var(--dur-fast) var(--ease) var(--dur-instant);
 }
 
 .ds-tab {
@@ -491,7 +497,7 @@ textarea.ds-field {
   font-weight: var(--fw-semibold);
 }
 
-:is(.ds-tab, .ds-seg > label):hover {
+:is(.ds-tab:not([aria-selected='true']), .ds-seg > label:not(:has(:checked))):hover {
   color: var(--ui-text);
 }
 
@@ -501,6 +507,26 @@ textarea.ds-field {
 
 .ds-seg > label:has(:checked) {
   color: var(--ui-on-accent-fill);
+}
+
+/* The panels of a set of tabs share one place, so one fades out as the next fades in. */
+.ds-tab-panels {
+  display: grid;
+}
+
+.ds-tab-panels > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity var(--dur-slow) var(--ease), display var(--dur-slow) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.ds-tab-panels > [hidden] {
+  display: none;
+  opacity: 0;
 }
 
 /* The radio button covers its piece, unseen, so a press and the keyboard both reach it. */
@@ -947,4 +973,27 @@ textarea.ds-field {
 
 .ds-toast .ds-icon-btn:hover {
   background: var(--ui-toast-btn);
+}
+
+/* With the popover attribute, a toast shows over the page at the bottom, one at a time. */
+.ds-toast[popover] {
+  inset: auto 0 var(--sp-xl) 0;
+  margin: 0 auto;
+  opacity: 0;
+  translate: 0 var(--sp-sm);
+  transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete;
+}
+
+.ds-toast[popover]:not(:popover-open) {
+  display: none;
+}
+
+.ds-toast:popover-open {
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 var(--sp-sm);
+  }
 }
