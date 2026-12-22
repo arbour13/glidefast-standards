@@ -106,11 +106,11 @@
   transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
 }
 
-.ds-btn:hover {
+.ds-btn:where(:not(:disabled)):hover {
   background: var(--ui-hover);
 }
 
-.ds-btn:active {
+.ds-btn:where(:not(:disabled)):active {
   background: var(--ui-press);
 }
 
@@ -123,8 +123,8 @@
   color: var(--ui-on-accent);
 }
 
-.ds-btn--primary:hover,
-.ds-btn--primary:active {
+.ds-btn--primary:where(:not(:disabled)):hover,
+.ds-btn--primary:where(:not(:disabled)):active {
   border-color: var(--ui-accent-hover);
   background: var(--ui-accent-hover);
 }
@@ -139,20 +139,20 @@
   font-weight: var(--fw-medium);
 }
 
-.ds-btn--ghost:hover {
+.ds-btn--ghost:where(:not(:disabled)):hover {
   color: var(--ui-text);
 }
 
 /* An action that deletes: like any other until the pointer or focus is on it. */
-.ds-btn--destroy:hover,
-.ds-btn--destroy:active,
-.ds-btn--destroy:focus-visible {
+.ds-btn--destroy:where(:not(:disabled)):hover,
+.ds-btn--destroy:where(:not(:disabled)):active,
+.ds-btn--destroy:where(:not(:disabled)):focus-visible {
   border-color: var(--ui-destroy);
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
 
-.ds-btn--ghost.ds-btn--destroy:is(:hover, :active, :focus-visible) {
+.ds-btn--ghost.ds-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
   border-color: transparent;
 }
 
@@ -198,16 +198,16 @@
   content: '';
 }
 
-.ds-icon-btn:hover {
+.ds-icon-btn:where(:not(:disabled)):hover {
   background: var(--ui-hover);
   color: var(--ui-text);
 }
 
-.ds-icon-btn:active {
+.ds-icon-btn:where(:not(:disabled)):active {
   background: var(--ui-press);
 }
 
-.ds-icon-btn--destroy:is(:hover, :active, :focus-visible) {
+.ds-icon-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
@@ -215,17 +215,6 @@
 :is(.ds-btn, .ds-icon-btn):disabled {
   opacity: var(--op-disabled);
   cursor: not-allowed;
-}
-
-/* A disabled button does not answer the pointer. */
-.ds-btn:disabled:not(.ds-btn--primary),
-.ds-icon-btn:disabled {
-  background: none;
-}
-
-.ds-btn--primary:disabled {
-  border-color: var(--ui-accent);
-  background: var(--ui-accent);
 }
 
 :is(.ds-btn, .ds-icon-btn) svg {
@@ -334,7 +323,7 @@ textarea.ds-field {
   pointer-events: none;
 }
 
-:is(.ds-select, .ds-fold > summary):hover::after {
+:is(.ds-select:not(:has(:disabled)), .ds-fold > summary):hover::after {
   background: var(--ui-chevron-active);
 }
 
@@ -537,8 +526,17 @@ textarea.ds-field {
   font-weight: var(--fw-semibold);
 }
 
-:is(.ds-tab:not([aria-selected='true']), .ds-seg > label:not(:has(:checked))):hover {
+:is(.ds-tab:not([aria-selected='true'], :disabled), .ds-seg > label:not(:has(:checked, :disabled))):hover {
   --ds-word: var(--ui-text);
+}
+
+:is(.ds-tab:disabled, .ds-seg > label:has(:disabled)) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+.ds-seg input:disabled {
+  cursor: not-allowed;
 }
 
 /* The panels of a set of tabs share one place, so one fades out as the next fades in. */
@@ -689,12 +687,17 @@ textarea.ds-field {
   transition: box-shadow var(--dur-base) var(--ease);
 }
 
-.ds-choice:hover {
+.ds-choice:not(:has(:disabled)):hover {
   box-shadow: var(--ui-shadow-card-hover);
 }
 
-.ds-choice:has(:checked) {
+.ds-choice.ds-choice:has(:checked) {
   box-shadow: var(--ui-shadow-card-on);
+}
+
+.ds-choice:has(:disabled) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
 }
 
 .ds-choice > input {
@@ -864,15 +867,15 @@ textarea.ds-field {
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.ds-menu__item:hover {
+.ds-menu__item:where(:not(:disabled)):hover {
   background: var(--ui-hover);
 }
 
-.ds-menu__item:active {
+.ds-menu__item:where(:not(:disabled)):active {
   background: var(--ui-press);
 }
 
-.ds-menu__item--destroy:is(:hover, :active, :focus-visible) {
+.ds-menu__item--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
@@ -1004,11 +1007,11 @@ textarea.ds-field {
   background: var(--ui-toast-btn);
 }
 
-.ds-toast .ds-btn:hover {
+.ds-toast .ds-btn:where(:not(:disabled)):hover {
   background: var(--ui-toast-btn-hover);
 }
 
-.ds-toast .ds-icon-btn:hover {
+.ds-toast .ds-icon-btn:where(:not(:disabled)):hover {
   background: var(--ui-toast-btn);
 }
 
