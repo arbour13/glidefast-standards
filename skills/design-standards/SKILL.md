@@ -47,7 +47,7 @@ Every stack has its own names for these. Match on the use, since the same word c
 | Text, quieter text, faintest text | `--ui-text`, `--ui-text-soft`, `--ui-text-faint` |
 | Line between things, field outline | `--ui-border`, `--ui-border-strong` |
 | Links, icons, and marks in the brand color | `--ui-accent` |
-| Brand fill, and the text on it | `--ui-accent-fill`, `--ui-on-accent-fill` |
+| Brand fill, and the text on it | `--ui-accent`, `--ui-on-accent` |
 | Danger, success, warning | `--ui-destroy`, `--ui-success`, `--ui-warning` |
 | Corners | `--ui-radius` |
 | Type | `--ui-font`, `--ui-font-mono`, and the `--fs-*` sizes |
