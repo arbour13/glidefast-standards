@@ -1,6 +1,6 @@
 # GlideFast standards
 
-GlideFast's standards for ServiceNow work, and the skills that make an AI tool follow them. This repo is the one place both are kept. Everything else reads from here.
+GlideFast's standards for ServiceNow work and for our internal web apps, and the skills that make an AI tool follow them. This repo is the one place both are kept. Everything else reads from here.
 
 ## Standards
 
@@ -8,6 +8,7 @@ The full standards, written for people to read.
 
 - [Scripting standards](scripting/README.md): every server and client script.
 - [CSS standards](css/README.md): Service Portal and Employee Center styling. A first draft, not yet reviewed.
+- [Internal app design](design/README.md): the brand, look, and behavior of web apps used inside GlideFast. See the header, every control, and every icon on the [component page](https://glidefastconsulting.github.io/glidefast-standards/skills/design-standards/example.html). A first draft, not yet reviewed.
 
 ## Skills
 
@@ -19,6 +20,7 @@ A skill is a short set of instructions an AI tool loads so its work follows the 
 | [CSS Standards](skills/css-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews portal styling |
 | [HTML Standards](skills/html-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews a widget template |
 | [Fluent Standards](skills/fluent-standards/SKILL.md) | Architects and TCs | The rules an AI follows when it writes or reviews ServiceNow SDK Fluent code |
+| [Design Standards](skills/design-standards/SKILL.md) | Anyone who builds an internal app | Giving a web app the company header, logo, colors, and look, with the design tokens, the component styles, an example page, and a check |
 | [Portal Review](skills/portal-review/SKILL.md) | Architects and TCs | Reviewing a live portal page by page with real clicks and keys, checking rules you state, then fixing and retesting what it finds |
 | [Writing Standards](skills/writing-standards/SKILL.md) | Everyone in Delivery | Spelling, punctuation, and plain wording |
 | [Technical Documentation Standards](skills/technical-documentation-standards/SKILL.md) | Architects and TCs | The sections of a technical design and how to fill them |

@@ -8,7 +8,7 @@
     {
       "name": "glidefast-standards",
       "source": "./",
-      "description": "Skills that make an AI tool follow GlideFast's scripting, CSS, writing, and documentation standards."
+      "description": "Skills that make an AI tool follow GlideFast's scripting, CSS, design, writing, and documentation standards."
     }
   ]
 }

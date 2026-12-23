@@ -1,0 +1,1176 @@
+/* The components, drawn from tokens.css alone. Load it after tokens.css. Every class starts with ds-, so nothing here
+   clashes with a class the app already has. example.html shows each one with its markup.
+
+   State is read from the markup, never from an extra class: aria-selected, aria-pressed, aria-invalid, aria-expanded,
+   checked, and disabled. So what the eye sees and what a screen reader says cannot differ. */
+
+/* ---------- Page ---------- */
+
+.ds-page,
+.ds-page *,
+.ds-page *::before,
+.ds-page *::after {
+  box-sizing: border-box;
+}
+
+.ds-page {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* One focus ring, on everything that takes focus. */
+:where(a, button, input, select, textarea, summary, [tabindex], [contenteditable]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.ds-title {
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-xl);
+}
+
+.ds-heading {
+  margin: 0;
+  color: var(--ui-heading);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-lg);
+}
+
+.ds-lead {
+  margin: 0;
+  color: var(--ui-text-soft);
+  font-size: var(--fs-lead);
+}
+
+/* Words read at length, such as help or an article. */
+.ds-prose {
+  max-width: 70ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+}
+
+.ds-link {
+  border-radius: var(--ui-radius-xs);
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ds-link:hover {
+  color: var(--ui-accent-hover);
+}
+
+/* Read by a screen reader and not drawn. */
+.ds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A part with the hidden attribute stays hidden, whatever display its class sets. */
+[class*='ds-'][hidden] {
+  display: none;
+}
+
+/* ---------- Header ---------- */
+
+/* The company header, first on every page of every app. It is navy in both modes, so it has data-theme="dark" on it. */
+.ds-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-lg);
+  min-height: 68px;
+  padding: var(--sp-sm) var(--sp-xl);
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-header);
+  color: var(--ui-text);
+}
+
+.ds-header__home {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-lg);
+  min-width: 0;
+  border-radius: var(--ui-radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The logo keeps its shape: set its height and never its width. */
+.ds-header__logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 32px;
+}
+
+.ds-header__name {
+  min-width: 0;
+  padding-left: var(--sp-lg);
+  border-left: 1px solid var(--ui-border-strong);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semibold);
+  line-height: 28px;
+}
+
+.ds-header__note {
+  padding: var(--sp-xxs) var(--sp-sm);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-soft);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.ds-header__nav {
+  display: flex;
+  gap: var(--sp-xl);
+  margin-left: auto;
+}
+
+.ds-header__nav > a {
+  /* Inside the link, so a menu that scrolls sideways can't cut it off. */
+  --focus-offset: -2px;
+
+  position: relative;
+  padding: var(--sp-md) var(--sp-xs);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-soft);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease);
+}
+
+.ds-header__nav > a::after {
+  position: absolute;
+  right: var(--sp-xs);
+  bottom: var(--sp-xs);
+  left: var(--sp-xs);
+  height: 2px;
+  background: var(--ui-mark);
+  content: '';
+  scale: 0 1;
+  transition: scale var(--dur-slow) var(--ease);
+}
+
+.ds-header__nav > a:is(:hover, [aria-current='page']) {
+  color: var(--ui-text);
+}
+
+.ds-header__nav > a[aria-current='page']::after {
+  scale: 1;
+}
+
+@media (max-width: 860px) {
+  .ds-header {
+    row-gap: var(--sp-xs);
+    padding-right: var(--sp-lg);
+    padding-left: var(--sp-lg);
+  }
+
+  .ds-header__nav {
+    flex-basis: 100%;
+    gap: var(--sp-lg);
+    margin: 0 calc(-1 * var(--sp-xs));
+    overflow-x: auto;
+  }
+
+  .ds-header__logo {
+    height: 26px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-sm);
+  height: var(--btn-h-input);
+  padding: 0 var(--sp-md);
+  border: 1px solid var(--ui-btn-edge);
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-btn-text);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+.ds-btn:where(:not(:disabled)):hover {
+  background: var(--ui-hover);
+}
+
+.ds-btn:where(:not(:disabled)):active {
+  background: var(--ui-press);
+}
+
+/* The one main action on a page or in a dialog. */
+.ds-btn--primary {
+  --focus-offset: 2px;
+
+  border-color: var(--ui-primary);
+  background: var(--ui-primary);
+  color: var(--ui-on-primary);
+}
+
+.ds-btn--primary:where(:not(:disabled)):hover,
+.ds-btn--primary:where(:not(:disabled)):active {
+  border-color: var(--ui-primary-hover);
+  background: var(--ui-primary-hover);
+}
+
+/* A quiet action beside others, such as one in a toolbar. */
+.ds-btn--ghost {
+  height: var(--btn-h-compact);
+  padding: 0 var(--sp-sm);
+  border-color: transparent;
+  color: var(--ui-text-soft);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.ds-btn--ghost:where(:not(:disabled)):hover {
+  color: var(--ui-text);
+}
+
+/* An action that deletes: like any other until the pointer or focus is on it. */
+.ds-btn--destroy:where(:not(:disabled)):hover,
+.ds-btn--destroy:where(:not(:disabled)):active,
+.ds-btn--destroy:where(:not(:disabled)):focus-visible {
+  border-color: var(--ui-destroy);
+  background: var(--ui-destroy-hover);
+  color: var(--ui-destroy);
+}
+
+.ds-btn--ghost.ds-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+  border-color: transparent;
+}
+
+.ds-btn--lg {
+  height: var(--btn-h-lg);
+  padding: 0 var(--sp-xl);
+  font-size: var(--fs-lead);
+}
+
+.ds-btn[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.ds-icon-btn {
+  --focus-offset: 2px;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--btn-h-sm);
+  height: var(--btn-h-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-round);
+  background: none;
+  color: var(--ui-text-faint);
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+/* The button takes a press 1px past its edge, which makes its target 24px. */
+.ds-icon-btn::after {
+  position: absolute;
+  inset: -1px;
+  content: '';
+}
+
+.ds-icon-btn:where(:not(:disabled)):hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.ds-icon-btn:where(:not(:disabled)):active {
+  background: var(--ui-press);
+}
+
+.ds-icon-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+  background: var(--ui-destroy-hover);
+  color: var(--ui-destroy);
+}
+
+:is(.ds-btn, .ds-icon-btn):disabled {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+:is(.ds-btn, .ds-icon-btn) svg {
+  flex: none;
+  pointer-events: none;
+}
+
+/* ---------- Icons ---------- */
+
+/* A Lucide icon, in the color of the words beside it. */
+.ds-icon {
+  flex: none;
+  width: var(--size-glyph-sm);
+  height: var(--size-glyph-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* For an icon that stands alone or sits beside a heading. */
+.ds-icon--lg {
+  width: var(--size-glyph);
+  height: var(--size-glyph);
+}
+
+/* ---------- Fields ---------- */
+
+/* A label, its field, and the words under it. */
+.ds-group {
+  display: grid;
+  gap: var(--sp-xs);
+  min-width: 0;
+}
+
+.ds-label {
+  color: var(--ui-text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+}
+
+.ds-hint,
+.ds-error {
+  margin: 0;
+  font-size: var(--fs-meta);
+}
+
+.ds-hint {
+  color: var(--ui-text-faint);
+}
+
+.ds-error {
+  color: var(--ui-destroy);
+}
+
+.ds-field {
+  width: 100%;
+  min-width: 0;
+  height: var(--btn-h-input);
+  padding: 0 var(--sp-sm);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-field-ground);
+  box-shadow: var(--ui-shadow-field);
+  color: var(--ui-text);
+  font-family: inherit;
+  font-size: var(--fs-field);
+  transition: background-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+
+.ds-field::placeholder {
+  color: var(--ui-text-faint);
+  opacity: 1;
+}
+
+textarea.ds-field {
+  height: auto;
+  min-height: 64px;
+  padding: var(--sp-sm);
+  line-height: var(--lh-body);
+  resize: vertical;
+}
+
+.ds-field[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--ui-destroy);
+}
+
+.ds-field:is(:disabled, [readonly]) {
+  background: var(--ui-raised);
+  color: var(--ui-text-faint);
+}
+
+.ds-field:disabled {
+  cursor: not-allowed;
+}
+
+/* A select sits in a wrapper, which draws the chevron. */
+.ds-select {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.ds-select > .ds-field {
+  padding-right: var(--sp-xl);
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.ds-select::after,
+.ds-fold > summary::after {
+  width: var(--size-glyph-sm);
+  height: var(--size-glyph-sm);
+  background: var(--ui-chevron);
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color var(--dur-fast) var(--ease), rotate var(--dur-fast) var(--ease);
+}
+
+.ds-select::after {
+  position: absolute;
+  top: calc(50% - var(--size-glyph-sm) / 2);
+  right: var(--sp-sm);
+  pointer-events: none;
+}
+
+:is(.ds-select:not(:has(:disabled)), .ds-fold > summary):hover::after {
+  background: var(--ui-chevron-active);
+}
+
+/* A checkbox, for picking any number from a list. One setting that is on or off is a switch. */
+.ds-check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  width: fit-content;
+  min-height: var(--size-target);
+  cursor: pointer;
+}
+
+.ds-check > input {
+  flex: none;
+  width: var(--size-glyph);
+  height: var(--size-glyph);
+  margin: 0;
+  accent-color: var(--ui-accent);
+  cursor: inherit;
+}
+
+.ds-check:has(input:disabled) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+/* A switch is a checkbox with role="switch". */
+.ds-switch {
+  --focus-offset: 2px;
+
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 22px;
+  margin: 0;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-switch-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease);
+}
+
+.ds-switch::before {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ui-radius-round);
+  background: var(--ui-switch-thumb);
+  box-shadow: var(--ui-shadow-thumb);
+  content: '';
+  transition: translate var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
+}
+
+.ds-switch:not(:checked, :disabled):hover {
+  background: var(--ui-switch-off-hover);
+}
+
+.ds-switch:checked {
+  background: var(--ui-accent);
+}
+
+.ds-switch:checked::before {
+  background: var(--ui-on-accent);
+  translate: 14px 0;
+}
+
+.ds-switch:disabled {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------- Tabs and the word switch ---------- */
+
+/* Two to six pieces of equal width, with a mark that slides to the chosen one: a line under a tab, and a filled box
+   behind a word. Tabs are buttons with role="tab", and a word switch is a set of radio buttons.
+
+   One number moves the mark and colors the words, so a letter changes color as the mark's edge crosses it. */
+@property --ds-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ds-word {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.ds-tabs,
+.ds-seg {
+  --count: 1;
+  --ds-at: 0;
+  --ds-word-on: var(--ui-on-accent);
+
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--sp-xxs);
+  padding: var(--sp-xxs);
+  border-radius: var(--ui-radius);
+  background: var(--ui-seg-track);
+  transition: --ds-at var(--dur-slow) var(--ease);
+}
+
+.ds-tabs {
+  --ds-word-on: var(--ui-text);
+
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px 0 var(--ui-border);
+  transition: --ds-at var(--dur-slower) var(--ease-in-out);
+}
+
+.ds-seg {
+  height: var(--btn-h-input);
+  margin: 0;
+  border: 0;
+}
+
+:is(.ds-tabs, .ds-seg):has(> :nth-child(2):last-child) { --count: 2; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(3):last-child) { --count: 3; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(4):last-child) { --count: 4; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(5):last-child) { --count: 5; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(6):last-child) { --count: 6; }
+
+:is(.ds-tabs, .ds-seg):has(> :nth-child(2)[aria-selected='true'], > :nth-child(2) > :checked) { --ds-at: 1; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(3)[aria-selected='true'], > :nth-child(3) > :checked) { --ds-at: 2; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(4)[aria-selected='true'], > :nth-child(4) > :checked) { --ds-at: 3; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(5)[aria-selected='true'], > :nth-child(5) > :checked) { --ds-at: 4; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(6)[aria-selected='true'], > :nth-child(6) > :checked) { --ds-at: 5; }
+
+.ds-tabs::before,
+.ds-seg::before {
+  position: absolute;
+  top: var(--sp-xxs);
+  bottom: var(--sp-xxs);
+  left: var(--sp-xxs);
+  width: calc((100% - var(--sp-xxs) * (var(--count) + 1)) / var(--count));
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent);
+  content: '';
+  transform: translateX(calc((100% + var(--sp-xxs)) * var(--ds-at)));
+}
+
+.ds-tabs::before {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - var(--sp-xxs) * (var(--count) - 1)) / var(--count));
+  height: 3px;
+  border-radius: 0;
+  background: var(--ui-mark);
+}
+
+.ds-tab,
+.ds-seg > label {
+  --ds-word: var(--ui-text-soft);
+  /* Where the mark's left edge is, measured from this piece's own. */
+  --ds-edge: calc((100% + var(--sp-xxs)) * (var(--ds-at) - var(--ds-n, 0)));
+
+  position: relative;
+  z-index: var(--z-raise);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-xs);
+  min-width: 0;
+  padding: 0 var(--sp-md);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: linear-gradient(90deg, var(--ds-word) var(--ds-edge), var(--ds-word-on) var(--ds-edge) calc(var(--ds-edge) + 100%), var(--ds-word) 0) text;
+  color: transparent;
+  font-family: inherit;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: --ds-word var(--dur-base) var(--ease);
+}
+
+:is(.ds-tabs, .ds-seg) > :nth-child(2) { --ds-n: 1; }
+:is(.ds-tabs, .ds-seg) > :nth-child(3) { --ds-n: 2; }
+:is(.ds-tabs, .ds-seg) > :nth-child(4) { --ds-n: 3; }
+:is(.ds-tabs, .ds-seg) > :nth-child(5) { --ds-n: 4; }
+:is(.ds-tabs, .ds-seg) > :nth-child(6) { --ds-n: 5; }
+
+/* An icon can't be filled by the mark's edge, so it eases to the color of the words. */
+:is(.ds-tab, .ds-seg > label) > svg {
+  color: var(--ds-word);
+  transition: color var(--dur-slow) var(--ease);
+}
+
+:is(.ds-tab[aria-selected='true'], .ds-seg > label:has(:checked)) > svg {
+  color: var(--ds-word-on);
+}
+
+.ds-tab {
+  height: var(--btn-h-input);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.ds-seg > label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+
+:is(.ds-tab:not([aria-selected='true'], :disabled), .ds-seg > label:not(:has(:checked, :disabled))):hover {
+  --ds-word: var(--ui-text);
+}
+
+:is(.ds-tab:disabled, .ds-seg > label:has(:disabled)) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+.ds-seg input:disabled {
+  cursor: not-allowed;
+}
+
+/* The panels of a set of tabs share one place, so one fades out as the next fades in. */
+.ds-tab-panels {
+  display: grid;
+}
+
+.ds-tab-panels > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity var(--dur-slow) var(--ease), display var(--dur-slow) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.ds-tab-panels > [hidden] {
+  display: none;
+  opacity: 0;
+}
+
+/* The radio button covers its piece, unseen, so a press and the keyboard both reach it. */
+.ds-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ds-seg > label:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* A panel floats on the page's ground: a main area, a side bar, a card on a dashboard. */
+.ds-panel {
+  min-width: 0;
+  padding: var(--sp-lg);
+  border-radius: var(--ui-radius-xl);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-box);
+}
+
+/* A soft gray box inside a panel. Its rows are parted by a hairline. */
+.ds-well {
+  border-radius: var(--ui-radius);
+  background: var(--ui-well-ground);
+}
+
+.ds-panel .ds-well {
+  background: var(--ui-raised);
+}
+
+/* A track is the color of a well in a panel, so inside one it takes the page's ground. */
+.ds-well .ds-seg {
+  background: var(--ui-bg);
+}
+
+.ds-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  min-height: 40px;
+  padding: var(--sp-xs) var(--sp-md);
+}
+
+.ds-row + .ds-row::before {
+  position: absolute;
+  top: 0;
+  right: var(--sp-md);
+  left: var(--sp-md);
+  height: 1px;
+  background: var(--ui-etch-line);
+  content: '';
+}
+
+.ds-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A section that opens in place. It starts closed. */
+.ds-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  min-height: 40px;
+  padding: var(--sp-xs) var(--sp-md);
+  border-radius: var(--ui-radius);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ds-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-fold > summary::after {
+  flex: none;
+}
+
+/* The chevron turns counter-clockwise to open and clockwise to close. */
+.ds-fold[open] > summary::after {
+  rotate: -180deg;
+}
+
+.ds-fold::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow) allow-discrete;
+}
+
+.ds-fold[open]::details-content {
+  height: auto;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .ds-fold {
+    interpolate-size: allow-keywords;
+  }
+}
+
+.ds-fold__body {
+  padding: var(--sp-xs) var(--sp-md) var(--sp-md) var(--sp-md);
+}
+
+/* One of a few choices, each with a title and a line. It is a label around a radio button. */
+.ds-choice {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-xxs);
+  padding: var(--sp-md);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-card-off);
+  cursor: pointer;
+  transition: box-shadow var(--dur-base) var(--ease);
+}
+
+.ds-choice:not(:has(:disabled)):hover {
+  box-shadow: var(--ui-shadow-card-hover);
+}
+
+.ds-choice.ds-choice:has(:checked) {
+  box-shadow: var(--ui-shadow-card-on);
+}
+
+.ds-choice:has(:disabled) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+
+.ds-choice > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-choice:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.ds-choice__title {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.ds-choice__words {
+  color: var(--ui-text-soft);
+}
+
+/* ---------- Status ---------- */
+
+/* Where something stands: a title in bold and one line. */
+.ds-status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-sm) var(--sp-md);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: var(--ui-raised);
+}
+
+.ds-status__text {
+  display: grid;
+  flex: 1;
+  gap: var(--sp-xxs);
+  min-width: 0;
+  color: var(--ui-text-soft);
+}
+
+.ds-status__title {
+  color: var(--ui-text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.ds-status:is(.ds-status--ok, .ds-status--busy) .ds-status__title::before {
+  display: inline-block;
+  width: var(--size-mark);
+  height: var(--size-mark);
+  margin-right: var(--sp-sm);
+  border-radius: var(--ui-radius-round);
+  background: var(--ui-success);
+  content: '';
+}
+
+.ds-status.ds-status--busy .ds-status__title::before {
+  background: var(--ui-text-faint);
+  animation: ds-pulse var(--dur-pulse) var(--ease) infinite;
+}
+
+.ds-status--warning {
+  background: var(--ui-warning-soft);
+}
+
+.ds-status--warning .ds-status__title {
+  color: var(--ui-warning);
+}
+
+.ds-status--bad {
+  border-color: var(--ui-destroy);
+}
+
+.ds-status--bad .ds-status__title {
+  color: var(--ui-destroy);
+}
+
+@keyframes ds-pulse {
+  50% {
+    opacity: var(--op-faint);
+  }
+}
+
+/* A short word about one thing, such as a state in a list. */
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-glyph-lg);
+  padding: 0 var(--sp-sm);
+  border-radius: var(--ui-radius);
+  background: var(--ui-hover);
+  color: var(--ui-text);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.ds-tag--accent {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.ds-tag--ok {
+  background: var(--ui-success-soft);
+  color: var(--ui-success-text);
+}
+
+.ds-tag--warning {
+  background: var(--ui-warning-soft);
+  color: var(--ui-warning);
+}
+
+.ds-tag--bad {
+  background: var(--ui-destroy-hover);
+  color: var(--ui-destroy);
+}
+
+.ds-spinner {
+  flex: none;
+  width: var(--size-glyph);
+  height: var(--size-glyph);
+  border: 2px solid var(--ui-border-strong);
+  border-top-color: var(--ui-accent);
+  border-radius: var(--ui-radius-round);
+  animation: ds-spin var(--dur-spin) var(--ease-linear) infinite;
+}
+
+@keyframes ds-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---------- What floats ---------- */
+
+/* A menu of actions. With the popover attribute, the browser opens it, closes it, and answers Escape. */
+.ds-menu {
+  min-width: 204px;
+  max-width: 320px;
+  padding: var(--sp-xs);
+  border: 1px solid var(--ui-float-edge);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-float);
+  color: var(--ui-text);
+}
+
+.ds-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  width: 100%;
+  min-height: var(--btn-h-compact);
+  padding: var(--sp-xs) var(--sp-sm);
+  border: 0;
+  border-radius: var(--ui-radius-inner);
+  background: none;
+  color: var(--ui-text);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.ds-menu__item:where(:not(:disabled)):hover {
+  background: var(--ui-hover);
+}
+
+.ds-menu__item:where(:not(:disabled)):active {
+  background: var(--ui-press);
+}
+
+.ds-menu__item--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+  background: var(--ui-destroy-hover);
+  color: var(--ui-destroy);
+}
+
+.ds-menu__item:disabled {
+  background: none;
+  color: var(--ui-text-faint);
+  opacity: var(--op-muted);
+  cursor: not-allowed;
+}
+
+.ds-menu__line {
+  height: 1px;
+  margin: var(--sp-xs) 0;
+  border: 0;
+  background: var(--ui-border);
+}
+
+/* A dialog is a <dialog> opened with showModal(), which holds the focus and answers Escape. */
+.ds-dialog {
+  width: min(420px, calc(100vw - var(--sp-xl) * 2));
+  max-height: 80vh;
+  margin: 12vh auto auto auto;
+  padding: var(--sp-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ui-float-edge);
+  border-radius: var(--ui-radius-xl);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-menu);
+  color: var(--ui-text);
+}
+
+.ds-dialog::backdrop {
+  background: var(--ui-scrim);
+}
+
+.ds-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+
+.ds-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-lg);
+}
+
+/* Menus and dialogs fade and grow in, and go out the same way. */
+.ds-menu[popover],
+.ds-dialog,
+.ds-dialog::backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out), scale var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete;
+}
+
+.ds-menu[popover],
+.ds-dialog {
+  scale: 0.97;
+  transform-origin: top center;
+}
+
+.ds-menu:popover-open,
+.ds-dialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+
+.ds-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .ds-menu:popover-open,
+  .ds-dialog[open] {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  .ds-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* A short note that something happened. It is dark in both modes. */
+.ds-toast {
+  --focus-color: var(--ui-toast-text);
+
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  width: fit-content;
+  max-width: min(560px, calc(100vw - var(--sp-xl) * 2));
+  padding: var(--sp-xs) var(--sp-xs) var(--sp-xs) var(--sp-md);
+  border: 1px solid var(--ui-toast-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-toast-bg);
+  box-shadow: var(--ui-shadow-menu);
+  color: var(--ui-toast-text);
+}
+
+.ds-toast--bad {
+  border-radius: var(--ui-radius-xl);
+  background: var(--ui-toast-error-bg);
+}
+
+.ds-toast > svg {
+  flex: none;
+  color: var(--ui-toast-ok);
+}
+
+.ds-toast--bad > svg {
+  color: inherit;
+}
+
+.ds-toast :is(.ds-btn, .ds-icon-btn) {
+  border-color: transparent;
+  color: var(--ui-toast-text);
+}
+
+.ds-toast .ds-btn {
+  height: var(--btn-h-sm);
+  padding: 0 var(--sp-sm);
+  background: var(--ui-toast-btn);
+}
+
+.ds-toast .ds-btn:where(:not(:disabled)):hover {
+  background: var(--ui-toast-btn-hover);
+}
+
+.ds-toast .ds-icon-btn:where(:not(:disabled)):hover {
+  background: var(--ui-toast-btn);
+}
+
+/* With the popover attribute, a toast shows over the page at the bottom, one at a time. */
+.ds-toast[popover] {
+  inset: auto 0 var(--sp-xl) 0;
+  margin: 0 auto;
+  opacity: 0;
+  translate: 0 var(--sp-sm);
+  transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete;
+}
+
+.ds-toast[popover]:not(:popover-open) {
+  display: none;
+}
+
+.ds-toast:popover-open {
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 var(--sp-sm);
+  }
+}

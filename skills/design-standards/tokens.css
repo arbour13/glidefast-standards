@@ -1,0 +1,356 @@
+/* The design tokens: every color, size, space, corner, shadow, and duration, named once. Copy this file into the app
+   as it is and load it first. A stylesheet reads these names and types no value of its own.
+
+   Light is the default. Set data-theme="dark" on <html> for dark, or on one element to put that part in dark. */
+
+/* The font. Without a connection, the next one in --ui-font shows. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+/* Base colors. Other than the brand's, a step is its family and its lightness, 0 for black to 100 for white. Never read
+   one in a rule: read a role (--ui-*) from the next block, which has a value in each mode. */
+:root {
+  /* The company's colors, from its website. */
+  --brand-blue: #054b80;
+  --brand-navy: #0b2036;
+  --brand-mint: #05dcaa;
+  --brand-sky: #1da4dc;
+
+  --slate-100: #ffffff;
+  --slate-97: #f4f7fa;
+  --slate-94: #e9eff5;
+  --slate-93: #e4ebf1;
+  --slate-91: #dde6ee;
+  --slate-88: #d5dee7;
+  --slate-79: #b9c6d3;
+  --slate-78: #b6c5d4;
+  --slate-72: #a0b2c4;
+  --slate-61: #8494a5;
+  --slate-53: #6a8299;
+  --slate-42: #54667a;
+  --slate-38: #4a5b6e;
+  --slate-37: #3d5c79;
+  --slate-30: #264a6b;
+  --slate-29: #294661;
+  --slate-24: #1f3b56;
+  --slate-23: #1c3b59;
+  --slate-21: #17344f;
+  --slate-17: #122c47;
+  --slate-15: #0f2640;
+
+  --blue-94: #e3f0f9;
+  --blue-78: #7accef;
+  --blue-71: #4db9e8;
+  --blue-25: #163f5c;
+  --blue-24: #043a63;
+
+  --mint-71: #04c498;
+
+  --green-94: #dff2e4;
+  --green-76: #56d364;
+  --green-67: #3fb950;
+  --green-50: #1f883d;
+  --green-36: #116329;
+
+  --amber-67: #d29922;
+  --amber-43: #8a5c00;
+
+  --red-67: #ff7b72;
+  --red-45: #cf222e;
+  --red-40: #b42318;
+
+  --black-rgb: 0, 0, 0;
+  --white-rgb: 255, 255, 255;
+  --shade-rgb: 11, 32, 54;
+  --slate-rgb: 5, 75, 128;
+  --mist-rgb: 177, 195, 217;
+}
+
+/* Roles, in light. */
+:root,
+[data-theme] {
+  /* Grounds, from the page up. */
+  --ui-bg: var(--slate-97);
+  --ui-panel: var(--slate-97);
+  --ui-surface: var(--slate-100);
+  --ui-surface-hover: var(--slate-97);
+  --ui-raised: var(--slate-94);
+  --ui-raised-hover: var(--slate-91);
+  --ui-well-ground: var(--slate-97);
+  --ui-list-ground: var(--ui-surface);
+  --ui-scrim: rgba(var(--black-rgb), 0.45);
+
+  /* Text. Every one is at least 4.5 to 1 on every ground above. */
+  --ui-text: var(--brand-navy);
+  --ui-text-soft: var(--slate-38);
+  --ui-text-faint: var(--slate-42);
+
+  /* Edges and hairlines. */
+  --ui-border: var(--slate-88);
+  --ui-border-soft: var(--slate-93);
+  --ui-border-strong: var(--slate-79);
+  --ui-float-edge: transparent;
+  --ui-etch-line: rgba(var(--shade-rgb), 0.09);
+
+  /* The accent: links, edges, focus, and what is chosen. Never a hover ground. */
+  --ui-accent: var(--brand-blue);
+  --ui-accent-hover: var(--blue-24);
+  --ui-accent-soft: var(--blue-94);
+  --ui-on-accent: var(--slate-100);
+
+  /* The one primary button. Mint is a fill in both modes, and never the color of words on a light ground. */
+  --ui-primary: var(--brand-mint);
+  --ui-primary-hover: var(--mint-71);
+  --ui-on-primary: var(--brand-navy);
+
+  /* A heading on a panel, and the line under the chosen tab or page. */
+  --ui-heading: var(--brand-blue);
+  --ui-mark: var(--brand-blue);
+
+  /* The company header, navy in both modes. */
+  --ui-header: var(--brand-navy);
+
+  /* One neutral tint for every hover, and a deeper one for a press. */
+  --ui-hover: rgba(var(--slate-rgb), 0.1);
+  --ui-press: rgba(var(--slate-rgb), 0.2);
+  --ui-row-hover: rgba(var(--slate-rgb), 0.05);
+
+  /* States. A soft color is a ground, the plain one a mark or words. */
+  --ui-success: var(--green-50);
+  --ui-success-text: var(--green-36);
+  --ui-success-soft: var(--green-94);
+  --ui-warning: var(--amber-43);
+  --ui-warning-soft: color-mix(in srgb, var(--amber-67) 14%, transparent);
+  --ui-destroy: var(--red-45);
+  --ui-destroy-hover: color-mix(in srgb, var(--red-45) 10%, transparent);
+
+  /* Buttons, fields, switches, tabs, and cards. */
+  --ui-btn-text: var(--ui-accent);
+  --ui-btn-edge: var(--ui-accent);
+  --ui-field-ground: var(--slate-100);
+  --ui-shadow-field: inset 0 0 0 1px var(--slate-61);
+  --ui-chevron: var(--slate-42);
+  --ui-chevron-active: var(--brand-navy);
+  --ui-seg-track: var(--ui-raised);
+  --ui-switch-off: var(--slate-61);
+  --ui-switch-off-hover: var(--slate-53);
+  --ui-switch-thumb: var(--slate-100);
+  --ui-shadow-thumb: 0 1px 3px rgba(var(--black-rgb), 0.25);
+  --ui-shadow-card-off: inset 0 0 0 1px var(--slate-79);
+  --ui-shadow-card-hover: inset 0 0 0 1px var(--slate-53);
+  --ui-shadow-card-on: inset 0 0 0 2px var(--ui-accent);
+
+  /* A toast is dark in both modes. */
+  --ui-toast-bg: var(--brand-navy);
+  --ui-toast-text: var(--slate-97);
+  --ui-toast-detail: var(--slate-78);
+  --ui-toast-border: rgba(var(--white-rgb), 0.34);
+  --ui-toast-ok: var(--green-76);
+  --ui-toast-error-bg: var(--red-40);
+  --ui-toast-btn: rgba(var(--white-rgb), 0.14);
+  --ui-toast-btn-hover: rgba(var(--white-rgb), 0.22);
+
+  /* Shadows, by what floats. */
+  --ui-shadow-box: 0 1px 2px rgba(var(--shade-rgb), 0.06), 0 2px 8px rgba(var(--shade-rgb), 0.06);
+  --ui-shadow-panel: 0 6px 18px rgba(var(--shade-rgb), 0.12);
+  --ui-shadow-float: 0 10px 28px rgba(var(--shade-rgb), 0.16);
+  --ui-shadow-menu: 0 12px 30px rgba(var(--black-rgb), 0.18);
+
+  /* Scroll bars. */
+  --ui-scroll-thumb: rgba(var(--black-rgb), 0.18);
+  --ui-scroll-thumb-hover: var(--slate-61);
+
+  /* The focus ring, one for every control. */
+  --focus-color: var(--ui-accent);
+  --focus-width: 2px;
+  --focus-offset: 0px;
+
+  color-scheme: light;
+}
+
+/* The same roles in dark. A role not listed here is the same in both. */
+[data-theme='dark'] {
+  --ui-bg: var(--brand-navy);
+  --ui-panel: var(--brand-navy);
+  --ui-surface: var(--slate-17);
+  --ui-surface-hover: var(--slate-21);
+  --ui-raised: var(--slate-23);
+  --ui-raised-hover: var(--slate-30);
+  --ui-well-ground: var(--slate-15);
+  --ui-list-ground: var(--ui-bg);
+
+  --ui-text: var(--slate-97);
+  --ui-text-soft: var(--slate-78);
+  --ui-text-faint: var(--slate-72);
+
+  --ui-border: var(--slate-29);
+  --ui-border-soft: var(--slate-24);
+  --ui-border-strong: var(--slate-37);
+  --ui-float-edge: var(--ui-border);
+  --ui-etch-line: rgba(var(--white-rgb), 0.08);
+
+  --ui-accent: var(--blue-71);
+  --ui-accent-hover: var(--blue-78);
+  --ui-accent-soft: var(--blue-25);
+  --ui-on-accent: var(--brand-navy);
+
+  --ui-heading: var(--brand-sky);
+  --ui-mark: var(--brand-mint);
+
+  --ui-hover: rgba(var(--mist-rgb), 0.1);
+  --ui-press: rgba(var(--mist-rgb), 0.2);
+  --ui-row-hover: rgba(var(--mist-rgb), 0.05);
+
+  --ui-success: var(--green-67);
+  --ui-success-text: var(--green-76);
+  --ui-success-soft: color-mix(in srgb, var(--green-67) 16%, transparent);
+  --ui-warning: var(--amber-67);
+  --ui-warning-soft: color-mix(in srgb, var(--amber-67) 16%, transparent);
+  --ui-destroy: var(--red-67);
+  --ui-destroy-hover: color-mix(in srgb, var(--red-67) 14%, transparent);
+
+  --ui-field-ground: var(--brand-navy);
+  --ui-shadow-field: inset 0 0 0 1px var(--slate-53);
+  --ui-chevron: var(--slate-72);
+  --ui-chevron-active: var(--slate-97);
+  --ui-seg-track: var(--slate-23);
+  --ui-switch-off: var(--slate-42);
+  --ui-switch-off-hover: var(--slate-53);
+  --ui-switch-thumb: var(--slate-97);
+  --ui-shadow-thumb: 0 1px 3px rgba(var(--black-rgb), 0.5);
+  --ui-shadow-card-off: inset 0 0 0 1px var(--slate-37);
+  --ui-shadow-card-hover: inset 0 0 0 1px var(--slate-53);
+  --ui-shadow-card-on: inset 0 0 0 2px var(--ui-accent);
+
+  --ui-shadow-panel: 0 6px 18px rgba(var(--black-rgb), 0.5);
+  --ui-shadow-float: 0 12px 30px rgba(var(--black-rgb), 0.5);
+  --ui-shadow-menu: 0 12px 30px rgba(var(--black-rgb), 0.5);
+
+  --ui-scroll-thumb: var(--slate-37);
+  --ui-scroll-thumb-hover: var(--slate-53);
+
+  color-scheme: dark;
+}
+
+/* Scales, the same in both modes. */
+:root {
+  /* Type. */
+  --ui-font: Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-micro: 11px;
+  --fs-meta: 12px;
+  --fs-body: 14px;
+  --fs-label: 13px;
+  --fs-field: 14px;
+  --fs-lead: 15px;
+  --fs-title: 16px;
+  --fs-display: 18px;
+  --fs-section: 26px;
+  --fs-hero: 40px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-none: 1;
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.45;
+  --lh-relaxed: 1.55;
+  --lh-md: 16px;
+  --lh-lg: 22px;
+  --lh-xl: 34px;
+  --ls-tight: -0.01em;
+  --ls-slight: 0.02em;
+
+  /* Space: the only steps a padding, margin, or gap takes. */
+  --sp-xxs: 2px;
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 12px;
+  --sp-lg: 16px;
+  --sp-xl: 24px;
+  --sp-2xl: 32px;
+
+  /* Control heights. Controls that share a row share a height. */
+  --btn-h-sm: 26px;
+  --btn-h-md: 32px;
+  --btn-h-compact: 34px;
+  --btn-h-input: 40px;
+  --btn-h-lg: 48px;
+
+  /* Fixed boxes: a dot, a mark, glyphs, a touch target, a row. */
+  --size-dot: 6px;
+  --size-mark: 8px;
+  --size-glyph-xs: 12px;
+  --size-glyph-sm: 14px;
+  --size-glyph: 16px;
+  --size-glyph-lg: 18px;
+  --size-target: 24px;
+  --size-row: 40px;
+
+  /* Corners. */
+  --ui-radius-xs: 2px;
+  --ui-radius-sm: 3px;
+  --ui-radius-inner: 4px;
+  --ui-radius-md: 6px;
+  --ui-radius: 5px;
+  --ui-radius-xl: 8px;
+  --ui-radius-pill: 999px;
+  --ui-radius-round: 50%;
+
+  /* Motion. */
+  --dur-instant: 80ms;
+  --dur-fast: 120ms;
+  --dur-base: 160ms;
+  --dur-slow: 200ms;
+  --dur-slower: 260ms;
+  --dur-slowest: 500ms;
+  --dur-spin: 800ms;
+  --dur-pulse: 1600ms;
+  --ease: ease;
+  --ease-out: ease-out;
+  --ease-in-out: ease-in-out;
+  --ease-linear: linear;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-settle: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  /* A whole thing made quieter. */
+  --op-disabled: 0.5;
+  --op-muted: 0.6;
+  --op-faint: 0.35;
+  --op-soft: 0.85;
+
+  /* Layers, lowest first. */
+  --z-raise: 1;
+  --z-sticky: 4;
+  --z-appbar: 10;
+  --z-popover: 40;
+  --z-menu: 60;
+  --z-scrim: 80;
+  --z-modal: 81;
+  --z-busy: 200;
+  --z-tip: 9999;
+}
+
+/* Changes happen at once for anyone whose system asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-slower: 0ms;
+    --dur-slowest: 0ms;
+  }
+}
+
+/* On a touch screen, controls are large enough to press, and a field is 16px so iOS does not zoom in on it. */
+@media (pointer: coarse) {
+  :root {
+    --btn-h-sm: 32px;
+    --btn-h-md: 38px;
+    --btn-h-compact: 40px;
+    --btn-h-input: 44px;
+    --btn-h-lg: 50px;
+    --fs-field: 16px;
+  }
+}
