@@ -31,4 +31,4 @@ An AI tool can do all of this for an app you already have. Give it the [Design S
 
 ## Not covered yet
 
-Data tables, side navigation, page layouts, and charts have no component yet. Build them from the tokens, and tell us what you needed.
+Data tables, page layouts, and charts have no component yet. Build them from the tokens, and tell us what you needed.

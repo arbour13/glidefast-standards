@@ -5,7 +5,8 @@
      node check-design.js <app folder or file> [more folders or files]
 
    It exits with 1 when it finds something, so a build can stop on it. A value that has to be typed, such as a color the
-   person picks, is left out when its line, or the line before it, has a comment with "design-ok:" and the reason. */
+   person picks, is left out when its line, or the line before it, has a comment with "design-ok:" and the reason.
+   A stylesheet built from another, such as app.css from app.scss, is skipped and named at the end. */
 'use strict';
 
 const fs = require('fs');
@@ -31,7 +32,7 @@ const EASING = /cubic-bezier\(|(?:^|[\s,])ease(?:-in|-out|-in-out)?(?=$|[\s,])/;
 const KINDS = [
   { kind: 'type size', properties: /^font-size$/, isTyped: (value) => hasLength(value, 0) },
   { kind: 'type weight', properties: /^font-weight$/, isTyped: (value) => /\b(?:\d{3}|bold|bolder|lighter)\b/.test(value) },
-  { kind: 'font', properties: /^font-family$/, isTyped: (value) => !/var\(|^(?:inherit|initial|unset)$/.test(value) },
+  { kind: 'font', properties: /^font-family$/, isTyped: (value) => !/var\(|^[$@]|^(?:inherit|initial|unset)$/.test(value) },
   { kind: 'type size', properties: /^font$/, isTyped: (value) => hasLength(value, 0) },
   { kind: 'space', properties: /^(?:padding|margin|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?$/, isTyped: (value) => hasLength(value, 2) },
   { kind: 'corner', properties: /^border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius$/, isTyped: (value) => hasLength(value, 0) || /\d%/.test(value) },
@@ -227,6 +228,19 @@ function listFiles(target, withOurs = false) {
   });
 }
 
+// A stylesheet a build makes, such as app.css from app.scss, or one that names its source map. Its source is checked.
+function isBuilt(file, files) {
+  const name = path.basename(file, '.css');
+  const sources = files.filter((other) => STYLE_FILES.includes(path.extname(other)) && path.extname(other) !== '.css');
+  const isSource = (other) => path.basename(other, path.extname(other)) === name;
+
+  if (path.extname(file) !== '.css' || !sources.length) {
+    return false;
+  }
+
+  return sources.some(isSource) || /\/\*# sourceMappingURL=/.test(fs.readFileSync(file, 'utf8'));
+}
+
 function run(targets) {
   if (!targets.length) {
     console.error('Say which folder to check: node check-design.js <app folder>');
@@ -242,7 +256,9 @@ function run(targets) {
     return 2;
   }
 
-  const files = targets.flatMap(listFiles);
+  const listed = targets.flatMap((target) => listFiles(target));
+  const built = listed.filter((file) => !targets.includes(file) && isBuilt(file, listed));
+  const files = listed.filter((file) => !built.includes(file));
   const counts = {};
   let total = 0;
 
@@ -262,6 +278,10 @@ function run(targets) {
       total += 1;
     });
   });
+
+  if (built.length) {
+    console.log(`\nSkipped, built from another file: ${built.map((file) => path.relative(process.cwd(), file)).join(', ')}`);
+  }
 
   // A single file can't show whether the whole app has the brand.
   const brand = checkBrand(targets.filter((target) => fs.statSync(target).isDirectory()));

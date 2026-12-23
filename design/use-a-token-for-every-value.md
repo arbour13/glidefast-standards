@@ -34,6 +34,8 @@ Choose a role by its job. If two roles have the same color today, use the one th
 | `--ui-hover`, `--ui-press` | Any control under the pointer, and while it is pressed |
 | `--ui-success`, `--ui-warning`, `--ui-destroy` | How something went, or an action that deletes |
 
+If your app has its own name for a role, such as `--panel: var(--ui-surface)`, declare it on `:root, [data-theme]`. On `:root` alone, a dark part of a light page would keep the light color.
+
 ## Keep to the Scales
 
 Space, type, corners, and motion each have a short list of steps. If a design seems to need a value between two steps, use the nearest one. A 1px or 2px line is a measurement, not a step, and can be typed.

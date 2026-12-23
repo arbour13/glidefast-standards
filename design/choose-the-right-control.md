@@ -13,6 +13,8 @@ People learn a control once and expect it to work the same way everywhere. Pick 
 | Picking one of many | A select |
 | Moving between views of the same thing | Tabs |
 | Going to another page | A link |
+| Moving around the app, up to five pages | The menu in the header |
+| Moving around the app, more pages than that | A side menu |
 | Acting on one item | A menu |
 | Answering a question before going on | A dialog |
 

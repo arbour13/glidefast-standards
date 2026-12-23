@@ -28,6 +28,11 @@
   outline-offset: var(--focus-offset);
 }
 
+/* A control the app draws itself takes the page's font too. A browser gives buttons and fields one of their own. */
+:where(.ds-page :is(button, input, select, textarea)) {
+  font-family: inherit;
+}
+
 .ds-title {
   margin: 0;
   font-size: var(--fs-section);
@@ -191,6 +196,121 @@
 
   .ds-header__logo {
     height: 26px;
+  }
+}
+
+/* ---------- Side menu ---------- */
+
+/* The app under its header: a side menu, then the page. For an app with more pages than the header has room for. As the
+   body's own child it fills the window, and the page scrolls beside a menu that stays. */
+.ds-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.ds-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  min-width: 0;
+  padding: var(--sp-md) var(--sp-sm);
+  border-right: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+/* A link to a page, or a button. The page the person is on has aria-current="page". */
+.ds-side__item {
+  /* Inside the item, so a menu that scrolls can't cut it off. */
+  --focus-offset: -2px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-md);
+  min-height: var(--btn-h-input);
+  padding: var(--sp-xs) var(--sp-md);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  color: var(--ui-text-soft);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+.ds-side__item:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.ds-side__item:active {
+  background: var(--ui-press);
+}
+
+.ds-side__item[aria-current='page'] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+/* What comes after the line sits at the bottom of the menu, such as Settings. */
+.ds-side__line {
+  flex: none;
+  width: auto;
+  height: 1px;
+  margin: auto var(--sp-md) var(--sp-xs) var(--sp-md);
+  border: 0;
+  background: var(--ui-border);
+}
+
+@media (min-width: 861px) {
+  .ds-page:has(> .ds-shell) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .ds-page:has(> .ds-shell) > .ds-header {
+    flex: none;
+  }
+
+  .ds-page > .ds-shell {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .ds-page > .ds-shell > * {
+    overflow-y: auto;
+  }
+}
+
+/* On a narrow window the menu is one row that scrolls sideways, above the page. */
+@media (max-width: 860px) {
+  .ds-shell {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .ds-side {
+    flex-direction: row;
+    padding: var(--sp-xs) var(--sp-sm);
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .ds-side__item {
+    gap: var(--sp-sm);
+    white-space: nowrap;
+  }
+
+  .ds-side__line {
+    display: none;
   }
 }
 
@@ -925,6 +1045,7 @@ textarea.ds-field {
 .ds-tag {
   display: inline-flex;
   align-items: center;
+  width: fit-content;
   height: var(--size-glyph-lg);
   padding: 0 var(--sp-sm);
   border-radius: var(--ui-radius);
@@ -1064,6 +1185,40 @@ textarea.ds-field {
   justify-content: flex-end;
   gap: var(--sp-sm);
   margin-top: var(--sp-lg);
+}
+
+/* For an app that draws its dialogs with a div it adds and removes, or that a library draws. The scrim goes around the
+   ds-dialog, and the app keeps the focus inside and answers Escape. Hide it with the hidden attribute, and it fades out.
+   One taken off the page goes at once. */
+.ds-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 12vh var(--sp-lg) var(--sp-lg) var(--sp-lg);
+  background: var(--ui-scrim);
+  transition: opacity var(--dur-base) var(--ease-out), display var(--dur-base) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.ds-scrim[hidden] {
+  opacity: 0;
+}
+
+.ds-scrim > .ds-dialog {
+  max-width: 100%;
+  margin: 0;
+  opacity: 1;
+  scale: 1;
+
+  @starting-style {
+    scale: 0.97;
+  }
 }
 
 /* Menus and dialogs fade and grow in, and go out the same way. */

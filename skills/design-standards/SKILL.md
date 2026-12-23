@@ -23,11 +23,11 @@ Give an app our brand and look by changing its styling, never what it does. The 
 - **Use the component before writing a rule.** Write a new rule only for something `components.css` does not have, from tokens alone.
 - **Don't change `tokens.css` or `components.css`.** They are copies. If the app needs something they lack, put it in the app's own stylesheet and tell the person.
 - **Every page starts with the company header.** The app keeps its name, which goes beside the logo. A logo made for the app is removed, so the company's is the only one. Ask before removing it.
-- **Leave colors that carry meaning.** A chart's series, a code editor's syntax colors, and a color the person picks stay. Put `design-ok:` and the reason in a comment on that line.
+- **Leave colors that carry meaning.** A chart's series, a code editor's syntax colors, and a color the person picks stay. Put `design-ok:` and the reason in a comment on that line, or alone on the line before.
 
 ## The brand
 
-- **Header:** copy it from `example.html`, with the white logo, the app's name, and "Internal use only". It keeps `data-theme="dark"`, so it is navy in both modes. The app's main menu goes in it when there is one.
+- **Header:** copy it from `example.html`, with the white logo, the app's name, and "Internal use only". It keeps `data-theme="dark"`, so it is navy in both modes. The app's main menu goes in it when it is short, and in a side menu when it isn't.
 - **Logo:** use the files here. Never recolor, stretch, crop, or redraw it, and never put it in a sentence or on a photo. Use blue only on white or the page's light gray, such as on a printed page or a sign-in card.
 - **App name:** plain words for what it does, such as "Request tracker". Never add the company's name to it, since the logo says it.
 - **Mint** fills the one primary button in both modes. It is too light for words or thin lines on white.
@@ -39,9 +39,9 @@ Give an app our brand and look by changing its styling, never what it does. The 
 2. **Count what is off.** Run `check-design.js` on it and keep the total, so you can show the change.
 3. **Work on a branch or a copy**, so the person can compare and go back.
 4. **Add the files.** Copy `tokens.css`, `components.css`, and `logo-white.png` into the app. Load the styles in that order, after any reset or library styles and before the app's own. Put `class="ds-page"` on the body, and the header first in it. If the app already uses one of our variable names, such as `--sp-xl`, for a value of its own, remove its version so ours is the one that counts.
-5. **Point the app's values at the tokens.** Most apps name their colors, sizes, and corners in one place: a stylesheet, a theme file, or a library's settings. Change each to read a role, by what it is used for and not by how close its color is. The table below pairs them. This one step changes most of the app. Where a theme only takes plain values, copy the value from `tokens.css` for each mode, with the role's name in a `design-ok:` comment.
+5. **Point the app's values at the tokens.** Most apps name their colors, sizes, and corners in one place: a stylesheet, a theme file, or a library's settings. Change each to read a role, by what it is used for and not by how close its color is. The table below pairs them. This one step changes most of the app. If an app's own name for a value reads a role, such as `--panel: var(--ui-surface)`, declare it on `:root, [data-theme]` and not on `:root` alone. Otherwise a part with a mode of its own keeps the page's colors. Where a theme only takes plain values, copy the value from `tokens.css` for each mode, with the role's name in a `design-ok:` comment.
 6. **Remove the app's second set of dark colors.** The roles have a value in each mode. Set `data-theme="dark"` on `<html>` where the app switches modes now, and add no switch the app didn't have. A part with a mode of its own, such as a code pane, takes its own `data-theme`.
-7. **Swap the controls,** one kind at a time through the whole app: buttons, fields, selects, switches, tabs, cards, menus, dialogs, then messages. Use the class from `components.css`, and delete the old rule once nothing uses it. Look for markup in scripts and data files as well as in the page. Where markup is generated and you can't give it a class, style the class it has from the same tokens. Where a control comes from a library, restyle it from the tokens to match `example.html`.
+7. **Swap the controls,** one kind at a time through the whole app: buttons, fields, selects, switches, tabs, cards, menus, dialogs, then messages. Use the class from `components.css`. When the app shows a select only sometimes, put that condition on its `ds-select` wrapper too, or the chevron stays behind. Delete the old rule once nothing uses it. Look for markup in scripts and data files as well as in the page. Where markup is generated and you can't give it a class, style the class it has from the same tokens. Where a control comes from a library, restyle it from the tokens to match `example.html`.
 8. **Swap the icons** for Lucide's, as Icons below says. The same action gets the same icon on every screen.
 9. **Fix the layout's values.** Every padding, margin, and gap takes the nearest step of the space scale. Check inline `style` attributes too, and remove any rule that puts a transition on everything.
 10. **Run the check again,** and fix or excuse every line it lists.
@@ -79,7 +79,7 @@ The tokens and components are plain CSS, so they work with any framework, or non
 
 ## Build a new screen
 
-Start from `example.html`. Put the page on `ds-page`, start with `ds-header`, group things in `ds-panel`, and use the components as they are. Then run the check.
+Start from `example.html`. Put the page on `ds-page`, start with `ds-header`, use `ds-shell` when it needs a side menu, group things in `ds-panel`, and use the components as they are. Then run the check.
 
 ## The look
 
@@ -107,6 +107,8 @@ Start from `example.html`. Put the page on `ds-page`, start with `ds-header`, gr
 - One setting, on or off: a switch. Any number from a list: checkboxes.
 - One of two to six short words: a word switch. One of a few that need explaining: choice cards. One of many: a select.
 - Views of the same thing: tabs. Going to another page is a link.
+- The app's pages: up to five go in the header, and more go in a side menu (`ds-side`). Never use both.
+- A dialog is a `<dialog>`. When the app or its library draws dialogs with a `<div>`, put `ds-scrim` around the `ds-dialog`, and keep the app's own way of opening it. The app keeps the focus inside and closes it on Escape.
 - Actions on one item: a menu. A few words from the person, or a decision: a dialog.
 - Something happened: a toast. Where something stands: a status.
 

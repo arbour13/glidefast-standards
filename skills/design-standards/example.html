@@ -74,6 +74,19 @@
     background: var(--ui-bg);
   }
 
+  .frame {
+    min-height: 380px;
+    overflow: hidden;
+    border-radius: var(--ui-radius-xl);
+    background: var(--ui-bg);
+    box-shadow: 0 0 0 1px var(--ui-border);
+    color: var(--ui-text);
+  }
+
+  .frame__page {
+    padding: var(--sp-lg);
+  }
+
   .logo {
     padding: var(--sp-2xl);
   }
@@ -231,6 +244,37 @@
           <a href="#settings">Settings</a>
         </nav>
       </header>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Side menu</h3>
+      <p class="note">For an app with more pages than the header has room for. Put it under the header, and leave the header's own menu out. On a narrow window it is one row that scrolls sideways.</p>
+      <div class="pair">
+        <div class="ds-shell frame" data-theme="light">
+          <nav class="ds-side" aria-label="Main, light">
+            <a class="ds-side__item" href="#home" aria-current="page"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+            <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
+            <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
+            <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
+            <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            <hr class="ds-side__line">
+            <a class="ds-side__item" href="#settings"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+          </nav>
+          <div class="frame__page"><h4 class="ds-heading">Home</h4><p class="note">The page goes here.</p></div>
+        </div>
+        <div class="ds-shell frame" data-theme="dark">
+          <nav class="ds-side" aria-label="Main, dark">
+            <a class="ds-side__item" href="#home" aria-current="page"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+            <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
+            <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
+            <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
+            <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            <hr class="ds-side__line">
+            <a class="ds-side__item" href="#settings"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+          </nav>
+          <div class="frame__page"><h4 class="ds-heading">Home</h4><p class="note">The page goes here.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="control">
@@ -650,6 +694,25 @@
     </section>
 
     <section class="control">
+      <h3 class="ds-heading">Dialog drawn with a div</h3>
+      <p class="note">For an app or a library that doesn't use the dialog element. A scrim goes around the same dialog, and the app holds the focus and answers Escape.</p>
+      <button type="button" class="ds-btn" id="scrim-open">Open a dialog</button>
+      <div class="ds-scrim" id="scrim" hidden>
+        <div class="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="scrim-title">
+          <div class="ds-dialog__head">
+            <h4 class="ds-heading" id="scrim-title">Leave without saving?</h4>
+            <button type="button" class="ds-icon-btn" aria-label="Close" data-hide><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </div>
+          <p class="note">Your changes will be lost.</p>
+          <div class="ds-dialog__foot">
+            <button type="button" class="ds-btn" data-hide>Stay</button>
+            <button type="button" class="ds-btn ds-btn--primary" data-hide>Leave</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
       <h3 class="ds-heading">Toast</h3>
       <p class="note">Says something happened, at the bottom of the page. Dark in both modes. It goes by itself, unless it is an error, the pointer is on it, or the focus is in it.</p>
       <div class="pair">
@@ -876,8 +939,8 @@
         event.currentTarget.textContent = `Switch this page to ${isDark ? 'dark' : 'light'}`;
       });
 
-      // The sample header changes page, as an app's would.
-      document.querySelectorAll('.ds-header__nav').forEach((nav) => {
+      // The sample menus change page, as an app's would.
+      document.querySelectorAll('.ds-header__nav, .ds-side').forEach((nav) => {
         nav.addEventListener('click', (event) => {
           const link = event.target.closest('a');
 
@@ -885,6 +948,10 @@
             event.preventDefault();
             nav.querySelector('[aria-current]').removeAttribute('aria-current');
             link.setAttribute('aria-current', 'page');
+
+            if (nav.matches('.ds-side')) {
+              nav.parentElement.querySelector('.ds-heading').textContent = link.textContent.trim();
+            }
           }
         });
       });
@@ -1037,13 +1104,45 @@
         });
       });
 
-      document.querySelectorAll('.ds-dialog').forEach((dialog) => {
+      document.querySelectorAll('dialog').forEach((dialog) => {
         dialog.querySelectorAll('[data-close]').forEach((button) => {
           button.addEventListener('click', () => dialog.close());
         });
         dialog.querySelector('form').addEventListener('submit', () => {
           say(`Renamed to ${dialog.querySelector('input').value}`, { canUndo: true });
         });
+      });
+
+      // A dialog drawn with a div does by hand what the dialog element does by itself.
+      const scrim = document.getElementById('scrim');
+      const scrimOpener = document.getElementById('scrim-open');
+      const scrimButtons = [...scrim.querySelectorAll('button')];
+
+      function hideScrim() {
+        scrim.hidden = true;
+        scrimOpener.focus();
+      }
+
+      scrimOpener.addEventListener('click', () => {
+        scrim.hidden = false;
+        scrimButtons[1].focus();
+      });
+
+      scrim.addEventListener('click', (event) => {
+        if (event.target === scrim || event.target.closest('[data-hide]')) {
+          hideScrim();
+        }
+      });
+
+      scrim.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          hideScrim();
+        } else if (event.key === 'Tab') {
+          const step = event.shiftKey ? -1 : 1;
+
+          event.preventDefault();
+          scrimButtons[(scrimButtons.indexOf(document.activeElement) + step + scrimButtons.length) % scrimButtons.length].focus();
+        }
       });
 
       // A menu opens under its button, takes the focus, and closes when the page scrolls.
