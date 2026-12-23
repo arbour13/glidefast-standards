@@ -1,14 +1,14 @@
 {
-  "name": "standards",
+  "name": "glidefast-standards",
   "owner": {
     "name": "David Arbour"
   },
-  "description": "Standards and the skills that apply them.",
+  "description": "GlideFast's standards and the skills that apply them.",
   "plugins": [
     {
-      "name": "standards",
+      "name": "glidefast-standards",
       "source": "./",
-      "description": "Skills that make an AI tool follow our scripting, CSS, writing, and documentation standards."
+      "description": "Skills that make an AI tool follow GlideFast's scripting, CSS, writing, and documentation standards."
     }
   ]
 }
