@@ -248,15 +248,21 @@
 
     <section class="control">
       <h3 class="ds-heading">Side menu</h3>
-      <p class="note">For an app with more pages than the header has room for. Put it under the header, and leave the header's own menu out. On a narrow window it is one row that scrolls sideways.</p>
+      <p class="note">For an app with more pages than the header has room for. Put it under the header, and leave the header's own menu out. Pages can sit in groups with a name. On a narrow window it is one row that scrolls sideways.</p>
       <div class="pair">
         <div class="ds-shell frame" data-theme="light">
           <nav class="ds-side" aria-label="Main, light">
             <a class="ds-side__item" href="#home" aria-current="page"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
-            <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
-            <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
-            <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
-            <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            <div class="ds-side__group" role="group" aria-labelledby="light-side-work">
+              <h4 class="ds-side__title" id="light-side-work">Work</h4>
+              <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
+              <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
+            </div>
+            <div class="ds-side__group" role="group" aria-labelledby="light-side-team">
+              <h4 class="ds-side__title" id="light-side-team">Team</h4>
+              <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
+              <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            </div>
             <hr class="ds-side__line">
             <a class="ds-side__item" href="#settings"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
           </nav>
@@ -265,10 +271,16 @@
         <div class="ds-shell frame" data-theme="dark">
           <nav class="ds-side" aria-label="Main, dark">
             <a class="ds-side__item" href="#home" aria-current="page"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
-            <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
-            <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
-            <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
-            <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            <div class="ds-side__group" role="group" aria-labelledby="dark-side-work">
+              <h4 class="ds-side__title" id="dark-side-work">Work</h4>
+              <a class="ds-side__item" href="#projects"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Projects</a>
+              <a class="ds-side__item" href="#reports"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
+            </div>
+            <div class="ds-side__group" role="group" aria-labelledby="dark-side-team">
+              <h4 class="ds-side__title" id="dark-side-team">Team</h4>
+              <a class="ds-side__item" href="#people"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>People</a>
+              <a class="ds-side__item" href="#calendar"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Calendar</a>
+            </div>
             <hr class="ds-side__line">
             <a class="ds-side__item" href="#settings"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
           </nav>
@@ -506,6 +518,27 @@
     </section>
 
     <section class="control">
+      <h3 class="ds-heading">Page tabs</h3>
+      <p class="note">For moving between a few pages that belong together. Each is a link, as wide as its words. Views of one thing use the tabs above.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <nav class="ds-page-tabs" aria-label="Guides, light">
+            <a href="#start" aria-current="page">Start here</a>
+            <a href="#how">How we work</a>
+            <a href="#tools">Tools</a>
+          </nav>
+        </div>
+        <div class="stage" data-theme="dark">
+          <nav class="ds-page-tabs" aria-label="Guides, dark">
+            <a href="#start" aria-current="page">Start here</a>
+            <a href="#how">How we work</a>
+            <a href="#tools">Tools</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
       <h3 class="ds-heading">Word switch</h3>
       <p class="note">Radio buttons in one track, for one of two to six short words.</p>
       <div class="pair">
@@ -546,6 +579,27 @@
     </section>
 
     <section class="control">
+      <h3 class="ds-heading">Card</h3>
+      <p class="note">For opening something. One that can't be opened yet is flat, and says why.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="grid">
+            <a class="ds-card" href="#onboarding" data-say="Onboarding opened"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span class="ds-card__title">Onboarding</span><span>5 pages</span></a>
+            <a class="ds-card" href="#travel" data-say="Travel opened"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg><span class="ds-card__title">Travel</span><span>3 pages</span></a>
+            <div class="ds-card"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span class="ds-card__title">Benefits</span><span class="ds-tag">Planned</span></div>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="grid">
+            <a class="ds-card" href="#onboarding" data-say="Onboarding opened"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span class="ds-card__title">Onboarding</span><span>5 pages</span></a>
+            <a class="ds-card" href="#travel" data-say="Travel opened"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg><span class="ds-card__title">Travel</span><span>3 pages</span></a>
+            <div class="ds-card"><svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span class="ds-card__title">Benefits</span><span class="ds-tag">Planned</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
       <h3 class="ds-heading">Panel, well, and folding section</h3>
       <p class="note">A panel floats on the page. A well groups rows inside it. A section starts closed.</p>
       <div class="pair">
@@ -578,6 +632,70 @@
               </details>
             </div>
           </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Article</h3>
+      <p class="note">Words read at length. Plain HTML inside it needs no classes, so an article written in Markdown works as it is.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <article class="ds-prose">
+            <h2>Ask for time off</h2>
+            <p>Send your dates at least <strong>two weeks</strong> ahead. See <a href="#calendar">the team calendar</a> first.</p>
+            <h3>What to include</h3>
+            <ul>
+              <li>The first and last day</li>
+              <li>Who covers for you</li>
+            </ul>
+            <blockquote>Short trips need no cover.</blockquote>
+            <table>
+              <thead><tr><th>Days</th><th>Ask</th></tr></thead>
+              <tbody><tr><td>1 to 5</td><td>Your lead</td></tr><tr><td>More</td><td>Your lead and <code>#people</code></td></tr></tbody>
+            </table>
+          </article>
+        </div>
+        <div class="stage" data-theme="dark">
+          <article class="ds-prose">
+            <h2>Ask for time off</h2>
+            <p>Send your dates at least <strong>two weeks</strong> ahead. See <a href="#calendar">the team calendar</a> first.</p>
+            <h3>What to include</h3>
+            <ul>
+              <li>The first and last day</li>
+              <li>Who covers for you</li>
+            </ul>
+            <blockquote>Short trips need no cover.</blockquote>
+            <table>
+              <thead><tr><th>Days</th><th>Ask</th></tr></thead>
+              <tbody><tr><td>1 to 5</td><td>Your lead</td></tr><tr><td>More</td><td>Your lead and <code>#people</code></td></tr></tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Code sample</h3>
+      <p class="note">It scrolls sideways by itself, and the button copies it.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-code">
+            <pre tabindex="0" role="region" aria-label="Code sample, light"><code><span class="ds-code__comment">// The people who can approve this request.</span>
+<span class="ds-code__keyword">const</span> approvers = <span class="ds-code__name">findPeople</span>({ role: <span class="ds-code__string">'approver'</span>, limit: <span class="ds-code__number">10</span> });
+
+<span class="ds-code__keyword">return</span> approvers.<span class="ds-code__name">filter</span>((person) => person.isActive);</code></pre>
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--end" data-tip="Copy" aria-label="Copy the code" data-copy><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-code">
+            <pre tabindex="0" role="region" aria-label="Code sample, dark"><code><span class="ds-code__comment">// The people who can approve this request.</span>
+<span class="ds-code__keyword">const</span> approvers = <span class="ds-code__name">findPeople</span>({ role: <span class="ds-code__string">'approver'</span>, limit: <span class="ds-code__number">10</span> });
+
+<span class="ds-code__keyword">return</span> approvers.<span class="ds-code__name">filter</span>((person) => person.isActive);</code></pre>
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--end" data-tip="Copy" aria-label="Copy the code" data-copy><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
@@ -688,6 +806,29 @@
                 </div>
               </form>
             </dialog>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Tooltip</h3>
+      <p class="note">The name of a button that shows only an icon or a symbol. Point at one, or tab to it.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="line">
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--start" data-tip="Edit" aria-label="Edit" data-say="Edit pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-tip" data-tip="Copy the link" aria-label="Copy the link" data-say="Copy the link pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--below" data-tip="Download" aria-label="Download" data-say="Download pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></button>
+            <span>Close with <kbd class="ds-key">Esc</kbd></span>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="line">
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--start" data-tip="Edit" aria-label="Edit" data-say="Edit pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-tip" data-tip="Copy the link" aria-label="Copy the link" data-say="Copy the link pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+            <button type="button" class="ds-icon-btn ds-tip ds-tip--below" data-tip="Download" aria-label="Download" data-say="Download pressed"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></button>
+            <span>Close with <kbd class="ds-key">Esc</kbd></span>
           </div>
         </div>
       </div>
@@ -940,7 +1081,7 @@
       });
 
       // The sample menus change page, as an app's would.
-      document.querySelectorAll('.ds-header__nav, .ds-side').forEach((nav) => {
+      document.querySelectorAll('.ds-header__nav, .ds-side, .ds-page-tabs').forEach((nav) => {
         nav.addEventListener('click', (event) => {
           const link = event.target.closest('a');
 
@@ -1008,7 +1149,8 @@
       });
 
       document.querySelectorAll('[data-say]').forEach((button) => {
-        button.addEventListener('click', () => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
           say(button.dataset.say, { isBad: 'bad' in button.dataset, canUndo: 'undo' in button.dataset });
         });
       });
@@ -1044,6 +1186,20 @@
             say(`${button.dataset.icon} copied`);
           } else {
             say('The browser blocked copying. Get the icon from lucide.dev.', { isBad: true });
+          }
+        });
+      });
+
+      document.querySelectorAll('.ds-prose a').forEach((link) => {
+        link.addEventListener('click', (event) => event.preventDefault());
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (await copy(button.parentElement.querySelector('code').textContent)) {
+            say('Code copied');
+          } else {
+            say('The browser blocked copying. Select the code and copy it.', { isBad: true });
           }
         });
       });

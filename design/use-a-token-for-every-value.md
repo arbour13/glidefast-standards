@@ -32,6 +32,7 @@ Choose a role by its job. If two roles have the same color today, use the one th
 | `--ui-primary`, `--ui-on-primary` | The one primary button, and the words on it |
 | `--ui-accent`, `--ui-on-accent` | Links and what is chosen, and the words on it |
 | `--ui-hover`, `--ui-press` | Any control under the pointer, and while it is pressed |
+| `--ui-code-*` | Keywords, names, strings, numbers, and comments in code |
 | `--ui-success`, `--ui-warning`, `--ui-destroy` | How something went, or an action that deletes |
 
 If your app has its own name for a role, such as `--panel: var(--ui-surface)`, declare it on `:root, [data-theme]`. On `:root` alone, a dark part of a light page would keep the light color.

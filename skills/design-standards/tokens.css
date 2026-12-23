@@ -58,6 +58,9 @@
   --red-45: #cf222e;
   --red-40: #b42318;
 
+  --purple-68: #c792ea;
+  --purple-43: #7a45d6;
+
   --black-rgb: 0, 0, 0;
   --white-rgb: 255, 255, 255;
   --shade-rgb: 11, 32, 54;
@@ -122,6 +125,13 @@
   --ui-warning-soft: color-mix(in srgb, var(--amber-67) 14%, transparent);
   --ui-destroy: var(--red-45);
   --ui-destroy-hover: color-mix(in srgb, var(--red-45) 10%, transparent);
+
+  /* Code samples and code editors. Each is a plain color, since some editors take nothing else. */
+  --ui-code-keyword: var(--purple-43);
+  --ui-code-name: var(--brand-blue);
+  --ui-code-string: var(--green-36);
+  --ui-code-number: var(--amber-43);
+  --ui-code-comment: var(--slate-42);
 
   /* Buttons, fields, switches, tabs, and cards. */
   --ui-btn-text: var(--ui-accent);
@@ -207,6 +217,12 @@
   --ui-warning-soft: color-mix(in srgb, var(--amber-67) 16%, transparent);
   --ui-destroy: var(--red-67);
   --ui-destroy-hover: color-mix(in srgb, var(--red-67) 14%, transparent);
+
+  --ui-code-keyword: var(--purple-68);
+  --ui-code-name: var(--blue-78);
+  --ui-code-string: var(--green-76);
+  --ui-code-number: var(--amber-67);
+  --ui-code-comment: var(--slate-72);
 
   --ui-field-ground: var(--brand-navy);
   --ui-shadow-field: inset 0 0 0 1px var(--slate-53);

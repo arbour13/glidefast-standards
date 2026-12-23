@@ -56,20 +56,123 @@
 
 /* Words read at length, such as help or an article. */
 .ds-prose {
+  min-width: 0;
   max-width: 70ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-relaxed);
+  overflow-wrap: break-word;
 }
 
-.ds-link {
+/* Plain HTML inside it needs no classes, so an article from Markdown or an editor works as it is. */
+.ds-prose > :first-child {
+  margin-top: 0;
+}
+
+.ds-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.ds-prose :where(h2, h3, h4) {
+  margin: var(--sp-xl) 0 var(--sp-sm) 0;
+  color: var(--ui-heading);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.ds-prose :where(h2) {
+  font-size: var(--fs-display);
+}
+
+.ds-prose :where(h3) {
+  font-size: var(--fs-title);
+}
+
+.ds-prose :where(p, ul, ol, table, blockquote, pre, .ds-code) {
+  margin: 0 0 var(--sp-md) 0;
+}
+
+.ds-prose :where(ul, ol) {
+  padding-left: var(--sp-xl);
+}
+
+.ds-prose :where(li) {
+  margin-bottom: var(--sp-xs);
+}
+
+.ds-prose :where(li > :is(ul, ol)) {
+  margin: var(--sp-xs) 0 0 0;
+}
+
+.ds-prose :where(blockquote) {
+  padding-left: var(--sp-lg);
+  border-left: 2px solid var(--ui-border-strong);
+  color: var(--ui-text-soft);
+}
+
+.ds-prose :where(hr) {
+  height: 1px;
+  margin: var(--sp-xl) 0;
+  border: 0;
+  background: var(--ui-border);
+}
+
+.ds-prose :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A small table in an article. One that sorts, filters, or runs to many rows is a data table, which this isn't. */
+.ds-prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+
+.ds-prose :where(th, td) {
+  padding: var(--sp-sm) var(--sp-md);
+  border: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.ds-prose :where(th) {
+  background: var(--ui-raised);
+  font-weight: var(--fw-semibold);
+}
+
+.ds-prose :where(code) {
+  padding: 1px var(--sp-xs);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-raised);
+  font-family: var(--ui-font-mono);
+  font-size: var(--fs-label);
+}
+
+.ds-link,
+.ds-prose :where(a:not([class])) {
   border-radius: var(--ui-radius-xs);
   color: var(--ui-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.ds-link:hover {
+.ds-link:hover,
+.ds-prose :where(a:not([class])):hover {
   color: var(--ui-accent-hover);
+}
+
+/* A key to press, such as Esc. */
+.ds-key {
+  flex: none;
+  padding: 1px var(--sp-xs);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-faint);
+  font-family: inherit;
+  font-size: var(--fs-meta);
+  white-space: nowrap;
 }
 
 /* Read by a screen reader and not drawn. */
@@ -257,6 +360,25 @@
   color: var(--ui-accent);
 }
 
+/* Pages that belong together, under a name. */
+.ds-side__group {
+  display: contents;
+}
+
+.ds-side__title {
+  flex: none;
+  margin: 0;
+  padding: var(--sp-xs) var(--sp-md);
+  color: var(--ui-heading);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.ds-side__group:not(:first-child) > .ds-side__title {
+  margin-top: var(--sp-lg);
+}
+
 /* What comes after the line sits at the bottom of the menu, such as Settings. */
 .ds-side__line {
   flex: none;
@@ -311,6 +433,13 @@
 
   .ds-side__line {
     display: none;
+  }
+
+  .ds-side__title,
+  .ds-side__group:not(:first-child) > .ds-side__title {
+    align-self: center;
+    margin-top: 0;
+    white-space: nowrap;
   }
 }
 
@@ -796,6 +925,59 @@ textarea.ds-field {
   cursor: not-allowed;
 }
 
+/* Tabs that go to pages, each a link, or a button in an app that opens pages itself. They are as wide as their words,
+   there can be any number, and they go in a <nav>. The page the person is on has aria-current="page". */
+.ds-page-tabs {
+  display: flex;
+  gap: var(--sp-lg);
+  overflow-x: auto;
+  box-shadow: inset 0 -1px 0 var(--ui-border);
+}
+
+.ds-page-tabs > * {
+  /* Inside the tab, so a row that scrolls sideways can't cut it off. */
+  --focus-offset: -2px;
+
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-xs);
+  height: var(--btn-h-input);
+  padding: 0 var(--sp-xs);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  color: var(--ui-text-soft);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease);
+}
+
+.ds-page-tabs > *::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--ui-mark);
+  content: '';
+  scale: 0 1;
+  transition: scale var(--dur-slow) var(--ease);
+}
+
+.ds-page-tabs > :is(:hover, [aria-current='page']) {
+  color: var(--ui-text);
+}
+
+.ds-page-tabs > [aria-current='page']::after {
+  scale: 1;
+}
+
 /* The panels of a set of tabs share one place, so one fades out as the next fades in. */
 .ds-tab-panels {
   display: grid;
@@ -977,6 +1159,112 @@ textarea.ds-field {
   color: var(--ui-text-soft);
 }
 
+/* A card that opens something: a link, or a button. A <div> with the class is one that can't be opened yet. */
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  min-width: 0;
+  padding: var(--sp-md);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  box-shadow: var(--ui-shadow-card-off);
+  color: var(--ui-text-soft);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+
+:is(a, button).ds-card {
+  --focus-offset: 2px;
+
+  background: var(--ui-surface);
+  cursor: pointer;
+}
+
+:is(a, button).ds-card:hover {
+  background: var(--ui-surface-hover);
+  box-shadow: var(--ui-shadow-card-hover);
+}
+
+:is(a, button).ds-card:active {
+  background: var(--ui-raised);
+}
+
+.ds-card > svg {
+  margin-bottom: var(--sp-xs);
+}
+
+:is(a, button).ds-card svg {
+  color: var(--ui-accent);
+}
+
+.ds-card__title {
+  color: var(--ui-text);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Code ---------- */
+
+/* A code sample: a <pre> that scrolls by itself, and a button that copies it. The colors are the --ui-code-* roles. An
+   app with a highlighter points that one's own classes at the same roles. */
+.ds-code {
+  position: relative;
+  min-width: 0;
+}
+
+.ds-code > pre,
+.ds-prose :where(pre) {
+  --focus-offset: -2px;
+
+  padding: var(--sp-md) var(--sp-lg);
+  overflow-x: auto;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: inset 0 0 0 1px var(--ui-border);
+  color: var(--ui-text);
+  font-family: var(--ui-font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-relaxed);
+  tab-size: 2;
+}
+
+.ds-code > pre {
+  margin: 0;
+}
+
+:is(.ds-code, .ds-prose) pre > code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+/* On a ground of its own, so code that runs under it doesn't show through. */
+.ds-code > .ds-icon-btn {
+  position: absolute;
+  top: var(--sp-sm);
+  right: var(--sp-sm);
+  background: linear-gradient(var(--ds-code-tint, transparent), var(--ds-code-tint, transparent)) var(--ui-surface);
+}
+
+.ds-code > .ds-icon-btn:hover {
+  --ds-code-tint: var(--ui-hover);
+}
+
+.ds-code > .ds-icon-btn:active {
+  --ds-code-tint: var(--ui-press);
+}
+
+.ds-code__keyword { color: var(--ui-code-keyword); }
+.ds-code__name { color: var(--ui-code-name); }
+.ds-code__string { color: var(--ui-code-string); }
+.ds-code__number { color: var(--ui-code-number); }
+.ds-code__comment { color: var(--ui-code-comment); }
+
 /* ---------- Status ---------- */
 
 /* Where something stands: a title in bold and one line. */
@@ -1150,6 +1438,77 @@ textarea.ds-field {
   margin: var(--sp-xs) 0;
   border: 0;
   background: var(--ui-border);
+}
+
+/* The name of a control that shows only an icon or a symbol. It shows under the pointer and from the keyboard, and never
+   on a touch screen, so nothing a person needs is only here. The words go in data-tip, and in aria-label too, since a
+   screen reader doesn't read them from here. */
+:where(.ds-tip) {
+  position: relative;
+}
+
+.ds-tip::before {
+  position: absolute;
+  bottom: calc(100% + var(--sp-xs));
+  left: 50%;
+  z-index: var(--z-tip);
+  width: max-content;
+  max-width: 240px;
+  padding: var(--sp-xs) var(--sp-sm);
+  border-radius: var(--ui-radius);
+  background: var(--ui-toast-bg);
+  box-shadow: 0 0 0 1px var(--ui-float-edge);
+  color: var(--ui-toast-text);
+  font-family: var(--ui-font);
+  font-size: var(--fs-meta);
+  font-style: normal;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  text-align: left;
+  white-space: normal;
+  content: attr(data-tip);
+  content: attr(data-tip) / '';
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 0;
+  /* No size while hidden, so one near the edge of the window can't make the page scroll sideways. */
+  scale: 0;
+  transition: opacity var(--dur-base) var(--ease), visibility var(--dur-base) var(--ease), scale 0s var(--dur-base);
+}
+
+/* For a control at the top of the window, or at its left or right edge. */
+.ds-tip--below::before {
+  top: calc(100% + var(--sp-xs));
+  bottom: auto;
+}
+
+.ds-tip--start::before {
+  left: 0;
+  translate: none;
+}
+
+.ds-tip--end::before {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
+/* The wait keeps it from flashing as the pointer passes by. */
+@media (hover: hover) {
+  .ds-tip:hover::before {
+    opacity: 1;
+    scale: 1;
+    visibility: visible;
+    transition-delay: var(--dur-slowest);
+  }
+}
+
+.ds-tip:focus-visible::before {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 /* A dialog is a <dialog> opened with showModal(), which holds the focus and answers Escape. */

@@ -8,7 +8,7 @@ Under the pointer, a control takes a light gray tint, and a deeper one while it 
 
 ## Keep the Focus Ring
 
-Every control shows the same 2px ring when someone reaches it from the keyboard. Never remove it, and check that a scrolling or clipped area doesn't cut it off.
+Every control shows the same 2px ring when someone reaches it from the keyboard. Never remove it, and check that a scrolling or clipped area doesn't cut it off. A bar that stays at the top while the page scrolls must cover the page's full width, or the ring shows beside it.
 
 ## Put State in the Markup
 

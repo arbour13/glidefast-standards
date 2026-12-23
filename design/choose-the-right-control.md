@@ -12,7 +12,9 @@ People learn a control once and expect it to work the same way everywhere. Pick 
 | Picking one of a few that need explaining | Choice cards |
 | Picking one of many | A select |
 | Moving between views of the same thing | Tabs |
-| Going to another page | A link |
+| Moving between a few pages that belong together | Page tabs |
+| Going to another page | A link, or a card when it needs a line to explain it |
+| Learning what an icon button does | A tooltip |
 | Moving around the app, up to five pages | The menu in the header |
 | Moving around the app, more pages than that | A side menu |
 | Acting on one item | A menu |

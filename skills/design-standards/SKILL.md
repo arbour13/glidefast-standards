@@ -10,7 +10,7 @@ For apps used only inside the company. If the app is for a client, or may be sol
 Give an app our brand and look by changing its styling, never what it does. The files beside this one do most of the work:
 
 - `tokens.css`: every color, size, space, corner, shadow, and duration, in light and dark.
-- `components.css`: buttons, fields, switches, tabs, panels, menus, dialogs, and more, drawn from the tokens. Each class starts with `ds-`.
+- `components.css`: buttons, fields, switches, tabs, panels, cards, menus, dialogs, articles, code samples, and more, drawn from the tokens. Each class starts with `ds-`.
 - `example.html`: every component with its markup, in both modes, and the icon for each common action. Open it to see the look, and copy markup from it.
 - `logo-white.png` and `logo-blue.png`: the logo, for navy and for white.
 - `icons-license.txt`: the license for the icons. Copy it into any app that takes icons from `example.html`.
@@ -23,7 +23,7 @@ Give an app our brand and look by changing its styling, never what it does. The 
 - **Use the component before writing a rule.** Write a new rule only for something `components.css` does not have, from tokens alone.
 - **Don't change `tokens.css` or `components.css`.** They are copies. If the app needs something they lack, put it in the app's own stylesheet and tell the person.
 - **Every page starts with the company header.** The app keeps its name, which goes beside the logo. A logo made for the app is removed, so the company's is the only one. Ask before removing it.
-- **Leave colors that carry meaning.** A chart's series, a code editor's syntax colors, and a color the person picks stay. Put `design-ok:` and the reason in a comment on that line, or alone on the line before.
+- **Leave colors that carry meaning.** A chart's series and a color the person picks stay. Code reads the `--ui-code-*` roles, in a sample and in an editor, line numbers included. Put `design-ok:` and the reason in a comment on that line, or alone on the line before.
 
 ## The brand
 
@@ -63,6 +63,7 @@ Every stack has its own names for these. Match on the use, since the same word c
 | The main button's fill, and the text on it | `--ui-primary`, `--ui-on-primary` |
 | A chosen thing's fill, and the text on it | `--ui-accent`, `--ui-on-accent` |
 | Danger, success, warning | `--ui-destroy`, `--ui-success`, `--ui-warning` |
+| Code: keywords, names, strings, numbers, comments | `--ui-code-*` |
 | Corners | `--ui-radius` |
 | Type | `--ui-font`, `--ui-font-mono`, and the `--fs-*` sizes |
 
@@ -106,17 +107,19 @@ Start from `example.html`. Put the page on `ds-page`, start with `ds-header`, us
 
 - One setting, on or off: a switch. Any number from a list: checkboxes.
 - One of two to six short words: a word switch. One of a few that need explaining: choice cards. One of many: a select.
-- Views of the same thing: tabs. Going to another page is a link.
+- Views of the same thing: tabs. A few pages that belong together: page tabs (`ds-page-tabs`). Going to any other page is a link, or a card (`ds-card`) when it needs a line to explain it.
 - The app's pages: up to five go in the header, and more go in a side menu (`ds-side`). Never use both.
 - A dialog is a `<dialog>`. When the app or its library draws dialogs with a `<div>`, put `ds-scrim` around the `ds-dialog`, and keep the app's own way of opening it. The app keeps the focus inside and closes it on Escape.
 - Actions on one item: a menu. A few words from the person, or a decision: a dialog.
+- The name of a button with only an icon or a symbol: a tooltip (`ds-tip`), with the same words in its `aria-label`. Never put anything there that a person needs, since a touch screen doesn't show it. Something that clips, such as a box that scrolls, cuts it off.
+- Words read at length, such as Markdown turned into HTML: `ds-prose` around them, with no classes inside. Code people copy: `ds-code`.
 - Something happened: a toast. Where something stands: a status.
 
 ## Motion and access
 
 - Everything that shows, hides, opens, or closes eases both ways, on the `--dur-*` and `--ease*` steps. Those steps are 0 for anyone who asks for less motion.
 - A chevron points down while closed. It turns counter-clockwise to open, `rotate(-180deg)`, and clockwise to close.
-- Every control shows the focus ring from the keyboard. Never remove it, and check that nothing clips it.
+- Every control shows the focus ring from the keyboard. Never remove it, and check that nothing clips it. A bar that stays at the top while the page scrolls covers the page's full width, or the ring shows beside it.
 - State is in the markup: `aria-selected`, `aria-pressed`, `aria-invalid`, `checked`, `disabled`. The styles read it from there.
 - An icon button has an `aria-label`, and a field has a `<label>`.
 - A closed panel or menu can't be reached by the keyboard.
