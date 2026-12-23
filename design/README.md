@@ -14,7 +14,7 @@ It does not cover:
 
 This works with any stack. The tokens and components are plain CSS, with nothing to install.
 
-1. Open the [component page](https://glidefastconsulting.github.io/glidefast-standards/skills/design-standards/example.html) to see the header, every control, icon, and color, in light and dark.
+1. Open the [component page](https://arbour13.github.io/glidefast-standards/skills/design-standards/example.html) to see the header, every control, icon, and color, in light and dark.
 2. Copy [tokens.css](../skills/design-standards/tokens.css), [components.css](../skills/design-standards/components.css), and [logo-white.png](../skills/design-standards/logo-white.png) into your app. Load the styles in that order.
 3. Copy the header from the component page to the top of every page, and put your app's name in it.
 4. Run `node check-design.js <your app's folder>`, with [check-design.js](../skills/design-standards/check-design.js), to list what is still off the system. The check needs Node, but your app doesn't.

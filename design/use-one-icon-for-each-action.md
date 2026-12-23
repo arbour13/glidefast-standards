@@ -26,7 +26,7 @@ An icon beside words is hidden from screen readers with `aria-hidden="true"`, si
 
 ## The Icon for Each Action
 
-The [component page](https://glidefastconsulting.github.io/glidefast-standards/skills/design-standards/example.html) shows each one, ready to copy. For anything not listed, search Lucide, and then use that icon for it everywhere in the app.
+The [component page](https://arbour13.github.io/glidefast-standards/skills/design-standards/example.html) shows each one, ready to copy. For anything not listed, search Lucide, and then use that icon for it everywhere in the app.
 
 | Action or thing | Lucide icon |
 | --- | --- |

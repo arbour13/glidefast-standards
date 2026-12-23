@@ -8,7 +8,7 @@ The full standards, written for people to read.
 
 - [Scripting standards](scripting/README.md): every server and client script.
 - [CSS standards](css/README.md): Service Portal and Employee Center styling. A first draft, not yet reviewed.
-- [Internal app design](design/README.md): the brand, look, and behavior of web apps used inside GlideFast. See the header, every control, and every icon on the [component page](https://glidefastconsulting.github.io/glidefast-standards/skills/design-standards/example.html). A first draft, not yet reviewed.
+- [Internal app design](design/README.md): the brand, look, and behavior of web apps used inside GlideFast. See the header, every control, and every icon on the [component page](https://arbour13.github.io/glidefast-standards/skills/design-standards/example.html). A first draft, not yet reviewed.
 
 ## Skills
 
@@ -34,7 +34,7 @@ Writing, presentations, portal review, the time sheet, the two documentation ski
 
 **In Claude Code.** This repo is a public plugin, so anyone can install it. Run these once:
 
-    claude plugin marketplace add GlideFastConsulting/glidefast-standards
+    claude plugin marketplace add arbour13/glidefast-standards
     claude plugin install glidefast-standards@glidefast-standards
 
 The skills then load in every project, when the work calls for them. To get later changes, turn on auto-update for the `glidefast-standards` marketplace under `/plugin`, Marketplaces, or run `claude plugin marketplace update glidefast-standards`.
@@ -46,7 +46,7 @@ The skills then load in every project, when the work calls for them. To get late
         "glidefast-standards": {
           "source": {
             "source": "github",
-            "repo": "GlideFastConsulting/glidefast-standards"
+            "repo": "arbour13/glidefast-standards"
           },
           "autoUpdate": true
         }

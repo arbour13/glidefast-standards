@@ -4,7 +4,7 @@ Anyone who opens an internal app should know at once whose it is and that it isn
 
 ## Start With the Header
 
-The header has the white logo, the app's name, and "Internal use only". It is navy in light and dark. Copy it from the [component page](https://glidefastconsulting.github.io/glidefast-standards/skills/design-standards/example.html), and put the app's main menu in it if there is one.
+The header has the white logo, the app's name, and "Internal use only". It is navy in light and dark. Copy it from the [component page](https://arbour13.github.io/glidefast-standards/skills/design-standards/example.html), and put the app's main menu in it if there is one.
 
 ## Leave the Logo Alone
 
