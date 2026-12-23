@@ -2,7 +2,10 @@
    clashes with a class the app already has. example.html shows each one with its markup.
 
    State is read from the markup, never from an extra class: aria-selected, aria-pressed, aria-invalid, aria-expanded,
-   checked, and disabled. So what the eye sees and what a screen reader says cannot differ. */
+   checked, and disabled. So what the eye sees and what a screen reader says cannot differ.
+
+   A control the app builds from a <div> looks the same when it has the role, with aria-checked and aria-disabled in
+   place of checked and disabled. The app gives it a tabindex and answers the keyboard. */
 
 /* ---------- Page ---------- */
 
@@ -466,11 +469,11 @@
   transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
 }
 
-.ds-btn:where(:not(:disabled)):hover {
+.ds-btn:where(:not(:disabled, [aria-disabled='true'])):hover {
   background: var(--ui-hover);
 }
 
-.ds-btn:where(:not(:disabled)):active {
+.ds-btn:where(:not(:disabled, [aria-disabled='true'])):active {
   background: var(--ui-press);
 }
 
@@ -483,8 +486,8 @@
   color: var(--ui-on-primary);
 }
 
-.ds-btn--primary:where(:not(:disabled)):hover,
-.ds-btn--primary:where(:not(:disabled)):active {
+.ds-btn--primary:where(:not(:disabled, [aria-disabled='true'])):hover,
+.ds-btn--primary:where(:not(:disabled, [aria-disabled='true'])):active {
   border-color: var(--ui-primary-hover);
   background: var(--ui-primary-hover);
 }
@@ -499,20 +502,20 @@
   font-weight: var(--fw-medium);
 }
 
-.ds-btn--ghost:where(:not(:disabled)):hover {
+.ds-btn--ghost:where(:not(:disabled, [aria-disabled='true'])):hover {
   color: var(--ui-text);
 }
 
 /* An action that deletes: like any other until the pointer or focus is on it. */
-.ds-btn--destroy:where(:not(:disabled)):hover,
-.ds-btn--destroy:where(:not(:disabled)):active,
-.ds-btn--destroy:where(:not(:disabled)):focus-visible {
+.ds-btn--destroy:where(:not(:disabled, [aria-disabled='true'])):hover,
+.ds-btn--destroy:where(:not(:disabled, [aria-disabled='true'])):active,
+.ds-btn--destroy:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
   border-color: var(--ui-destroy);
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
 
-.ds-btn--ghost.ds-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+.ds-btn--ghost.ds-btn--destroy:where(:not(:disabled, [aria-disabled='true'])):is(:hover, :active, :focus-visible) {
   border-color: transparent;
 }
 
@@ -553,21 +556,21 @@
   content: '';
 }
 
-.ds-icon-btn:where(:not(:disabled)):hover {
+.ds-icon-btn:where(:not(:disabled, [aria-disabled='true'])):hover {
   background: var(--ui-hover);
   color: var(--ui-text);
 }
 
-.ds-icon-btn:where(:not(:disabled)):active {
+.ds-icon-btn:where(:not(:disabled, [aria-disabled='true'])):active {
   background: var(--ui-press);
 }
 
-.ds-icon-btn--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+.ds-icon-btn--destroy:where(:not(:disabled, [aria-disabled='true'])):is(:hover, :active, :focus-visible) {
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
 
-:is(.ds-btn, .ds-icon-btn):disabled {
+:is(.ds-btn, .ds-icon-btn):is(:disabled, [aria-disabled='true']) {
   opacity: var(--op-disabled);
   cursor: not-allowed;
 }
@@ -575,6 +578,16 @@
 :is(.ds-btn, .ds-icon-btn) svg {
   flex: none;
   pointer-events: none;
+}
+
+/* ---------- Compact ---------- */
+
+/* For a dense tool, such as an editor's side panel. Put it on the panel, and every control inside takes the smaller
+   height, so what shares a row still lines up. On a touch screen they stay large enough to press. */
+.ds-compact {
+  --btn-h-input: var(--btn-h-md);
+  --btn-h-compact: var(--btn-h-md);
+  --size-row: var(--btn-h-md);
 }
 
 /* ---------- Icons ---------- */
@@ -658,12 +671,12 @@ textarea.ds-field {
   box-shadow: inset 0 0 0 1px var(--ui-destroy);
 }
 
-.ds-field:is(:disabled, [readonly]) {
+.ds-field:is(:disabled, [readonly], [aria-disabled='true']) {
   background: var(--ui-raised);
   color: var(--ui-text-faint);
 }
 
-.ds-field:disabled {
+.ds-field:is(:disabled, [aria-disabled='true']) {
   cursor: not-allowed;
 }
 
@@ -726,15 +739,18 @@ textarea.ds-field {
   cursor: not-allowed;
 }
 
-/* A switch is a checkbox with role="switch". */
+/* A switch is a checkbox with role="switch", or an element with that role and aria-checked. */
 .ds-switch {
   --focus-offset: 2px;
 
   position: relative;
+  display: inline-block;
   flex: none;
   width: 36px;
   height: 22px;
   margin: 0;
+  padding: 0;
+  border: 0;
   border-radius: var(--ui-radius-pill);
   background: var(--ui-switch-off);
   appearance: none;
@@ -755,20 +771,20 @@ textarea.ds-field {
   transition: translate var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
 }
 
-.ds-switch:not(:checked, :disabled):hover {
+.ds-switch:not(:checked, [aria-checked='true'], :disabled, [aria-disabled='true']):hover {
   background: var(--ui-switch-off-hover);
 }
 
-.ds-switch:checked {
+.ds-switch:is(:checked, [aria-checked='true']) {
   background: var(--ui-accent);
 }
 
-.ds-switch:checked::before {
+.ds-switch:is(:checked, [aria-checked='true'])::before {
   background: var(--ui-on-accent);
   translate: 14px 0;
 }
 
-.ds-switch:disabled {
+.ds-switch:is(:disabled, [aria-disabled='true']) {
   opacity: var(--op-disabled);
   cursor: not-allowed;
 }
@@ -776,7 +792,8 @@ textarea.ds-field {
 /* ---------- Tabs and the word switch ---------- */
 
 /* Two to six pieces of equal width, with a mark that slides to the chosen one: a line under a tab, and a filled box
-   behind a word. Tabs are buttons with role="tab", and a word switch is a set of radio buttons.
+   behind a word. Tabs are buttons with role="tab", and a word switch is a set of radio buttons, or of
+   elements with role="radio" and aria-checked.
 
    One number moves the mark and colors the words, so a letter changes color as the mark's edge crosses it. */
 @property --ds-at {
@@ -830,11 +847,11 @@ textarea.ds-field {
 :is(.ds-tabs, .ds-seg):has(> :nth-child(5):last-child) { --count: 5; }
 :is(.ds-tabs, .ds-seg):has(> :nth-child(6):last-child) { --count: 6; }
 
-:is(.ds-tabs, .ds-seg):has(> :nth-child(2)[aria-selected='true'], > :nth-child(2) > :checked) { --ds-at: 1; }
-:is(.ds-tabs, .ds-seg):has(> :nth-child(3)[aria-selected='true'], > :nth-child(3) > :checked) { --ds-at: 2; }
-:is(.ds-tabs, .ds-seg):has(> :nth-child(4)[aria-selected='true'], > :nth-child(4) > :checked) { --ds-at: 3; }
-:is(.ds-tabs, .ds-seg):has(> :nth-child(5)[aria-selected='true'], > :nth-child(5) > :checked) { --ds-at: 4; }
-:is(.ds-tabs, .ds-seg):has(> :nth-child(6)[aria-selected='true'], > :nth-child(6) > :checked) { --ds-at: 5; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(2):is([aria-selected='true'], [aria-checked='true']), > :nth-child(2) > :checked) { --ds-at: 1; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(3):is([aria-selected='true'], [aria-checked='true']), > :nth-child(3) > :checked) { --ds-at: 2; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(4):is([aria-selected='true'], [aria-checked='true']), > :nth-child(4) > :checked) { --ds-at: 3; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(5):is([aria-selected='true'], [aria-checked='true']), > :nth-child(5) > :checked) { --ds-at: 4; }
+:is(.ds-tabs, .ds-seg):has(> :nth-child(6):is([aria-selected='true'], [aria-checked='true']), > :nth-child(6) > :checked) { --ds-at: 5; }
 
 .ds-tabs::before,
 .ds-seg::before {
@@ -860,7 +877,7 @@ textarea.ds-field {
 }
 
 .ds-tab,
-.ds-seg > label {
+.ds-seg > :is(label, [role='radio']) {
   --ds-word: var(--ui-text-soft);
   /* Where the mark's left edge is, measured from this piece's own. */
   --ds-edge: calc((100% + var(--sp-xxs)) * (var(--ds-at) - var(--ds-n, 0)));
@@ -892,12 +909,12 @@ textarea.ds-field {
 :is(.ds-tabs, .ds-seg) > :nth-child(6) { --ds-n: 5; }
 
 /* An icon can't be filled by the mark's edge, so it eases to the color of the words. */
-:is(.ds-tab, .ds-seg > label) > svg {
+:is(.ds-tab, .ds-seg > :is(label, [role='radio'])) > svg {
   color: var(--ds-word);
   transition: color var(--dur-slow) var(--ease);
 }
 
-:is(.ds-tab[aria-selected='true'], .ds-seg > label:has(:checked)) > svg {
+:is(.ds-tab[aria-selected='true'], .ds-seg > :is(label, [role='radio']):is([aria-checked='true'], :has(:checked))) > svg {
   color: var(--ds-word-on);
 }
 
@@ -907,16 +924,16 @@ textarea.ds-field {
   font-weight: var(--fw-semibold);
 }
 
-.ds-seg > label {
+.ds-seg > :is(label, [role='radio']) {
   font-size: var(--fs-meta);
   font-weight: var(--fw-semibold);
 }
 
-:is(.ds-tab:not([aria-selected='true'], :disabled), .ds-seg > label:not(:has(:checked, :disabled))):hover {
+:is(.ds-tab:not([aria-selected='true'], :disabled, [aria-disabled='true']), .ds-seg > :is(label, [role='radio']):not([aria-checked='true'], [aria-disabled='true'], :has(:checked, :disabled))):hover {
   --ds-word: var(--ui-text);
 }
 
-:is(.ds-tab:disabled, .ds-seg > label:has(:disabled)) {
+:is(.ds-tab:is(:disabled, [aria-disabled='true']), .ds-seg > :is(label, [role='radio']):is([aria-disabled='true'], :has(:disabled))) {
   opacity: var(--op-disabled);
   cursor: not-allowed;
 }
@@ -1009,7 +1026,7 @@ textarea.ds-field {
   cursor: pointer;
 }
 
-.ds-seg > label:has(:focus-visible) {
+.ds-seg > :is(label, [role='radio']):is(:focus-visible, :has(:focus-visible)) {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: 2px;
 }
@@ -1045,7 +1062,7 @@ textarea.ds-field {
   display: flex;
   align-items: center;
   gap: var(--sp-sm);
-  min-height: 40px;
+  min-height: var(--size-row);
   padding: var(--sp-xs) var(--sp-md);
 }
 
@@ -1070,7 +1087,7 @@ textarea.ds-field {
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-sm);
-  min-height: 40px;
+  min-height: var(--size-row);
   padding: var(--sp-xs) var(--sp-md);
   border-radius: var(--ui-radius);
   font-size: var(--fs-label);
@@ -1159,7 +1176,8 @@ textarea.ds-field {
   color: var(--ui-text-soft);
 }
 
-/* A card that opens something: a link, or a button. A <div> with the class is one that can't be opened yet. */
+/* A card that opens something: a link, a button, or an element with either role. One with neither, or one that is
+   disabled, can't be opened yet. */
 .ds-card {
   display: flex;
   flex-direction: column;
@@ -1179,19 +1197,19 @@ textarea.ds-field {
   transition: background-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 
-:is(a, button).ds-card {
+:is(a, button, [role='link'], [role='button']):not(:disabled, [aria-disabled='true']).ds-card {
   --focus-offset: 2px;
 
   background: var(--ui-surface);
   cursor: pointer;
 }
 
-:is(a, button).ds-card:hover {
+:is(a, button, [role='link'], [role='button']):not(:disabled, [aria-disabled='true']).ds-card:hover {
   background: var(--ui-surface-hover);
   box-shadow: var(--ui-shadow-card-hover);
 }
 
-:is(a, button).ds-card:active {
+:is(a, button, [role='link'], [role='button']):not(:disabled, [aria-disabled='true']).ds-card:active {
   background: var(--ui-raised);
 }
 
@@ -1199,7 +1217,7 @@ textarea.ds-field {
   margin-bottom: var(--sp-xs);
 }
 
-:is(a, button).ds-card svg {
+:is(a, button, [role='link'], [role='button']):not(:disabled, [aria-disabled='true']).ds-card svg {
   color: var(--ui-accent);
 }
 
@@ -1349,6 +1367,11 @@ textarea.ds-field {
   color: var(--ui-accent);
 }
 
+.ds-tag--category {
+  background: var(--ui-category-soft);
+  color: var(--ui-category);
+}
+
 .ds-tag--ok {
   background: var(--ui-success-soft);
   color: var(--ui-success-text);
@@ -1413,20 +1436,20 @@ textarea.ds-field {
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.ds-menu__item:where(:not(:disabled)):hover {
+.ds-menu__item:where(:not(:disabled, [aria-disabled='true'])):hover {
   background: var(--ui-hover);
 }
 
-.ds-menu__item:where(:not(:disabled)):active {
+.ds-menu__item:where(:not(:disabled, [aria-disabled='true'])):active {
   background: var(--ui-press);
 }
 
-.ds-menu__item--destroy:where(:not(:disabled)):is(:hover, :active, :focus-visible) {
+.ds-menu__item--destroy:where(:not(:disabled, [aria-disabled='true'])):is(:hover, :active, :focus-visible) {
   background: var(--ui-destroy-hover);
   color: var(--ui-destroy);
 }
 
-.ds-menu__item:disabled {
+.ds-menu__item:is(:disabled, [aria-disabled='true']) {
   background: none;
   color: var(--ui-text-faint);
   opacity: var(--op-muted);
@@ -1658,11 +1681,11 @@ textarea.ds-field {
   background: var(--ui-toast-btn);
 }
 
-.ds-toast .ds-btn:where(:not(:disabled)):hover {
+.ds-toast .ds-btn:where(:not(:disabled, [aria-disabled='true'])):hover {
   background: var(--ui-toast-btn-hover);
 }
 
-.ds-toast .ds-icon-btn:where(:not(:disabled)):hover {
+.ds-toast .ds-icon-btn:where(:not(:disabled, [aria-disabled='true'])):hover {
   background: var(--ui-toast-btn);
 }
 

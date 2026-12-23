@@ -126,6 +126,11 @@
   --ui-destroy: var(--red-45);
   --ui-destroy-hover: color-mix(in srgb, var(--red-45) 10%, transparent);
 
+  /* A second kind of thing beside the accent, such as a second type of record. It says which, never how it went. */
+  --ui-category: var(--purple-43);
+  --ui-category-soft: color-mix(in srgb, var(--purple-43) 10%, transparent);
+  --ui-on-category: var(--slate-100);
+
   /* Code samples and code editors. Each is a plain color, since some editors take nothing else. */
   --ui-code-keyword: var(--purple-43);
   --ui-code-name: var(--brand-blue);
@@ -217,6 +222,10 @@
   --ui-warning-soft: color-mix(in srgb, var(--amber-67) 16%, transparent);
   --ui-destroy: var(--red-67);
   --ui-destroy-hover: color-mix(in srgb, var(--red-67) 14%, transparent);
+
+  --ui-category: var(--purple-68);
+  --ui-category-soft: color-mix(in srgb, var(--purple-68) 16%, transparent);
+  --ui-on-category: var(--brand-navy);
 
   --ui-code-keyword: var(--purple-68);
   --ui-code-name: var(--blue-78);

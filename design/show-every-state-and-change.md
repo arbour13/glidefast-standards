@@ -22,6 +22,12 @@ Mark a chosen tab with `aria-selected`, a chosen button with `aria-pressed`, and
 <button class="ds-tab" role="tab" aria-selected="true">Overview</button>
 ```
 
+Use the real element first: a button, a checkbox, a radio button. The browser then handles the keyboard. If your app already builds a control from a `<div>`, give it a `role` and a `tabindex`, use `aria-checked` and `aria-disabled` for its state, and make Enter, Space, and the arrow keys work.
+
+```html
+<div class="ds-switch" role="switch" tabindex="0" aria-checked="true" aria-label="Send a daily summary"></div>
+```
+
 ## Ease Both Ways
 
 Anything that shows, hides, opens, or closes eases in and out. A small change, such as a hover, takes 120 to 160 milliseconds. A panel or a sliding mark takes 200 to 260. Read the durations from the tokens, which turn to 0 for anyone whose system asks for less motion.

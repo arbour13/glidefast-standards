@@ -43,7 +43,7 @@ Give an app our brand and look by changing its styling, never what it does. The 
 6. **Remove the app's second set of dark colors.** The roles have a value in each mode. Set `data-theme="dark"` on `<html>` where the app switches modes now, and add no switch the app didn't have. A part with a mode of its own, such as a code pane, takes its own `data-theme`.
 7. **Swap the controls,** one kind at a time through the whole app: buttons, fields, selects, switches, tabs, cards, menus, dialogs, then messages. Use the class from `components.css`. When the app shows a select only sometimes, put that condition on its `ds-select` wrapper too, or the chevron stays behind. Delete the old rule once nothing uses it. Look for markup in scripts and data files as well as in the page. Where markup is generated and you can't give it a class, style the class it has from the same tokens. Where a control comes from a library, restyle it from the tokens to match `example.html`.
 8. **Swap the icons** for Lucide's, as Icons below says. The same action gets the same icon on every screen.
-9. **Fix the layout's values.** Every padding, margin, and gap takes the nearest step of the space scale. Check inline `style` attributes too, and remove any rule that puts a transition on everything.
+9. **Fix the layout's values.** Every padding, margin, and gap takes the nearest step of the space scale. A large distance that places something, such as 160px above an empty page's message, is layout and not a step: keep it, with a `design-ok:` comment. Check inline `style` attributes too, and remove any rule that puts a transition on everything.
 10. **Run the check again,** and fix or excuse every line it lists.
 11. **Look at every screen again** against the first pictures and `example.html`, as the last section says.
 
@@ -63,6 +63,7 @@ Every stack has its own names for these. Match on the use, since the same word c
 | The main button's fill, and the text on it | `--ui-primary`, `--ui-on-primary` |
 | A chosen thing's fill, and the text on it | `--ui-accent`, `--ui-on-accent` |
 | Danger, success, warning | `--ui-destroy`, `--ui-success`, `--ui-warning` |
+| A second kind of thing, such as another record type | `--ui-category`, `--ui-category-soft`, `--ui-on-category` |
 | Code: keywords, names, strings, numbers, comments | `--ui-code-*` |
 | Corners | `--ui-radius` |
 | Type | `--ui-font`, `--ui-font-mono`, and the `--fs-*` sizes |
@@ -107,6 +108,8 @@ Start from `example.html`. Put the page on `ds-page`, start with `ds-header`, us
 
 - One setting, on or off: a switch. Any number from a list: checkboxes.
 - One of two to six short words: a word switch. One of a few that need explaining: choice cards. One of many: a select.
+- A dense tool, such as an editor's side panel: `ds-compact` on the panel makes every control inside it 32px tall. Ordinary pages and forms keep the full size.
+- A control the app already builds from a `<div>` takes the same class. It needs its `role`, a `tabindex`, `aria-checked` on a switch or a radio, `aria-disabled` when it is off, and the app's own keyboard handling. In a new screen, use the real element.
 - Views of the same thing: tabs. A few pages that belong together: page tabs (`ds-page-tabs`). Going to any other page is a link, or a card (`ds-card`) when it needs a line to explain it.
 - The app's pages: up to five go in the header, and more go in a side menu (`ds-side`). Never use both.
 - A dialog is a `<dialog>`. When the app or its library draws dialogs with a `<div>`, put `ds-scrim` around the `ds-dialog`, and keep the app's own way of opening it. The app keeps the focus inside and closes it on Escape.

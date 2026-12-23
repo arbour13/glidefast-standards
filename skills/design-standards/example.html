@@ -109,7 +109,7 @@
     flex-wrap: nowrap;
   }
 
-  .line--fill > .ds-select {
+  .line--fill > :is(.ds-select, .ds-field) {
     flex: 1;
   }
 
@@ -600,6 +600,130 @@
     </section>
 
     <section class="control">
+      <h3 class="ds-heading">Compact</h3>
+      <p class="note">For a dense tool, such as an editor's side panel. One class on the panel, <code>ds-compact</code>, makes every control inside it 32px tall.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="ds-compact stack">
+            <div class="ds-tabs" role="tablist" aria-label="Panel">
+              <button type="button" class="ds-tab" role="tab" id="light-small-tab-1" aria-controls="light-small-1" aria-selected="true">Style</button>
+              <button type="button" class="ds-tab" role="tab" id="light-small-tab-2" aria-controls="light-small-2" aria-selected="false" tabindex="-1">Content</button>
+            </div>
+            <div class="ds-tab-panels">
+              <div class="stack" role="tabpanel" id="light-small-1" aria-labelledby="light-small-tab-1">
+                <div class="ds-group">
+                  <label class="ds-label" for="light-width">Width</label>
+                  <div class="line line--fill">
+                    <input class="ds-field" id="light-width" type="text" value="320">
+                    <button type="button" class="ds-btn" data-say="Width reset">Reset</button>
+                  </div>
+                </div>
+                <fieldset class="ds-seg" aria-label="Align">
+                  <label><input type="radio" name="light-align" checked>Left</label>
+                  <label><input type="radio" name="light-align">Center</label>
+                  <label><input type="radio" name="light-align">Right</label>
+                </fieldset>
+                <div class="ds-well">
+                  <label class="ds-row"><span>Wrap words</span><input type="checkbox" role="switch" class="ds-switch" checked></label>
+                  <label class="ds-row"><span>Show the border</span><input type="checkbox" role="switch" class="ds-switch"></label>
+                </div>
+              </div>
+              <div role="tabpanel" id="light-small-2" aria-labelledby="light-small-tab-2" hidden>
+                <div class="ds-group">
+                  <label class="ds-label" for="light-words">Words</label>
+                  <input class="ds-field" id="light-words" type="text" value="Read more">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="ds-compact stack">
+            <div class="ds-tabs" role="tablist" aria-label="Panel">
+              <button type="button" class="ds-tab" role="tab" id="dark-small-tab-1" aria-controls="dark-small-1" aria-selected="true">Style</button>
+              <button type="button" class="ds-tab" role="tab" id="dark-small-tab-2" aria-controls="dark-small-2" aria-selected="false" tabindex="-1">Content</button>
+            </div>
+            <div class="ds-tab-panels">
+              <div class="stack" role="tabpanel" id="dark-small-1" aria-labelledby="dark-small-tab-1">
+                <div class="ds-group">
+                  <label class="ds-label" for="dark-width">Width</label>
+                  <div class="line line--fill">
+                    <input class="ds-field" id="dark-width" type="text" value="320">
+                    <button type="button" class="ds-btn" data-say="Width reset">Reset</button>
+                  </div>
+                </div>
+                <fieldset class="ds-seg" aria-label="Align">
+                  <label><input type="radio" name="dark-align" checked>Left</label>
+                  <label><input type="radio" name="dark-align">Center</label>
+                  <label><input type="radio" name="dark-align">Right</label>
+                </fieldset>
+                <div class="ds-well">
+                  <label class="ds-row"><span>Wrap words</span><input type="checkbox" role="switch" class="ds-switch" checked></label>
+                  <label class="ds-row"><span>Show the border</span><input type="checkbox" role="switch" class="ds-switch"></label>
+                </div>
+              </div>
+              <div role="tabpanel" id="dark-small-2" aria-labelledby="dark-small-tab-2" hidden>
+                <div class="ds-group">
+                  <label class="ds-label" for="dark-words">Words</label>
+                  <input class="ds-field" id="dark-words" type="text" value="Read more">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
+      <h3 class="ds-heading">Controls built from a div</h3>
+      <p class="note">For an app that already builds its controls this way. Each needs its role, its state, and the keyboard. In a new app, use the real button, checkbox, or radio button.</p>
+      <div class="pair">
+        <div class="stage" data-theme="light">
+          <div class="stack" data-drawn>
+            <div class="ds-well">
+              <div class="ds-row"><span>Send a daily summary</span><div class="ds-switch" role="switch" tabindex="0" aria-checked="true" aria-label="Send a daily summary"></div></div>
+              <div class="ds-row"><span>Not available yet</span><div class="ds-switch" role="switch" aria-checked="false" aria-disabled="true" aria-label="Not available yet"></div></div>
+            </div>
+            <div class="ds-seg" role="radiogroup" aria-label="Range">
+              <div role="radio" tabindex="0" aria-checked="true">Day</div>
+              <div role="radio" tabindex="-1" aria-checked="false">Week</div>
+              <div role="radio" tabindex="-1" aria-checked="false">Month</div>
+            </div>
+            <div class="grid">
+              <div class="ds-card" role="button" tabindex="0" data-say="Travel opened"><span class="ds-card__title">Travel</span><span>Book a trip.</span></div>
+              <div class="ds-card" role="button" aria-disabled="true"><span class="ds-card__title">Expenses</span><span>Opens in the spring.</span></div>
+            </div>
+            <div class="line">
+              <div class="ds-btn" role="button" tabindex="0" data-say="Saved">Save</div>
+              <div class="ds-btn" role="button" aria-disabled="true">Publish</div>
+            </div>
+          </div>
+        </div>
+        <div class="stage" data-theme="dark">
+          <div class="stack" data-drawn>
+            <div class="ds-well">
+              <div class="ds-row"><span>Send a daily summary</span><div class="ds-switch" role="switch" tabindex="0" aria-checked="true" aria-label="Send a daily summary"></div></div>
+              <div class="ds-row"><span>Not available yet</span><div class="ds-switch" role="switch" aria-checked="false" aria-disabled="true" aria-label="Not available yet"></div></div>
+            </div>
+            <div class="ds-seg" role="radiogroup" aria-label="Range">
+              <div role="radio" tabindex="0" aria-checked="true">Day</div>
+              <div role="radio" tabindex="-1" aria-checked="false">Week</div>
+              <div role="radio" tabindex="-1" aria-checked="false">Month</div>
+            </div>
+            <div class="grid">
+              <div class="ds-card" role="button" tabindex="0" data-say="Travel opened"><span class="ds-card__title">Travel</span><span>Book a trip.</span></div>
+              <div class="ds-card" role="button" aria-disabled="true"><span class="ds-card__title">Expenses</span><span>Opens in the spring.</span></div>
+            </div>
+            <div class="line">
+              <div class="ds-btn" role="button" tabindex="0" data-say="Saved">Save</div>
+              <div class="ds-btn" role="button" aria-disabled="true">Publish</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control">
       <h3 class="ds-heading">Panel, well, and folding section</h3>
       <p class="note">A panel floats on the page. A well groups rows inside it. A section starts closed.</p>
       <div class="pair">
@@ -727,6 +851,7 @@
           <div class="line">
             <span class="ds-tag">Draft</span>
             <span class="ds-tag ds-tag--accent">New</span>
+            <span class="ds-tag ds-tag--category">Template</span>
             <span class="ds-tag ds-tag--ok">Done</span>
             <span class="ds-tag ds-tag--warning">Late</span>
             <span class="ds-tag ds-tag--bad">Failed</span>
@@ -737,6 +862,7 @@
           <div class="line">
             <span class="ds-tag">Draft</span>
             <span class="ds-tag ds-tag--accent">New</span>
+            <span class="ds-tag ds-tag--category">Template</span>
             <span class="ds-tag ds-tag--ok">Done</span>
             <span class="ds-tag ds-tag--warning">Late</span>
             <span class="ds-tag ds-tag--bad">Failed</span>
@@ -1207,6 +1333,48 @@
       document.querySelectorAll('[data-toggle]').forEach((button) => {
         button.addEventListener('click', () => {
           button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        });
+      });
+
+      // A control built from a div does by hand what a button, a checkbox, and a radio button do by themselves.
+      document.querySelectorAll('[data-drawn]').forEach((group) => {
+        const radios = [...group.querySelectorAll('[role="radio"]')];
+
+        function choose(chosen) {
+          radios.forEach((radio) => {
+            radio.setAttribute('aria-checked', String(radio === chosen));
+            radio.tabIndex = radio === chosen ? 0 : -1;
+          });
+        }
+
+        group.addEventListener('click', (event) => {
+          const control = event.target.closest('[role]');
+
+          if (!control || control.getAttribute('aria-disabled') === 'true') {
+            return;
+          }
+
+          if (control.matches('[role="switch"]')) {
+            control.setAttribute('aria-checked', String(control.getAttribute('aria-checked') !== 'true'));
+          } else if (control.matches('[role="radio"]')) {
+            choose(control);
+          }
+        });
+
+        group.addEventListener('keydown', (event) => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+          const at = radios.indexOf(event.target);
+
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.target.click();
+          } else if (step && at !== -1) {
+            const next = radios[(at + step + radios.length) % radios.length];
+
+            event.preventDefault();
+            choose(next);
+            next.focus();
+          }
         });
       });
 

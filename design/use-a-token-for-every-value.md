@@ -32,6 +32,7 @@ Choose a role by its job. If two roles have the same color today, use the one th
 | `--ui-primary`, `--ui-on-primary` | The one primary button, and the words on it |
 | `--ui-accent`, `--ui-on-accent` | Links and what is chosen, and the words on it |
 | `--ui-hover`, `--ui-press` | Any control under the pointer, and while it is pressed |
+| `--ui-category`, `--ui-category-soft` | A second kind of thing, such as another record type. It says which kind, not how it went |
 | `--ui-code-*` | Keywords, names, strings, numbers, and comments in code |
 | `--ui-success`, `--ui-warning`, `--ui-destroy` | How something went, or an action that deletes |
 
@@ -39,7 +40,7 @@ If your app has its own name for a role, such as `--panel: var(--ui-surface)`, d
 
 ## Keep to the Scales
 
-Space, type, corners, and motion each have a short list of steps. If a design seems to need a value between two steps, use the nearest one. A 1px or 2px line is a measurement, not a step, and can be typed.
+Space, type, corners, and motion each have a short list of steps. If a design seems to need a value between two steps, use the nearest one. A 1px or 2px line is a measurement, not a step, and can be typed. So is a large distance that places something, such as 160px above an empty page's message. Shrinking it to the nearest step moves the message, so keep it and say why in a comment.
 
 | Scale | Steps |
 | --- | --- |

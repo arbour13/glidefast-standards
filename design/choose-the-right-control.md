@@ -28,6 +28,10 @@ The mint button is the one main action on a page or in a dialog. Every other but
 
 Controls in one row have one height. A button and a field have the same height and corners, so they line up on their own.
 
+## Make a Dense Tool Compact
+
+An editor with a side panel full of settings needs smaller controls than a form does. Put `ds-compact` on the panel, and every control inside it is 32px tall instead of 40px. They grow on a touch screen, so they are still easy to press. Leave ordinary pages and forms at full size.
+
 ## Say What Happened
 
 | To say | Use |
